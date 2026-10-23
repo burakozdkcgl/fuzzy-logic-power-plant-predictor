@@ -1,0 +1,19 @@
+{
+    "experiment": "02_first_order_sugeno",
+    "test_samples": 2871,
+    "mamdani": {
+        "MAE": 7.870148302075199,
+        "RMSE": 9.548180225208313,
+        "R2": 0.689016725965165,
+        "avg_time_per_sample_us": 8.897062556048892,
+        "total_time_ms": 25.54346659841637
+    },
+    "sugeno": {
+        "MAE": 3.5030318236981115,
+        "RMSE": 4.527207252829226,
+        "R2": 0.9300872204090693,
+        "order": 1,
+        "avg_time_per_sample_us": 0.403030303716798,
+        "total_time_ms": 1.157100001970927
+    }
+}
