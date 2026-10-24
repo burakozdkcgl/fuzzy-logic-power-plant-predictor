@@ -1,94 +1,75 @@
-"""
-Generic Fuzzy Logic Membership Functions.
-Supports Triangular, Trapezoidal, and Gaussian membership functions
-with both scalar and vectorized (NumPy array) evaluation.
-"""
+"""Fuzzy membership functions (Triangular, Trapezoidal, Gaussian)."""
 
 from typing import List, Union
 import numpy as np
 
 
 def trimf(x: Union[float, np.ndarray], params: List[float]) -> Union[float, np.ndarray]:
-    """
-    Triangular membership function.
-    params: [a, b, c] where a <= b <= c
-    """
-    a, b, c = params
+    """Triangular membership function with parameters [a, b, c]."""
+    a, b, c = [float(p) for p in params]
     x_arr = np.asarray(x, dtype=float)
     y = np.zeros_like(x_arr)
 
     if b > a:
-        left_mask = (a <= x_arr) & (x_arr <= b)
-        y[left_mask] = (x_arr[left_mask] - a) / (b - a)
+        left = (a <= x_arr) & (x_arr <= b)
+        y[left] = (x_arr[left] - a) / (b - a)
     else:
-        y[x_arr == b] = 1.0
+        y[x_arr <= b] = 1.0
 
     if c > b:
-        right_mask = (b <= x_arr) & (x_arr <= c)
-        y[right_mask] = (c - x_arr[right_mask]) / (c - b)
+        right = (b <= x_arr) & (x_arr <= c)
+        y[right] = (c - x_arr[right]) / (c - b)
     else:
-        y[x_arr == b] = 1.0
+        y[x_arr >= b] = 1.0
 
     y[x_arr == b] = 1.0
 
-    if np.isscalar(x):
-        return float(y.item())
-    return y
+    return float(y.item()) if np.isscalar(x) else y
 
 
 def trapmf(x: Union[float, np.ndarray], params: List[float]) -> Union[float, np.ndarray]:
-    """
-    Trapezoidal membership function.
-    params: [a, b, c, d] where a <= b <= c <= d
-    """
-    a, b, c, d = params
+    """Trapezoidal membership function with parameters [a, b, c, d]."""
+    a, b, c, d = [float(p) for p in params]
     x_arr = np.asarray(x, dtype=float)
     y = np.zeros_like(x_arr)
 
     # Left slope
     if b > a:
-        left_mask = (a <= x_arr) & (x_arr < b)
-        y[left_mask] = (x_arr[left_mask] - a) / (b - a)
-    elif b == a:
-        y[x_arr <= a] = 1.0
+        left = (a <= x_arr) & (x_arr < b)
+        y[left] = (x_arr[left] - a) / (b - a)
+    else:
+        y[x_arr <= b] = 1.0
 
     # Plateau
-    plateau_mask = (b <= x_arr) & (x_arr <= c)
-    y[plateau_mask] = 1.0
+    plateau = (b <= x_arr) & (x_arr <= c)
+    y[plateau] = 1.0
 
     # Right slope
     if d > c:
-        right_mask = (c < x_arr) & (x_arr <= d)
-        y[right_mask] = (d - x_arr[right_mask]) / (d - c)
-    elif d == c:
-        y[x_arr >= d] = 1.0
+        right = (c < x_arr) & (x_arr <= d)
+        y[right] = (d - x_arr[right]) / (d - c)
+    else:
+        y[x_arr >= c] = 1.0
 
-    if np.isscalar(x):
-        return float(y.item())
-    return y
+    return float(y.item()) if np.isscalar(x) else y
 
 
 def gaussmf(x: Union[float, np.ndarray], params: List[float]) -> Union[float, np.ndarray]:
-    """
-    Gaussian membership function.
-    params: [mean, sigma]
-    """
-    mean, sigma = params
+    """Gaussian membership function with parameters [mean, sigma]."""
+    mean, sigma = float(params[0]), float(params[1])
     if sigma <= 0:
         raise ValueError(f"Gaussian sigma must be positive, got {sigma}")
     x_arr = np.asarray(x, dtype=float)
     y = np.exp(-0.5 * ((x_arr - mean) / sigma) ** 2)
-    if np.isscalar(x):
-        return float(y.item())
-    return y
+    return float(y.item()) if np.isscalar(x) else y
 
 
 class MembershipFunction:
-    """Generic wrapper for named fuzzy membership functions."""
+    """Named membership function wrapper."""
 
     def __init__(self, name: str, mf_type: str, params: List[float]):
-        self.name = name
-        self.mf_type = mf_type.lower()
+        self.name = str(name)
+        self.mf_type = str(mf_type).lower()
         self.params = [float(p) for p in params]
 
         if self.mf_type not in ("trimf", "trapmf", "gaussmf"):
@@ -104,11 +85,7 @@ class MembershipFunction:
         raise ValueError(f"Unknown MF type: {self.mf_type}")
 
     def to_dict(self) -> dict:
-        return {
-            "name": self.name,
-            "type": self.mf_type,
-            "params": self.params,
-        }
+        return {"name": self.name, "type": self.mf_type, "params": self.params}
 
     @classmethod
     def from_dict(cls, data: dict) -> "MembershipFunction":

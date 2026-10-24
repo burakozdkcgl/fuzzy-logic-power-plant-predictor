@@ -1,8 +1,4 @@
-"""
-Generic Mamdani Fuzzy Inference System (FIS).
-Supports arbitrary input dimensions, linguistic terms, and continuous universes of discourse.
-Uses Min-Max inference (Mamdani implication) and Centroid defuzzification.
-"""
+"""Mamdani Fuzzy Inference System with Min-Max inference and Centroid defuzzification."""
 
 from typing import Dict, List, Optional, Tuple, Union
 import numpy as np
@@ -11,7 +7,7 @@ from .membership import MembershipFunction
 
 
 def _infer_target_name(rules: List[Dict[str, str]], input_names: List[str]) -> str:
-    """Infers the target/consequent variable name from the rule base."""
+    """Infers consequent variable name from rule keys."""
     if not rules:
         return "target"
     for k in rules[0].keys():
@@ -21,7 +17,7 @@ def _infer_target_name(rules: List[Dict[str, str]], input_names: List[str]) -> s
 
 
 def _infer_output_range(output_mfs: Dict[str, MembershipFunction], margin: float = 0.05) -> Tuple[float, float]:
-    """Infers output universe range from output membership function definitions."""
+    """Infers output universe range from output membership function parameters."""
     all_points = []
     for mf in output_mfs.values():
         params = getattr(mf, "params", [])
@@ -41,10 +37,7 @@ def _infer_output_range(output_mfs: Dict[str, MembershipFunction], margin: float
 
 
 class MamdaniFIS:
-    """
-    Generic Mamdani Fuzzy Inference System.
-    Operates on any numerical dataset without hardcoded feature names or universe bounds.
-    """
+    """Generic Mamdani Fuzzy Inference System."""
 
     def __init__(
         self,
@@ -55,14 +48,6 @@ class MamdaniFIS:
         discretization_points: int = 500,
         target_name: Optional[str] = None,
     ):
-        """
-        input_mfs: {var_name: {term_name: MembershipFunction, ...}, ...}
-        output_mfs: {term_name: MembershipFunction, ...}
-        rules: [{var_1: term_1, var_2: term_2, ..., target_var: term_out}, ...]
-        output_range: (min, max) for defuzzification universe. Inferred if None.
-        discretization_points: Resolution for numerical centroid integration.
-        target_name: Consequent variable name. Inferred if None.
-        """
         self.input_mfs = input_mfs
         self.output_mfs = output_mfs
         self.rules = rules
@@ -74,21 +59,15 @@ class MamdaniFIS:
         else:
             self.output_range = _infer_output_range(output_mfs)
 
-        self.discretization_points = discretization_points
-
-        # Discretized output universe and precomputed term membership curves
-        self.y_universe = np.linspace(self.output_range[0], self.output_range[1], discretization_points)
+        self.discretization_points = int(discretization_points)
+        self.y_universe = np.linspace(self.output_range[0], self.output_range[1], self.discretization_points)
         self.output_mf_curves = {
             name: mf.evaluate(self.y_universe)
             for name, mf in self.output_mfs.items()
         }
 
     def evaluate_firing_strengths(self, *args: float, **kwargs: float) -> np.ndarray:
-        """
-        Calculates firing strengths for all rules for a single sample.
-        Accepts inputs either as positional floats (matching self.input_names order)
-        or keyword arguments (variable_name -> float).
-        """
+        """Calculates rule firing strengths for a single sample."""
         if kwargs:
             val_map = {name: float(kwargs[name]) for name in self.input_names if name in kwargs}
         else:
@@ -107,13 +86,7 @@ class MamdaniFIS:
         return strengths
 
     def predict_one(self, *args: float, **kwargs: float) -> Tuple[float, np.ndarray, np.ndarray]:
-        """
-        Evaluates a single sample.
-        Returns:
-            predicted_value: float (Centroid defuzzified output)
-            aggregated_curve: np.ndarray (Aggregated membership curve over y_universe)
-            firing_strengths: np.ndarray (Firing strength for each rule)
-        """
+        """Evaluates a single sample. Returns (centroid, aggregated_curve, firing_strengths)."""
         strengths = self.evaluate_firing_strengths(*args, **kwargs)
         aggregated = np.zeros_like(self.y_universe)
 
@@ -127,18 +100,11 @@ class MamdaniFIS:
                     aggregated = np.maximum(aggregated, clipped)
 
         denom = np.sum(aggregated)
-        if denom > 1e-9:
-            centroid = float(np.sum(self.y_universe * aggregated) / denom)
-        else:
-            centroid = float(np.mean(self.output_range))
-
+        centroid = float(np.sum(self.y_universe * aggregated) / denom) if denom > 1e-9 else float(np.mean(self.output_range))
         return centroid, aggregated, strengths
 
     def predict(self, data: Union[pd.DataFrame, np.ndarray]) -> np.ndarray:
-        """
-        Vectorized batch prediction for arbitrary input dimensions and dataset sizes.
-        Accepts a DataFrame with matching column names or a 2D NumPy array of shape (N, n_features).
-        """
+        """Vectorized batch prediction."""
         if isinstance(data, pd.DataFrame):
             input_arrays = [data[col].to_numpy(dtype=float) for col in self.input_names]
         else:
@@ -146,15 +112,12 @@ class MamdaniFIS:
             input_arrays = [arr_data[:, i] for i in range(len(self.input_names))]
 
         n_samples = len(input_arrays[0])
-
-        # Precompute input memberships dynamically for each input variable
         input_evals = {var: {} for var in self.input_names}
         for idx, var in enumerate(self.input_names):
             arr = input_arrays[idx]
             for term, mf in self.input_mfs[var].items():
                 input_evals[var][term] = mf.evaluate(arr)
 
-        # Compute firing strengths for each rule (T-Norm: min)
         n_rules = len(self.rules)
         weights = np.empty((n_samples, n_rules), dtype=float)
         rule_output_terms = []
@@ -174,26 +137,21 @@ class MamdaniFIS:
             out_term = rule.get(self.target_name, list(self.output_mfs.keys())[0])
             rule_output_terms.append(out_term)
 
-        # Max-aggregation across matching output terms
         unique_terms = list(self.output_mfs.keys())
         term_max_weights = {term: np.zeros(n_samples, dtype=float) for term in unique_terms}
         for r_idx, out_term in enumerate(rule_output_terms):
             if out_term in term_max_weights:
                 term_max_weights[out_term] = np.maximum(term_max_weights[out_term], weights[:, r_idx])
 
-        # Centroid defuzzification for each sample across output universe
         predictions = np.empty(n_samples, dtype=float)
         default_val = float(np.mean(self.output_range))
-        term_curve_matrix = np.array([self.output_mf_curves[t] for t in unique_terms])  # (K, disc_pts)
+        term_curve_matrix = np.array([self.output_mf_curves[t] for t in unique_terms])
 
         for i in range(n_samples):
             alphas = np.array([term_max_weights[t][i] for t in unique_terms])[:, np.newaxis]
             clipped = np.minimum(alphas, term_curve_matrix)
             agg = np.max(clipped, axis=0)
             denom = np.sum(agg)
-            if denom > 1e-9:
-                predictions[i] = np.sum(self.y_universe * agg) / denom
-            else:
-                predictions[i] = default_val
+            predictions[i] = np.sum(self.y_universe * agg) / denom if denom > 1e-9 else default_val
 
         return predictions
