@@ -191,17 +191,17 @@ def main():
     output_dir.mkdir(parents=True, exist_ok=True)
 
     print("Generating required visualization graphs...")
-    plot_membership_functions(input_mfs, output_mfs, save_path=output_dir / "membership_functions.png")
-    plot_actual_vs_predicted(y_true, mamdani_pred, sugeno_pred, save_path=output_dir / "actual_vs_predicted.png")
-    plot_residuals(y_true, mamdani_pred, sugeno_pred, save_path=output_dir / "residuals.png")
+    plot_membership_functions(input_mfs, output_mfs, save_path=output_dir / "membership_functions.png", target_name="PE")
+    plot_actual_vs_predicted(y_true, mamdani_pred, sugeno_pred, save_path=output_dir / "actual_vs_predicted.png", target_name="PE", unit="MW")
+    plot_residuals(y_true, mamdani_pred, sugeno_pred, save_path=output_dir / "residuals.png", target_name="PE", unit="MW")
 
     median_conditions = {
         "AT": summary_stats["AT"]["median"],
         "AP": summary_stats["AP"]["median"],
         "RH": summary_stats["RH"]["median"],
     }
-    plot_3d_surfaces(mamdani, "Mamdani FIS", median_conditions, save_path=output_dir / "mamdani_surfaces.png")
-    plot_3d_surfaces(sugeno, "Sugeno FIS", median_conditions, save_path=output_dir / "sugeno_surfaces.png")
+    plot_3d_surfaces(mamdani, "Mamdani FIS", median_conditions, save_path=output_dir / "mamdani_surfaces.png", target_name="PE")
+    plot_3d_surfaces(sugeno, "Sugeno FIS", median_conditions, save_path=output_dir / "sugeno_surfaces.png", target_name="PE")
 
     # Save summary tables to disk
     sample_table.to_csv(output_dir / "sample_comparison.csv", index=False)

@@ -14,7 +14,7 @@ from .membership import MembershipFunction
 
 
 class SugenoFIS:
-    """Sugeno Fuzzy Inference System for Power Plant Energy Output prediction."""
+    """Generic Sugeno Fuzzy Inference System for numerical prediction problems."""
 
     def __init__(
         self,
@@ -23,15 +23,17 @@ class SugenoFIS:
         consequents: Optional[List[Union[float, List[float]]]] = None,
         order: int = 0,
         default_val: Optional[float] = None,
+        target_name: Optional[str] = None,
     ):
         """
         input_mfs: Same structure as in MamdaniFIS.
-        rules: List of rules with antecedent terms, e.g. [{'AT': 'Low', 'AP': 'High', 'RH': 'Low'}, ...]
+        rules: List of rules with antecedent terms, e.g. [{'var1': 'Low', 'var2': 'High'}, ...]
         consequents:
             - If order == 0: List of floats [c_1, c_2, ..., c_R]
             - If order == 1: List of vectors [p0, p1, p2, ...]
         order: 0 (zero-order) or 1 (first-order)
         default_val: Optional fallback prediction when no rules fire.
+        target_name: Name of target variable (optional).
         """
         self.input_mfs = input_mfs
         self.rules = rules
@@ -39,6 +41,7 @@ class SugenoFIS:
         self.consequents = consequents
         self.input_names = list(input_mfs.keys())
         self.default_val = default_val
+        self.target_name = target_name
 
     def _get_fallback_value(self) -> float:
         """Determines the fallback value when zero rules fire."""
@@ -172,10 +175,18 @@ class SugenoFIS:
             self.order = order
 
         cols = input_cols or self.input_names
-        target = target_col or (
-            "PE" if "PE" in train_df.columns
-            else [c for c in train_df.columns if c not in cols][0]
-        )
+        if target_col is not None:
+            target = target_col
+        elif self.target_name and self.target_name in train_df.columns:
+            target = self.target_name
+        else:
+            remaining_cols = [c for c in train_df.columns if c not in cols]
+            if "PE" in train_df.columns:
+                target = "PE"
+            elif remaining_cols:
+                target = remaining_cols[0]
+            else:
+                target = train_df.columns[-1]
 
         input_arrays = [train_df[col].to_numpy(dtype=float) for col in cols]
         y = train_df[target].to_numpy(dtype=float)

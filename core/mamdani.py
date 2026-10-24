@@ -1,120 +1,168 @@
 """
 BIM466 Fuzzy Logic - Mamdani Fuzzy Inference System
-Features:
-- 3 inputs (AT, AP, RH) with linguistic terms (Low, Medium, High).
-- Complete 27-rule structure.
-- Antecedent operator: Minimum (AND).
-- Implication operator: Minimum (Mamdani min).
-- Aggregation operator: Maximum.
-- Defuzzification: Centroid over output universe of discourse.
-- Optimized for single-sample inference and batch prediction.
+Generic, domain-agnostic implementation supporting arbitrary input dimensions,
+linguistic terms, and output universes of discourse.
 """
 
-from typing import Dict, List, Tuple, Union
+from typing import Dict, List, Optional, Tuple, Union
 import numpy as np
 import pandas as pd
 from .membership import MembershipFunction
 
 
+def _infer_target_name(rules: List[Dict[str, str]], input_names: List[str]) -> str:
+    """Infers the target/consequent variable name from the rule base."""
+    if not rules:
+        return "target"
+    first_rule = rules[0]
+    possible_targets = [k for k in first_rule.keys() if k not in input_names]
+    if possible_targets:
+        return possible_targets[0]
+    return "target"
+
+
+def _infer_output_range(output_mfs: Dict[str, MembershipFunction], margin: float = 0.05) -> Tuple[float, float]:
+    """Infers the output universe range from output membership function parameters."""
+    all_points = []
+    for mf in output_mfs.values():
+        params = getattr(mf, "params", [])
+        mf_type = getattr(mf, "mf_type", "").lower()
+        if mf_type == "gaussmf" and len(params) >= 2:
+            mean, sigma = params[0], params[1]
+            all_points.extend([mean - 3.0 * sigma, mean + 3.0 * sigma])
+        elif params:
+            all_points.extend([params[0], params[-1]])
+
+    if not all_points:
+        return (0.0, 1.0)
+
+    p_min, p_max = min(all_points), max(all_points)
+    span = p_max - p_min if p_max > p_min else 1.0
+    return (p_min - margin * span, p_max + margin * span)
+
+
 class MamdaniFIS:
-    """Mamdani Fuzzy Inference System for Power Plant Energy Output (PE) prediction."""
+    """
+    Generic Mamdani Fuzzy Inference System.
+    Operates on any numerical dataset without hardcoded feature names or universe bounds.
+    """
 
     def __init__(
         self,
         input_mfs: Dict[str, Dict[str, MembershipFunction]],
         output_mfs: Dict[str, MembershipFunction],
         rules: List[Dict[str, str]],
-        output_range: Tuple[float, float] = (420.0, 500.0),
+        output_range: Optional[Tuple[float, float]] = None,
         discretization_points: int = 500,
+        target_name: Optional[str] = None,
     ):
         """
         input_mfs: {
-            'AT': {'Low': MF, 'Medium': MF, 'High': MF},
-            'AP': {'Low': MF, 'Medium': MF, 'High': MF},
-            'RH': {'Low': MF, 'Medium': MF, 'High': MF}
+            'var1': {'Low': MF, 'Medium': MF, 'High': MF},
+            'var2': {'Low': MF, 'Medium': MF, 'High': MF}, ...
         }
-        output_mfs: {'Very_Low': MF, 'Low': MF, 'Medium': MF, 'High': MF, 'Very_High': MF} (or Low, Medium, High)
+        output_mfs: {'Low': MF, 'Medium': MF, 'High': MF, ...}
         rules: [
-            {'AT': 'Low', 'AP': 'High', 'RH': 'Low', 'PE': 'High'},
+            {'var1': 'Low', 'var2': 'High', ..., 'target_var': 'High'},
             ...
         ]
+        output_range: Tuple of (min, max) for defuzzification universe. If None, inferred from output_mfs.
+        discretization_points: Discretization resolution for centroid defuzzification.
+        target_name: Name of consequent key in rules. If None, auto-inferred.
         """
         self.input_mfs = input_mfs
         self.output_mfs = output_mfs
         self.rules = rules
-        self.output_range = output_range
+        self.input_names = list(input_mfs.keys())
+        self.target_name = target_name or _infer_target_name(rules, self.input_names)
+
+        if output_range is not None:
+            self.output_range = (float(output_range[0]), float(output_range[1]))
+        else:
+            self.output_range = _infer_output_range(output_mfs)
+
         self.discretization_points = discretization_points
 
         # Precompute output universe and pre-evaluated output MFs
-        self.y_universe = np.linspace(output_range[0], output_range[1], discretization_points)
+        self.y_universe = np.linspace(self.output_range[0], self.output_range[1], discretization_points)
         self.output_mf_curves = {
             name: mf.evaluate(self.y_universe)
             for name, mf in self.output_mfs.items()
         }
 
-    def evaluate_firing_strengths(self, at: float, ap: float, rh: float) -> np.ndarray:
-        """Calculates firing strengths for all rules for a single sample."""
+    def evaluate_firing_strengths(self, *args: float, **kwargs: float) -> np.ndarray:
+        """
+        Calculates firing strengths for all rules for a single sample.
+        Accepts inputs either as positional floats (matching self.input_names order)
+        or keyword arguments (variable name -> float).
+        """
+        if kwargs:
+            val_map = {name: float(kwargs[name]) for name in self.input_names if name in kwargs}
+        else:
+            val_map = {self.input_names[i]: float(args[i]) for i in range(min(len(args), len(self.input_names)))}
+
         strengths = np.empty(len(self.rules), dtype=float)
         for i, rule in enumerate(self.rules):
-            mu_at = self.input_mfs["AT"][rule["AT"]].evaluate(at)
-            mu_ap = self.input_mfs["AP"][rule["AP"]].evaluate(ap)
-            mu_rh = self.input_mfs["RH"][rule["RH"]].evaluate(rh)
-            strengths[i] = min(mu_at, mu_ap, mu_rh)
+            firings = []
+            for var in self.input_names:
+                if var in rule and var in val_map:
+                    term = rule[var]
+                    mf = self.input_mfs[var][term]
+                    firings.append(mf.evaluate(val_map[var]))
+            if firings:
+                strengths[i] = min(firings)
+            else:
+                strengths[i] = 1.0
+
         return strengths
 
-    def predict_one(self, at: float, ap: float, rh: float) -> Tuple[float, np.ndarray, np.ndarray]:
+    def predict_one(self, *args: float, **kwargs: float) -> Tuple[float, np.ndarray, np.ndarray]:
         """
-        Evaluates one data point.
+        Evaluates a single sample dynamically.
         Returns:
-            predicted_pe: float
+            predicted_value: float
             aggregated_curve: np.ndarray (for plotting)
             firing_strengths: np.ndarray (for rule analysis)
         """
-        strengths = self.evaluate_firing_strengths(at, ap, rh)
+        strengths = self.evaluate_firing_strengths(*args, **kwargs)
         aggregated = np.zeros_like(self.y_universe)
 
         for i, rule in enumerate(self.rules):
             alpha = strengths[i]
             if alpha > 0.0:
-                out_term = rule["PE"]
-                out_curve = self.output_mf_curves[out_term]
-                clipped = np.minimum(alpha, out_curve)
-                aggregated = np.maximum(aggregated, clipped)
+                out_term = rule.get(self.target_name)
+                if out_term is not None and out_term in self.output_mf_curves:
+                    out_curve = self.output_mf_curves[out_term]
+                    clipped = np.minimum(alpha, out_curve)
+                    aggregated = np.maximum(aggregated, clipped)
 
         denom = np.sum(aggregated)
         if denom > 1e-9:
             centroid = float(np.sum(self.y_universe * aggregated) / denom)
         else:
-            # Fallback to center of output universe
             centroid = float(np.mean(self.output_range))
 
         return centroid, aggregated, strengths
 
     def predict(self, data: Union[pd.DataFrame, np.ndarray]) -> np.ndarray:
         """
-        Vectorized batch evaluation for high performance on large test sets.
-        Accepts DataFrame with ['AT', 'AP', 'RH'] or 2D array of shape (N, 3).
+        Vectorized batch evaluation for arbitrary input dimensions and dataset structures.
+        Accepts DataFrame with matching feature columns or 2D array of shape (N, n_features).
         """
         if isinstance(data, pd.DataFrame):
-            at_vals = data["AT"].to_numpy(dtype=float)
-            ap_vals = data["AP"].to_numpy(dtype=float)
-            rh_vals = data["RH"].to_numpy(dtype=float)
+            input_arrays = [data[col].to_numpy(dtype=float) for col in self.input_names]
         else:
-            at_vals = data[:, 0]
-            ap_vals = data[:, 1]
-            rh_vals = data[:, 2]
+            arr_data = np.asarray(data, dtype=float)
+            input_arrays = [arr_data[:, i] for i in range(len(self.input_names))]
 
-        n_samples = len(at_vals)
+        n_samples = len(input_arrays[0])
 
-        # Precompute membership evaluations for all inputs
-        # Dict: input_name -> term -> array of shape (N,)
-        input_evals = {"AT": {}, "AP": {}, "RH": {}}
-        for term, mf in self.input_mfs["AT"].items():
-            input_evals["AT"][term] = mf.evaluate(at_vals)
-        for term, mf in self.input_mfs["AP"].items():
-            input_evals["AP"][term] = mf.evaluate(ap_vals)
-        for term, mf in self.input_mfs["RH"].items():
-            input_evals["RH"][term] = mf.evaluate(rh_vals)
+        # Precompute membership evaluations dynamically for each input variable
+        input_evals = {var: {} for var in self.input_names}
+        for idx, var in enumerate(self.input_names):
+            arr = input_arrays[idx]
+            for term, mf in self.input_mfs[var].items():
+                input_evals[var][term] = mf.evaluate(arr)
 
         # Compute firing strengths for all rules: shape (n_samples, n_rules)
         n_rules = len(self.rules)
@@ -122,35 +170,37 @@ class MamdaniFIS:
         rule_output_terms = []
 
         for r_idx, rule in enumerate(self.rules):
-            w_at = input_evals["AT"][rule["AT"]]
-            w_ap = input_evals["AP"][rule["AP"]]
-            w_rh = input_evals["RH"][rule["RH"]]
-            weights[:, r_idx] = np.minimum(np.minimum(w_at, w_ap), w_rh)
-            rule_output_terms.append(rule["PE"])
+            rule_firings = [input_evals[var][rule[var]] for var in self.input_names if var in rule]
+            if len(rule_firings) == 1:
+                weights[:, r_idx] = rule_firings[0]
+            elif len(rule_firings) > 1:
+                w = rule_firings[0]
+                for next_w in rule_firings[1:]:
+                    w = np.minimum(w, next_w)
+                weights[:, r_idx] = w
+            else:
+                weights[:, r_idx] = 1.0
 
-        # Group rules by output term for fast aggregation
-        # unique terms -> max firing weight for that term per sample: shape (n_samples,)
+            out_term = rule.get(self.target_name, list(self.output_mfs.keys())[0])
+            rule_output_terms.append(out_term)
+
+        # Group rules by output term for fast vector aggregation
         unique_terms = list(self.output_mfs.keys())
         term_max_weights = {term: np.zeros(n_samples, dtype=float) for term in unique_terms}
 
         for r_idx, out_term in enumerate(rule_output_terms):
-            term_max_weights[out_term] = np.maximum(term_max_weights[out_term], weights[:, r_idx])
+            if out_term in term_max_weights:
+                term_max_weights[out_term] = np.maximum(term_max_weights[out_term], weights[:, r_idx])
 
-        # Centroid defuzzification for each sample
-        # aggregated curve for sample i: max_term (min(alpha_i_term, curve_term))
-        # Vectorized across universe points
+        # Centroid defuzzification for each sample across output universe
         predictions = np.empty(n_samples, dtype=float)
         default_val = float(np.mean(self.output_range))
 
-        # Shape of term curves: (len(terms), n_points)
         term_curve_matrix = np.array([self.output_mf_curves[t] for t in unique_terms])  # (K, M)
 
         for i in range(n_samples):
-            # alphas for sample i: shape (K, 1)
             alphas = np.array([term_max_weights[t][i] for t in unique_terms])[:, np.newaxis]
-            # clipped curves: shape (K, M)
             clipped = np.minimum(alphas, term_curve_matrix)
-            # max over terms: shape (M,)
             agg = np.max(clipped, axis=0)
             denom = np.sum(agg)
             if denom > 1e-9:

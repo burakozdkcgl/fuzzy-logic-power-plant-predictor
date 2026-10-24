@@ -4,12 +4,12 @@ Generates all mandatory plots required by Section 3.5:
 1. Input and Output Membership Functions
 2. Actual vs Predicted Output Graphs
 3. Prediction Residual / Error Graphs
-4. 3D Input-Output Surface Graphs (AT vs AP -> PE, AT vs RH -> PE)
+4. 3D Input-Output Surface Graphs
 5. Representative 10+ Test Samples Comparison Table
 """
 
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple, Union
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -41,7 +41,7 @@ def plot_membership_functions(
     output_mfs: Optional[Dict[str, any]] = None,
     save_path: Optional[Path] = None,
     ranges: Optional[Dict[str, Tuple[float, float]]] = None,
-    target_name: str = "PE",
+    target_name: str = "Target",
 ):
     """Plots all input and output membership functions with parametric or auto-detected ranges."""
     n_plots = len(input_mfs) + (1 if output_mfs else 0)
@@ -103,6 +103,8 @@ def plot_actual_vs_predicted(
     sugeno_pred: np.ndarray,
     save_path: Optional[Path] = None,
     subset_n: int = 150,
+    target_name: str = "Target",
+    unit: Optional[str] = None,
 ):
     """
     Plots Actual vs. Predicted comparison:
@@ -110,15 +112,17 @@ def plot_actual_vs_predicted(
     2. Scatter plot with parity line (y = x) for both models.
     """
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.5))
+    unit_str = f" ({unit})" if unit else ""
 
     # 1. Line plot for subset
-    indices = np.arange(subset_n)
-    ax1.plot(indices, y_true[:subset_n], "k-", label="Actual PE", linewidth=1.8, alpha=0.85)
-    ax1.plot(indices, mamdani_pred[:subset_n], "r--", label="Mamdani Predicted", linewidth=1.4)
-    ax1.plot(indices, sugeno_pred[:subset_n], "b-.", label="Sugeno Predicted", linewidth=1.4)
-    ax1.set_title(f"Actual vs. Predicted PE (First {subset_n} Test Samples)", fontsize=12, fontweight="bold")
+    n_points = min(subset_n, len(y_true))
+    indices = np.arange(n_points)
+    ax1.plot(indices, y_true[:n_points], "k-", label=f"Actual {target_name}", linewidth=1.8, alpha=0.85)
+    ax1.plot(indices, mamdani_pred[:n_points], "r--", label="Mamdani Predicted", linewidth=1.4)
+    ax1.plot(indices, sugeno_pred[:n_points], "b-.", label="Sugeno Predicted", linewidth=1.4)
+    ax1.set_title(f"Actual vs. Predicted {target_name} (First {n_points} Test Samples)", fontsize=12, fontweight="bold")
     ax1.set_xlabel("Sample Index")
-    ax1.set_ylabel("Electrical Energy Output (PE - MW)")
+    ax1.set_ylabel(f"{target_name}{unit_str}")
     ax1.grid(True, linestyle="--", alpha=0.6)
     ax1.legend(loc="best")
 
@@ -131,9 +135,9 @@ def plot_actual_vs_predicted(
     ax2.plot([min_val, max_val], [min_val, max_val], "k--", linewidth=1.5, label="Ideal Line (y = x)")
     ax2.set_xlim(min_val, max_val)
     ax2.set_ylim(min_val, max_val)
-    ax2.set_title("Parity Plot: Actual vs. Predicted PE", fontsize=12, fontweight="bold")
-    ax2.set_xlabel("Actual PE (MW)")
-    ax2.set_ylabel("Predicted PE (MW)")
+    ax2.set_title(f"Parity Plot: Actual vs. Predicted {target_name}", fontsize=12, fontweight="bold")
+    ax2.set_xlabel(f"Actual {target_name}{unit_str}")
+    ax2.set_ylabel(f"Predicted {target_name}{unit_str}")
     ax2.grid(True, linestyle="--", alpha=0.6)
     ax2.legend(loc="upper left")
 
@@ -150,20 +154,23 @@ def plot_residuals(
     mamdani_pred: np.ndarray,
     sugeno_pred: np.ndarray,
     save_path: Optional[Path] = None,
+    target_name: str = "Target",
+    unit: Optional[str] = None,
 ):
     """Plots residual distributions and residual vs actual values."""
     mamdani_res = y_true - mamdani_pred
     sugeno_res = y_true - sugeno_pred
+    unit_str = f" ({unit})" if unit else ""
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.5))
 
-    # 1. Residuals vs Actual PE
+    # 1. Residuals vs Actual Target
     ax1.scatter(y_true, mamdani_res, color="red", alpha=0.25, s=15, label=f"Mamdani (mean={np.mean(mamdani_res):.2f})")
     ax1.scatter(y_true, sugeno_res, color="blue", alpha=0.25, s=15, label=f"Sugeno (mean={np.mean(sugeno_res):.2f})")
     ax1.axhline(0, color="black", linestyle="--", linewidth=1.2)
-    ax1.set_title("Residuals vs. Actual PE", fontsize=12, fontweight="bold")
-    ax1.set_xlabel("Actual PE (MW)")
-    ax1.set_ylabel("Residual Error (Actual - Predicted)")
+    ax1.set_title(f"Residuals vs. Actual {target_name}", fontsize=12, fontweight="bold")
+    ax1.set_xlabel(f"Actual {target_name}{unit_str}")
+    ax1.set_ylabel(f"Residual Error (Actual - Predicted){unit_str}")
     ax1.grid(True, linestyle="--", alpha=0.6)
     ax1.legend(loc="upper left")
 
@@ -172,7 +179,7 @@ def plot_residuals(
     ax2.hist(sugeno_res, bins=40, density=True, alpha=0.5, color="blue", label="Sugeno Residuals")
     ax2.axvline(0, color="black", linestyle="--", linewidth=1.2)
     ax2.set_title("Residual Error Distribution", fontsize=12, fontweight="bold")
-    ax2.set_xlabel("Residual Error (MW)")
+    ax2.set_xlabel(f"Residual Error{unit_str}")
     ax2.set_ylabel("Density")
     ax2.grid(True, linestyle="--", alpha=0.6)
     ax2.legend(loc="best")
@@ -193,7 +200,7 @@ def plot_3d_surfaces(
     grid_res: int = 30,
     input_ranges: Optional[Dict[str, Tuple[float, float]]] = None,
     var_names: Optional[Tuple[str, str, str]] = None,
-    target_name: str = "PE",
+    target_name: Optional[str] = None,
 ):
     """
     Generates two 3D surface graphs parametrically:
@@ -202,27 +209,35 @@ def plot_3d_surfaces(
     """
     fig = plt.figure(figsize=(15, 6))
 
+    resolved_target = (
+        target_name
+        or getattr(model, "target_name", None)
+        or "Target"
+    )
+
     # Identify variable names
     if var_names is None:
-        if hasattr(model, "input_mfs") and len(model.input_mfs) >= 3:
+        if hasattr(model, "input_names") and len(model.input_names) >= 3:
+            v1, v2, v3 = model.input_names[0], model.input_names[1], model.input_names[2]
+        elif hasattr(model, "input_mfs") and len(model.input_mfs) >= 3:
             v_keys = list(model.input_mfs.keys())
             v1, v2, v3 = v_keys[0], v_keys[1], v_keys[2]
         else:
-            v1, v2, v3 = "AT", "AP", "RH"
+            v1, v2, v3 = "Input1", "Input2", "Input3"
     else:
         v1, v2, v3 = var_names
 
-    # Determine input ranges
-    def get_var_range(var_name: str, default_min: float, default_max: float) -> Tuple[float, float]:
+    # Determine input ranges dynamically from membership functions
+    def get_var_range(var_name: str) -> Tuple[float, float]:
         if input_ranges and var_name in input_ranges:
             return input_ranges[var_name]
         if hasattr(model, "input_mfs") and var_name in model.input_mfs:
             return _detect_variable_range(model.input_mfs[var_name], margin=0.0)
-        return (default_min, default_max)
+        return (0.0, 1.0)
 
-    r_v1 = get_var_range(v1, 2.0, 36.0)
-    r_v2 = get_var_range(v2, 995.0, 1032.0)
-    r_v3 = get_var_range(v3, 25.0, 100.0)
+    r_v1 = get_var_range(v1)
+    r_v2 = get_var_range(v2)
+    r_v3 = get_var_range(v3)
 
     v1_range = np.linspace(r_v1[0], r_v1[1], grid_res)
     v2_range = np.linspace(r_v2[0], r_v2[1], grid_res)
@@ -243,10 +258,10 @@ def plot_3d_surfaces(
     target_grid1 = model.predict(df_pts1).reshape(V1_grid1.shape)
 
     surf1 = ax1.plot_surface(V1_grid1, V2_grid, target_grid1, cmap="viridis", edgecolor="none", alpha=0.9)
-    ax1.set_title(f"{model_name} Surface: {v1} & {v2} vs {target_name}\n({v3} fixed = {v3_fixed:.1f})", fontsize=11, fontweight="bold")
+    ax1.set_title(f"{model_name} Surface: {v1} & {v2} vs {resolved_target}\n({v3} fixed = {v3_fixed:.1f})", fontsize=11, fontweight="bold")
     ax1.set_xlabel(f"{v1}")
     ax1.set_ylabel(f"{v2}")
-    ax1.set_zlabel(f"{target_name}")
+    ax1.set_zlabel(f"{resolved_target}")
     fig.colorbar(surf1, ax=ax1, shrink=0.5, aspect=10)
 
     # Surface 2: v1 vs v3
@@ -261,10 +276,10 @@ def plot_3d_surfaces(
     target_grid2 = model.predict(df_pts2).reshape(V1_grid2.shape)
 
     surf2 = ax2.plot_surface(V1_grid2, V3_grid, target_grid2, cmap="plasma", edgecolor="none", alpha=0.9)
-    ax2.set_title(f"{model_name} Surface: {v1} & {v3} vs {target_name}\n({v2} fixed = {v2_fixed:.1f})", fontsize=11, fontweight="bold")
+    ax2.set_title(f"{model_name} Surface: {v1} & {v3} vs {resolved_target}\n({v2} fixed = {v2_fixed:.1f})", fontsize=11, fontweight="bold")
     ax2.set_xlabel(f"{v1}")
     ax2.set_ylabel(f"{v3}")
-    ax2.set_zlabel(f"{target_name}")
+    ax2.set_zlabel(f"{resolved_target}")
     fig.colorbar(surf2, ax=ax2, shrink=0.5, aspect=10)
 
     plt.tight_layout()
@@ -281,15 +296,24 @@ def generate_sample_comparison_table(
     sugeno_pred: np.ndarray,
     num_samples: int = 12,
     random_seed: int = 42,
+    target_col: Optional[str] = None,
 ) -> pd.DataFrame:
     """Creates a comparison table containing representative test samples as required by Section 3.5."""
     np.random.seed(random_seed)
     chosen_indices = np.linspace(0, len(test_df) - 1, num_samples, dtype=int)
 
+    # Determine target column
+    if target_col is not None:
+        target = target_col
+    elif "PE" in test_df.columns:
+        target = "PE"
+    else:
+        target = test_df.columns[-1]
+
     samples = test_df.iloc[chosen_indices].copy().reset_index(drop=True)
-    samples["Mamdani_PE"] = np.round(mamdani_pred[chosen_indices], 2)
-    samples["Sugeno_PE"] = np.round(sugeno_pred[chosen_indices], 2)
-    samples["Mamdani_Error"] = np.round(np.abs(samples["PE"] - samples["Mamdani_PE"]), 2)
-    samples["Sugeno_Error"] = np.round(np.abs(samples["PE"] - samples["Sugeno_PE"]), 2)
+    samples[f"Mamdani_{target}"] = np.round(mamdani_pred[chosen_indices], 2)
+    samples[f"Sugeno_{target}"] = np.round(sugeno_pred[chosen_indices], 2)
+    samples["Mamdani_Error"] = np.round(np.abs(samples[target] - samples[f"Mamdani_{target}"]), 2)
+    samples["Sugeno_Error"] = np.round(np.abs(samples[target] - samples[f"Sugeno_{target}"]), 2)
 
     return samples
