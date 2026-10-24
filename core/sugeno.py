@@ -30,44 +30,28 @@ class SugenoFIS:
         if self.default_val is not None:
             return float(self.default_val)
         if self.consequents:
-            if self.order == 0:
-                return float(np.mean(self.consequents))
-            elif isinstance(self.consequents[0], (list, tuple, np.ndarray)):
-                return float(np.mean([c[0] for c in self.consequents]))
+            return float(np.mean(self.consequents if self.order == 0 else [c[0] for c in self.consequents]))
         return 0.0
 
     def evaluate_rule_weights(self, *args: np.ndarray, **kwargs: np.ndarray) -> np.ndarray:
         """Computes firing weights of all rules. Shape: (n_samples, n_rules)."""
-        var_arrays = {}
-        if kwargs:
-            var_arrays.update(kwargs)
+        var_arrays = dict(kwargs)
         for idx, arr in enumerate(args):
             if idx < len(self.input_names):
                 var_arrays[self.input_names[idx]] = np.asarray(arr, dtype=float)
 
         first_var = self.input_names[0]
         n_samples = len(var_arrays[first_var])
-        n_rules = len(self.rules)
-        weights = np.empty((n_samples, n_rules), dtype=float)
+        weights = np.empty((n_samples, len(self.rules)), dtype=float)
 
-        evals = {}
-        for var in self.input_names:
-            evals[var] = {}
-            arr = var_arrays[var]
-            for term, mf in self.input_mfs[var].items():
-                evals[var][term] = mf.evaluate(arr)
+        evals = {
+            var: {t: mf.evaluate(var_arrays[var]) for t, mf in self.input_mfs[var].items()}
+            for var in self.input_names
+        }
 
         for r_idx, rule in enumerate(self.rules):
-            rule_firings = [evals[var][rule[var]] for var in self.input_names if var in rule]
-            if len(rule_firings) == 1:
-                weights[:, r_idx] = rule_firings[0]
-            elif len(rule_firings) > 1:
-                w = rule_firings[0]
-                for next_w in rule_firings[1:]:
-                    w = np.minimum(w, next_w)
-                weights[:, r_idx] = w
-            else:
-                weights[:, r_idx] = 1.0
+            firings = [evals[var][rule[var]] for var in self.input_names if var in rule]
+            weights[:, r_idx] = np.minimum.reduce(firings) if firings else 1.0
 
         return weights
 
@@ -76,22 +60,14 @@ class SugenoFIS:
         if self.consequents is None:
             raise ValueError("Sugeno consequents are not set. Provide consequents or call fit() first.")
 
-        if kw_inputs:
-            input_floats = [float(kw_inputs[name]) for name in self.input_names]
-        else:
-            input_floats = [float(v) for v in inputs]
-
+        input_floats = [float(kw_inputs[name]) for name in self.input_names] if kw_inputs else [float(v) for v in inputs]
         arrs = [np.array([v], dtype=float) for v in input_floats]
         w = self.evaluate_rule_weights(*arrs)[0]
-        n_rules = len(self.rules)
-        z = np.empty(n_rules, dtype=float)
 
-        for i, c in enumerate(self.consequents):
-            if self.order == 0:
-                z[i] = float(c)
-            else:
-                p0 = float(c[0])
-                z[i] = p0 + sum(float(c[j + 1]) * input_floats[j] for j in range(len(input_floats)))
+        if self.order == 0:
+            z = np.array(self.consequents, dtype=float)
+        else:
+            z = np.array([float(c[0]) + sum(float(c[j + 1]) * input_floats[j] for j in range(len(input_floats))) for c in self.consequents], dtype=float)
 
         w_sum = np.sum(w)
         pred = float(np.sum(w * z) / w_sum) if w_sum > 1e-9 else (float(np.mean(z)) if len(z) > 0 else self._get_fallback_value())
@@ -102,21 +78,18 @@ class SugenoFIS:
         if self.consequents is None:
             raise ValueError("Sugeno consequents are not set. Provide consequents or call fit() first.")
 
-        if isinstance(data, pd.DataFrame):
-            input_arrays = [data[col].to_numpy(dtype=float) for col in self.input_names]
-        else:
-            input_arrays = [data[:, i].astype(float) for i in range(len(self.input_names))]
+        input_arrays = [data[col].to_numpy(dtype=float) for col in self.input_names] if isinstance(data, pd.DataFrame) else [
+            data[:, i].astype(float) for i in range(len(self.input_names))
+        ]
 
         weights = self.evaluate_rule_weights(*input_arrays)
-        n_samples, n_rules = weights.shape
+        n_samples = len(input_arrays[0])
 
         if self.order == 0:
-            z = np.array(self.consequents, dtype=float)
-            numerator = np.dot(weights, z)
+            numerator = np.dot(weights, np.array(self.consequents, dtype=float))
         else:
-            params = np.array(self.consequents, dtype=float)
             X = np.column_stack([np.ones(n_samples)] + input_arrays)
-            z = np.dot(X, params.T)
+            z = np.dot(X, np.array(self.consequents, dtype=float).T)
             numerator = np.sum(weights * z, axis=1)
 
         denominator = np.sum(weights, axis=1)
@@ -126,7 +99,6 @@ class SugenoFIS:
         predictions = numerator / denominator
         if np.any(zero_mask):
             predictions[zero_mask] = self._get_fallback_value()
-
         return predictions
 
     def fit(
@@ -150,43 +122,32 @@ class SugenoFIS:
                 raise ValueError("Must provide target vector 'y' or specify 'target_col' within DataFrame 'X'.")
         else:
             y_arr = np.asarray(y, dtype=float)
-            if isinstance(X, pd.DataFrame):
-                input_arrays = [X[col].to_numpy(dtype=float) for col in self.input_names]
-            else:
-                input_arrays = [X[:, i].astype(float) for i in range(len(self.input_names))]
+            input_arrays = [X[col].to_numpy(dtype=float) for col in self.input_names] if isinstance(X, pd.DataFrame) else [
+                X[:, i].astype(float) for i in range(len(self.input_names))
+            ]
 
         self.default_val = float(np.mean(y_arr))
-
         weights = self.evaluate_rule_weights(*input_arrays)
         w_sums = np.sum(weights, axis=1, keepdims=True)
         w_sums[w_sums < 1e-9] = 1.0
         norm_weights = weights / w_sums
-
-        n_samples, n_rules = weights.shape
+        n_rules = weights.shape[1]
 
         if self.order == 0:
             A = norm_weights
-            ATA = A.T @ A + alpha_reg * np.eye(n_rules)
-            ATy = A.T @ y_arr
-            c = np.linalg.solve(ATA, ATy)
+            c = np.linalg.solve(A.T @ A + alpha_reg * np.eye(n_rules), A.T @ y_arr)
             self.consequents = [float(val) for val in c]
         else:
-            A_blocks = []
-            for r in range(n_rules):
-                beta_r = norm_weights[:, r : r + 1]
-                block_cols = [beta_r] + [beta_r * arr[:, np.newaxis] for arr in input_arrays]
-                A_blocks.append(np.column_stack(block_cols))
-
+            A_blocks = [
+                np.column_stack([norm_weights[:, r : r + 1]] + [norm_weights[:, r : r + 1] * arr[:, np.newaxis] for arr in input_arrays])
+                for r in range(n_rules)
+            ]
             A = np.hstack(A_blocks)
-            n_features = A.shape[1]
-            ATA = A.T @ A + alpha_reg * np.eye(n_features)
-            ATy = A.T @ y_arr
-            theta = np.linalg.solve(ATA, ATy)
-
+            theta = np.linalg.solve(A.T @ A + alpha_reg * np.eye(A.shape[1]), A.T @ y_arr)
             n_coefs = len(self.input_names) + 1
-            self.consequents = []
-            for r in range(n_rules):
-                idx = r * n_coefs
-                self.consequents.append([float(v) for v in theta[idx : idx + n_coefs]])
+            self.consequents = [
+                [float(v) for v in theta[r * n_coefs : (r + 1) * n_coefs]]
+                for r in range(n_rules)
+            ]
 
     fit_consequents = fit

@@ -1,6 +1,6 @@
-"""Fuzzy membership functions (Triangular, Trapezoidal, Gaussian)."""
+"""Fuzzy membership functions (Triangular, Trapezoidal, Gaussian) and universe utilities."""
 
-from typing import List, Union
+from typing import Dict, List, Tuple, Union
 import numpy as np
 
 
@@ -23,7 +23,6 @@ def trimf(x: Union[float, np.ndarray], params: List[float]) -> Union[float, np.n
         y[x_arr >= b] = 1.0
 
     y[x_arr == b] = 1.0
-
     return float(y.item()) if np.isscalar(x) else y
 
 
@@ -33,21 +32,15 @@ def trapmf(x: Union[float, np.ndarray], params: List[float]) -> Union[float, np.
     x_arr = np.asarray(x, dtype=float)
     y = np.zeros_like(x_arr)
 
-    # Left slope
     if b > a:
-        left = (a <= x_arr) & (x_arr < b)
-        y[left] = (x_arr[left] - a) / (b - a)
+        y[(a <= x_arr) & (x_arr < b)] = (x_arr[(a <= x_arr) & (x_arr < b)] - a) / (b - a)
     else:
         y[x_arr <= b] = 1.0
 
-    # Plateau
-    plateau = (b <= x_arr) & (x_arr <= c)
-    y[plateau] = 1.0
+    y[(b <= x_arr) & (x_arr <= c)] = 1.0
 
-    # Right slope
     if d > c:
-        right = (c < x_arr) & (x_arr <= d)
-        y[right] = (d - x_arr[right]) / (d - c)
+        y[(c < x_arr) & (x_arr <= d)] = (d - x_arr[(c < x_arr) & (x_arr <= d)]) / (d - c)
     else:
         y[x_arr >= c] = 1.0
 
@@ -62,6 +55,34 @@ def gaussmf(x: Union[float, np.ndarray], params: List[float]) -> Union[float, np
     x_arr = np.asarray(x, dtype=float)
     y = np.exp(-0.5 * ((x_arr - mean) / sigma) ** 2)
     return float(y.item()) if np.isscalar(x) else y
+
+
+def infer_universe_range(mfs: Dict[str, any], margin: float = 0.05) -> Tuple[float, float]:
+    """Infers plot/universe range from a dictionary of membership functions."""
+    all_points = []
+    for mf in mfs.values():
+        params = getattr(mf, "params", []) if not isinstance(mf, dict) else mf.get("params", [])
+        mf_type = (getattr(mf, "mf_type", "") if not isinstance(mf, dict) else mf.get("type", "")).lower()
+        if mf_type == "gaussmf" and len(params) >= 2:
+            mean, sigma = params[0], params[1]
+            all_points.extend([mean - 3.0 * sigma, mean + 3.0 * sigma])
+        elif params:
+            all_points.extend([params[0], params[-1]])
+
+    if not all_points:
+        return (0.0, 1.0)
+
+    p_min, p_max = min(all_points), max(all_points)
+    span = p_max - p_min if p_max > p_min else 1.0
+    return (p_min - margin * span, p_max + margin * span)
+
+
+def instantiate_mfs(mfs_dict: Dict[str, dict]) -> Dict[str, "MembershipFunction"]:
+    """Builds a dict of MembershipFunction objects from config sub-dictionary."""
+    return {
+        name: MembershipFunction(data["name"], data["type"], data["params"])
+        for name, data in mfs_dict.items()
+    }
 
 
 class MembershipFunction:

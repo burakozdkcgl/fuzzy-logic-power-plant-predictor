@@ -4,14 +4,12 @@
 import argparse
 import json
 from pathlib import Path
-import numpy as np
 import pandas as pd
 
-from core.membership import MembershipFunction
-from core.mamdani import MamdaniFIS
-from core.sugeno import SugenoFIS
-from core.metrics import calculate_metrics, benchmark_execution_time
-from core.visualizer import (
+from core import (
+    load_fuzzy_systems,
+    calculate_metrics,
+    benchmark_execution_time,
     plot_membership_functions,
     plot_actual_vs_predicted,
     plot_residuals,
@@ -28,17 +26,6 @@ def parse_args():
     parser.add_argument("--sugeno-order", type=int, default=None, choices=[0, 1], help="Sugeno order (0 or 1)")
     parser.add_argument("--output-dir", type=str, default="outputs", help="Output directory for plots and tables")
     return parser.parse_args()
-
-
-def load_membership_functions(mfs_dict: dict) -> dict:
-    """Builds MembershipFunction objects from dictionary."""
-    instantiated = {}
-    for var_name, terms in mfs_dict.items():
-        instantiated[var_name] = {
-            term_name: MembershipFunction(mf["name"], mf["type"], mf["params"])
-            for term_name, mf in terms.items()
-        }
-    return instantiated
 
 
 def main():
@@ -59,51 +46,22 @@ def main():
         summary_stats = json.load(f)
 
     config_path = project_root / args.config
-    if not config_path.exists():
-        raise FileNotFoundError(f"Config not found: {config_path}")
-
-    with open(config_path, "r", encoding="utf-8") as f:
-        config = json.load(f)
+    mamdani, sugeno, config = load_fuzzy_systems(config_path)
 
     print(f"\nLoaded Experiment: {config.get('experiment_name', args.config)}")
     print(f"Description: {config.get('description', '')}\n")
 
-    input_mfs = load_membership_functions(config["input_mfs"])
-    output_mfs = {
-        name: MembershipFunction(data["name"], data["type"], data["params"])
-        for name, data in config["output_mfs"].items()
-    }
-    rules = config["rules"]
-    output_range = tuple(config.get("output_range", [415.0, 505.0]))
-    disc_pts = config.get("discretization_points", 500)
+    if args.sugeno_order is not None:
+        sugeno.order = args.sugeno_order
 
-    mamdani = MamdaniFIS(
-        input_mfs=input_mfs,
-        output_mfs=output_mfs,
-        rules=rules,
-        output_range=output_range,
-        discretization_points=disc_pts,
-    )
-
-    sugeno_order = args.sugeno_order if args.sugeno_order is not None else config["sugeno"].get("order", 0)
-    sugeno_consequents = config["sugeno"].get("consequents")
-
-    sugeno = SugenoFIS(
-        input_mfs=input_mfs,
-        rules=rules,
-        consequents=sugeno_consequents,
-        order=sugeno_order,
-    )
-
-    if args.fit_sugeno or sugeno_consequents is None:
-        print(f"Calibrating Sugeno consequents (Order {sugeno_order}) on train set ({len(train_df):,} samples)...")
-        sugeno.fit(train_df, target_col="PE", order=sugeno_order)
+    if args.fit_sugeno or sugeno.consequents is None:
+        print(f"Calibrating Sugeno consequents (Order {sugeno.order}) on train set ({len(train_df):,} samples)...")
+        sugeno.fit(train_df, target_col="PE", order=sugeno.order)
 
     y_true = test_df["PE"].to_numpy(dtype=float)
     X_test = test_df[["AT", "AP", "RH"]]
 
     print(f"Running predictions on {len(test_df):,} test samples...")
-
     mamdani_total_ms, mamdani_sample_us = benchmark_execution_time(mamdani.predict, X_test, n_runs=3)
     mamdani_pred = mamdani.predict(X_test)
     mamdani_metrics = calculate_metrics(y_true, mamdani_pred)
@@ -149,15 +107,11 @@ def main():
     output_dir.mkdir(parents=True, exist_ok=True)
 
     print("Generating required visualization graphs...")
-    plot_membership_functions(input_mfs, output_mfs, save_path=output_dir / "membership_functions.png", target_name="PE")
+    plot_membership_functions(mamdani.input_mfs, mamdani.output_mfs, save_path=output_dir / "membership_functions.png", target_name="PE")
     plot_actual_vs_predicted(y_true, mamdani_pred, sugeno_pred, save_path=output_dir / "actual_vs_predicted.png", target_name="PE", unit="MW")
     plot_residuals(y_true, mamdani_pred, sugeno_pred, save_path=output_dir / "residuals.png", target_name="PE", unit="MW")
 
-    median_conditions = {
-        "AT": summary_stats["AT"]["median"],
-        "AP": summary_stats["AP"]["median"],
-        "RH": summary_stats["RH"]["median"],
-    }
+    median_conditions = {var: summary_stats[var]["median"] for var in ["AT", "AP", "RH"]}
     plot_3d_surfaces(mamdani, "Mamdani FIS", median_conditions, save_path=output_dir / "mamdani_surfaces.png", target_name="PE")
     plot_3d_surfaces(sugeno, "Sugeno FIS", median_conditions, save_path=output_dir / "sugeno_surfaces.png", target_name="PE")
 
@@ -165,17 +119,8 @@ def main():
     results_summary = {
         "experiment": config.get("experiment_name", args.config),
         "test_samples": len(test_df),
-        "mamdani": {
-            **mamdani_metrics,
-            "avg_time_per_sample_us": mamdani_sample_us,
-            "total_time_ms": mamdani_total_ms,
-        },
-        "sugeno": {
-            **sugeno_metrics,
-            "order": sugeno.order,
-            "avg_time_per_sample_us": sugeno_sample_us,
-            "total_time_ms": sugeno_total_ms,
-        },
+        "mamdani": {**mamdani_metrics, "avg_time_per_sample_us": mamdani_sample_us, "total_time_ms": mamdani_total_ms},
+        "sugeno": {**sugeno_metrics, "order": sugeno.order, "avg_time_per_sample_us": sugeno_sample_us, "total_time_ms": sugeno_total_ms},
     }
     with open(output_dir / "results_summary.json", "w", encoding="utf-8") as f:
         json.dump(results_summary, f, indent=4)
