@@ -1,5 +1,5 @@
 """
-BIM466 Fuzzy Logic Core Engine
+Generic Fuzzy Logic Core Engine.
 Domain-agnostic Mamdani and Sugeno Fuzzy Inference Systems for numerical prediction.
 """
 

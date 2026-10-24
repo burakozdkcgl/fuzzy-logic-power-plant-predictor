@@ -1,7 +1,7 @@
 """
-BIM466 Fuzzy Logic - Membership Functions
-Supports Triangular, Trapezoidal, and Gaussian membership functions.
-Both scalar and vectorized (NumPy array) inputs are supported.
+Generic Fuzzy Logic Membership Functions.
+Supports Triangular, Trapezoidal, and Gaussian membership functions
+with both scalar and vectorized (NumPy array) evaluation.
 """
 
 from typing import List, Union
@@ -17,21 +17,18 @@ def trimf(x: Union[float, np.ndarray], params: List[float]) -> Union[float, np.n
     x_arr = np.asarray(x, dtype=float)
     y = np.zeros_like(x_arr)
 
-    # Left slope
     if b > a:
         left_mask = (a <= x_arr) & (x_arr <= b)
         y[left_mask] = (x_arr[left_mask] - a) / (b - a)
     else:
         y[x_arr == b] = 1.0
 
-    # Right slope
     if c > b:
         right_mask = (b <= x_arr) & (x_arr <= c)
         y[right_mask] = (c - x_arr[right_mask]) / (c - b)
     else:
         y[x_arr == b] = 1.0
 
-    # Peak
     y[x_arr == b] = 1.0
 
     if np.isscalar(x):
@@ -87,14 +84,14 @@ def gaussmf(x: Union[float, np.ndarray], params: List[float]) -> Union[float, np
 
 
 class MembershipFunction:
-    """Wrapper class for a named fuzzy membership function."""
+    """Generic wrapper for named fuzzy membership functions."""
 
     def __init__(self, name: str, mf_type: str, params: List[float]):
         self.name = name
         self.mf_type = mf_type.lower()
         self.params = [float(p) for p in params]
 
-        if self.mf_type not in ["trimf", "trapmf", "gaussmf"]:
+        if self.mf_type not in ("trimf", "trapmf", "gaussmf"):
             raise ValueError(f"Unsupported membership function type: {mf_type}")
 
     def evaluate(self, x: Union[float, np.ndarray]) -> Union[float, np.ndarray]:

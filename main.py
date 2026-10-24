@@ -133,7 +133,7 @@ def main():
 
     if args.fit_sugeno or sugeno_consequents is None:
         print(f"Calibrating Sugeno consequents (Order {sugeno_order}) strictly on training set ({len(train_df):,} samples)...")
-        sugeno.fit_consequents(train_df, order=sugeno_order)
+        sugeno.fit(train_df, target_col="PE", order=sugeno_order)
 
     # 4. Run Predictions on Test Set (30% split, 2,871 samples)
     y_true = test_df["PE"].to_numpy(dtype=float)
@@ -181,7 +181,7 @@ def main():
     print("------------------------------------------------------------------------\n")
 
     # 6. Sample Comparison Table (Required by Section 3.5)
-    sample_table = generate_sample_comparison_table(test_df, mamdani_pred, sugeno_pred, num_samples=12)
+    sample_table = generate_sample_comparison_table(test_df, mamdani_pred, sugeno_pred, num_samples=12, target_col="PE")
     print("----------- REPRESENTATIVE TEST SAMPLES COMPARISON (Section 3.5) -----------")
     print(sample_table.to_string(index=False))
     print("----------------------------------------------------------------------------\n")

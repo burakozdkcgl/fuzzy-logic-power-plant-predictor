@@ -1,10 +1,8 @@
 """
-BIM466 Fuzzy Logic - Sugeno Fuzzy Inference System
-Features:
-- Identical antecedent structure and membership functions to Mamdani FIS.
-- Supports both Zero-Order (constant consequent) and First-Order (affine linear consequent).
-- Defuzzification: Weighted Average.
-- Parameter calibration strictly using training data.
+Generic Sugeno Fuzzy Inference System (FIS).
+Supports arbitrary input dimensions, Zero-Order (constant) and First-Order (affine linear) consequents.
+Defuzzification: Weighted Average.
+Consequent parameter fitting: Globally regularized least-squares strictly on training data.
 """
 
 from typing import Dict, List, Optional, Tuple, Union
@@ -26,25 +24,25 @@ class SugenoFIS:
         target_name: Optional[str] = None,
     ):
         """
-        input_mfs: Same structure as in MamdaniFIS.
-        rules: List of rules with antecedent terms, e.g. [{'var1': 'Low', 'var2': 'High'}, ...]
+        input_mfs: {var_name: {term_name: MembershipFunction, ...}, ...}
+        rules: [{var_1: term_1, var_2: term_2, ...}, ...]
         consequents:
-            - If order == 0: List of floats [c_1, c_2, ..., c_R]
-            - If order == 1: List of vectors [p0, p1, p2, ...]
-        order: 0 (zero-order) or 1 (first-order)
-        default_val: Optional fallback prediction when no rules fire.
-        target_name: Name of target variable (optional).
+            - Order 0: list of scalars [c_1, c_2, ..., c_R]
+            - Order 1: list of vectors [[p_0, p_1, ..., p_m], ...]
+        order: 0 (Zero-Order) or 1 (First-Order)
+        default_val: Fallback prediction when firing sum is near zero.
+        target_name: Optional label for the target variable.
         """
         self.input_mfs = input_mfs
         self.rules = rules
-        self.order = order
+        self.order = int(order)
         self.consequents = consequents
         self.input_names = list(input_mfs.keys())
         self.default_val = default_val
         self.target_name = target_name
 
     def _get_fallback_value(self) -> float:
-        """Determines the fallback value when zero rules fire."""
+        """Determines fallback prediction when no rules fire."""
         if self.default_val is not None:
             return float(self.default_val)
         if self.consequents is not None and len(self.consequents) > 0:
@@ -56,10 +54,9 @@ class SugenoFIS:
 
     def evaluate_rule_weights(self, *args: np.ndarray, **kwargs: np.ndarray) -> np.ndarray:
         """
-        Computes rule firing weights for each sample dynamically across all inputs.
-        Accepts inputs either as positional arrays (aligned with self.input_names)
-        or keyword arguments (variable name -> array).
-        Returns shape: (n_samples, n_rules)
+        Computes rule firing weights for each sample.
+        Accepts positional arrays (aligned with self.input_names) or kwargs (var_name -> array).
+        Returns: np.ndarray of shape (n_samples, n_rules)
         """
         var_arrays = {}
         if kwargs:
@@ -97,11 +94,9 @@ class SugenoFIS:
 
     def predict_one(self, *inputs: float, **kw_inputs: float) -> Tuple[float, np.ndarray, np.ndarray]:
         """
-        Evaluates a single sample dynamically.
-        Accepts inputs either as positional floats (aligned with self.input_names)
-        or keyword arguments (variable name -> float).
+        Evaluates a single sample.
         Returns:
-            predicted_pe: float
+            predicted_value: float
             rule_outputs (z): np.ndarray of shape (n_rules,)
             rule_weights (w): np.ndarray of shape (n_rules,)
         """
@@ -159,38 +154,38 @@ class SugenoFIS:
 
         return predictions
 
-    def fit_consequents(
+    def fit(
         self,
-        train_df: pd.DataFrame,
+        X: Union[pd.DataFrame, np.ndarray],
+        y: Optional[Union[pd.Series, np.ndarray]] = None,
         order: Optional[int] = None,
         alpha_reg: float = 1e-3,
-        input_cols: Optional[List[str]] = None,
         target_col: Optional[str] = None,
     ):
         """
-        Fits Sugeno consequent parameters using only the training data via
+        Fits Sugeno consequent parameters using only training data via
         globally regularized least-squares over normalized rule firings.
+        Completely domain-agnostic: accepts (X, y) or (train_df, target_col=...).
         """
         if order is not None:
-            self.order = order
+            self.order = int(order)
 
-        cols = input_cols or self.input_names
-        if target_col is not None:
-            target = target_col
-        elif self.target_name and self.target_name in train_df.columns:
-            target = self.target_name
-        else:
-            remaining_cols = [c for c in train_df.columns if c not in cols]
-            if "PE" in train_df.columns:
-                target = "PE"
-            elif remaining_cols:
-                target = remaining_cols[0]
+        # Handle (train_df, target_col) or (X, y) input flexibly
+        if y is None:
+            if isinstance(X, pd.DataFrame) and target_col is not None:
+                y_arr = X[target_col].to_numpy(dtype=float)
+                feature_cols = [c for c in self.input_names if c in X.columns] or [c for c in X.columns if c != target_col]
+                input_arrays = [X[col].to_numpy(dtype=float) for col in feature_cols]
             else:
-                target = train_df.columns[-1]
+                raise ValueError("Must provide target vector 'y' or specify 'target_col' within DataFrame 'X'.")
+        else:
+            y_arr = np.asarray(y, dtype=float)
+            if isinstance(X, pd.DataFrame):
+                input_arrays = [X[col].to_numpy(dtype=float) for col in self.input_names]
+            else:
+                input_arrays = [X[:, i].astype(float) for i in range(len(self.input_names))]
 
-        input_arrays = [train_df[col].to_numpy(dtype=float) for col in cols]
-        y = train_df[target].to_numpy(dtype=float)
-        self.default_val = float(np.mean(y))
+        self.default_val = float(np.mean(y_arr))
 
         weights = self.evaluate_rule_weights(*input_arrays)  # (N, R)
         w_sums = np.sum(weights, axis=1, keepdims=True)
@@ -202,7 +197,7 @@ class SugenoFIS:
         if self.order == 0:
             A = norm_weights
             ATA = A.T @ A + alpha_reg * np.eye(n_rules)
-            ATy = A.T @ y
+            ATy = A.T @ y_arr
             c = np.linalg.solve(ATA, ATy)
             self.consequents = [float(val) for val in c]
         else:
@@ -215,11 +210,14 @@ class SugenoFIS:
             A = np.hstack(A_blocks)
             n_features = A.shape[1]
             ATA = A.T @ A + alpha_reg * np.eye(n_features)
-            ATy = A.T @ y
+            ATy = A.T @ y_arr
             theta = np.linalg.solve(ATA, ATy)
 
-            n_coefs = len(cols) + 1
+            n_coefs = len(self.input_names) + 1
             self.consequents = []
             for r in range(n_rules):
                 idx = r * n_coefs
                 self.consequents.append([float(v) for v in theta[idx : idx + n_coefs]])
+
+    # Alias for backwards compatibility
+    fit_consequents = fit

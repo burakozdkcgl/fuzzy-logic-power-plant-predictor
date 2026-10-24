@@ -1,11 +1,11 @@
 """
-BIM466 Fuzzy Logic - Visualization Module
-Generates all mandatory plots required by Section 3.5:
+Generic Visualization Module for Fuzzy Inference Systems.
+Generates all plots required by Section 3.5:
 1. Input and Output Membership Functions
-2. Actual vs Predicted Output Graphs
-3. Prediction Residual / Error Graphs
+2. Actual vs. Predicted Output Graphs (Line & Parity Scatter)
+3. Prediction Residual / Error Graphs (Residuals vs. Target & Histogram)
 4. 3D Input-Output Surface Graphs
-5. Representative 10+ Test Samples Comparison Table
+5. Representative Test Samples Comparison Table
 """
 
 from pathlib import Path
@@ -91,6 +91,7 @@ def plot_membership_functions(
 
     plt.tight_layout()
     if save_path:
+        save_path = Path(save_path)
         save_path.parent.mkdir(parents=True, exist_ok=True)
         plt.savefig(save_path, dpi=300)
         print(f"Saved MF plot to: {save_path}")
@@ -143,6 +144,7 @@ def plot_actual_vs_predicted(
 
     plt.tight_layout()
     if save_path:
+        save_path = Path(save_path)
         save_path.parent.mkdir(parents=True, exist_ok=True)
         plt.savefig(save_path, dpi=300)
         print(f"Saved Actual vs. Predicted plot to: {save_path}")
@@ -186,6 +188,7 @@ def plot_residuals(
 
     plt.tight_layout()
     if save_path:
+        save_path = Path(save_path)
         save_path.parent.mkdir(parents=True, exist_ok=True)
         plt.savefig(save_path, dpi=300)
         print(f"Saved Residuals plot to: {save_path}")
@@ -195,7 +198,7 @@ def plot_residuals(
 def plot_3d_surfaces(
     model,
     model_name: str,
-    fixed_values: Dict[str, float],
+    fixed_values: Optional[Dict[str, float]] = None,
     save_path: Optional[Path] = None,
     grid_res: int = 30,
     input_ranges: Optional[Dict[str, Tuple[float, float]]] = None,
@@ -208,6 +211,7 @@ def plot_3d_surfaces(
     2. v1 vs v3 -> target (v2 held at fixed value)
     """
     fig = plt.figure(figsize=(15, 6))
+    fixed_dict = fixed_values or {}
 
     resolved_target = (
         target_name
@@ -243,8 +247,8 @@ def plot_3d_surfaces(
     v2_range = np.linspace(r_v2[0], r_v2[1], grid_res)
     v3_range = np.linspace(r_v3[0], r_v3[1], grid_res)
 
-    v2_fixed = fixed_values.get(v2, (r_v2[0] + r_v2[1]) / 2.0)
-    v3_fixed = fixed_values.get(v3, (r_v3[0] + r_v3[1]) / 2.0)
+    v2_fixed = fixed_dict.get(v2, (r_v2[0] + r_v2[1]) / 2.0)
+    v3_fixed = fixed_dict.get(v3, (r_v3[0] + r_v3[1]) / 2.0)
 
     # Surface 1: v1 vs v2
     ax1 = fig.add_subplot(121, projection="3d")
@@ -284,6 +288,7 @@ def plot_3d_surfaces(
 
     plt.tight_layout()
     if save_path:
+        save_path = Path(save_path)
         save_path.parent.mkdir(parents=True, exist_ok=True)
         plt.savefig(save_path, dpi=300)
         print(f"Saved 3D surface plot to: {save_path}")
@@ -302,13 +307,7 @@ def generate_sample_comparison_table(
     np.random.seed(random_seed)
     chosen_indices = np.linspace(0, len(test_df) - 1, num_samples, dtype=int)
 
-    # Determine target column
-    if target_col is not None:
-        target = target_col
-    elif "PE" in test_df.columns:
-        target = "PE"
-    else:
-        target = test_df.columns[-1]
+    target = target_col or test_df.columns[-1]
 
     samples = test_df.iloc[chosen_indices].copy().reset_index(drop=True)
     samples[f"Mamdani_{target}"] = np.round(mamdani_pred[chosen_indices], 2)

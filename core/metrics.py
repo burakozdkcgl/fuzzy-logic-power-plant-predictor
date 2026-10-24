@@ -1,10 +1,10 @@
 """
-BIM466 Fuzzy Logic - Evaluation Metrics
+Generic Evaluation Metrics for Fuzzy Inference Systems.
 Computes:
 - Mean Absolute Error (MAE)
 - Root Mean Squared Error (RMSE)
 - Coefficient of Determination (R-squared)
-- Average Execution Time per sample
+- Prediction Execution Time Benchmarks
 """
 
 import time
@@ -54,6 +54,6 @@ def benchmark_execution_time(
     n_samples = len(data)
 
     avg_total_time_ms = avg_time_sec * 1000.0
-    avg_per_sample_us = (avg_time_sec / n_samples) * 1_000_000.0
+    avg_per_sample_us = (avg_time_sec / n_samples) * 1_000_000.0 if n_samples > 0 else 0.0
 
     return avg_total_time_ms, avg_per_sample_us
