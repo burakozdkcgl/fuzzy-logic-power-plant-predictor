@@ -1,0 +1,198 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.2cm,top=1.0cm,bottom=1.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{tabularx}
+\usepackage{caption}
+
+% Section styling for compact professional look
+\titleformat{\section}{\normalsize\bfseries\color{blue!70!black}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\small\bfseries\color{black!85}}{}{0em}{}
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+\titlespacing*{\subsection}{0pt}{2pt}{1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.8pt}
+
+\begin{document}
+
+% --- HEADER ---
+\begin{center}
+    {\large \textbf{BİM466 Fuzzy Logic -- Homework 1 Solution Report}} \\[1pt]
+    {\small \textbf{Mamdani Fuzzy System Analysis, Inference Engines, and Defuzzification}} \\[1pt]
+    \footnotesize \textbf{Student Specification:} Leftmost Digit $= 2$, Rightmost Digit $= 2$ $\implies \mathbf{X} = [x_1, \, x_2]^T = [2, \, 2]^T$
+\end{center}
+\vspace{-6pt}
+\hrule
+\vspace{2pt}
+
+% --- SECTION 1 ---
+\section*{1. System Definition and Rule Base}
+The fuzzy system $F_1$ is a two-input single-output Mamdani controller with input domains $x_1, x_2 \in [-10, 10]$ and output domain $y \in [-15, 15]$.
+\begin{itemize}[noitemsep,topsep=0pt,leftmargin=*]
+    \footnotesize
+    \item \textbf{Input Membership Functions ($x_1, x_2$):} $N \colon [-10, -10, 0]$ (peak at $-10$), $Z \colon [-10, 0, 10]$ (peak at $0$), $P \colon [0, 10, 10]$ (peak at $10$).
+    \item \textbf{Output Membership Functions ($y$):} Symmetric triangular sets with half-width $5$ centered at $-10, -5, 0, 5, 10$ for $NB, N, Z, P, PB$.
+\end{itemize}
+
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Controller Rule Base ($3 \times 3$):}
+\begin{center}
+\footnotesize
+\begin{tabular}{c|ccc}
+\toprule
+$x_1 \backslash x_2$ & \textbf{P} & \textbf{Z} & \textbf{N} \\
+\midrule
+\textbf{P} & $PB$ & $P$ & $N$ \\
+\textbf{Z} & $PB$ & $Z$ & $Z$ \\
+\textbf{N} & $Z$ & $NB$ & $NB$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\footnotesize
+\textbf{Active Rules Observation:} \\
+Since both inputs are non-negative ($x_1=2, x_2=2 \ge 0$), the membership in fuzzy set $N$ is identically zero: $\mu_N(x_1) = 0$ and $\mu_N(x_2) = 0$. Consequently, all 5 rules that contain $N$ in their antecedent have firing strength 0. Thus, \textbf{only 4 rules fire} ($R_1, R_2, R_3, R_4$).
+\end{minipage}
+
+% --- SECTION 2 ---
+\section*{2. Part (a): Input Determination and Fuzzification (4 pt)}
+Following the assignment instructions, inputs are determined from the student ID:
+$$\text{Leftmost digit: } x_1 = 2, \quad \text{Rightmost digit: } x_2 = 2 \quad \implies \quad \mathbf{X} = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 2 \\ 2 \end{bmatrix}$$
+
+\begin{minipage}[c]{0.52\textwidth}
+\footnotesize
+\textbf{Fuzzification at $x_1 = 2$ and $x_2 = 2$:}
+\begin{itemize}[noitemsep,topsep=1pt,leftmargin=*]
+    \item \textbf{Negative ($N$):} Since $x = 2 > 0$, $\boldsymbol{\mu_N(2) = 0}$.
+    \item \textbf{Zero ($Z$):} Over $[0, 10]$, $\mu_Z(x) = \frac{10 - x}{10} \implies \boldsymbol{\mu_Z(2) = \frac{8}{10} = 0.8}$.
+    \item \textbf{Positive ($P$):} Over $[0, 10]$, $\mu_P(x) = \frac{x}{10} \implies \boldsymbol{\mu_P(2) = \frac{2}{10} = 0.2}$.
+\end{itemize}
+Because $x_1 = x_2 = 2$, both input variables yield identical membership values: $\mu_N = 0, \; \mu_Z = 0.8, \; \mu_P = 0.2$.
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\centering
+\includegraphics[width=\textwidth,height=2.3cm,keepaspectratio]{submission1_fig_input_mf.png}
+\captionof{figure}{\footnotesize Input MFs and operating points at $x_1=x_2=2$.}
+\end{minipage}
+
+% --- SECTION 3 ---
+\section*{3. Identification of Firing Rules and Firing Strengths}
+Evaluating all 9 rules with antecedents $x_1, x_2 \in \{P, Z, N\}$, the 4 active rules with non-zero firing strength are:
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{c X c c c c}
+\toprule
+\textbf{Rule} & \textbf{Linguistic Formulation} & \textbf{Conseq.} & \textbf{Max-Prod ($w_i = \mu_1 \cdot \mu_2$)} & \textbf{Max-Min ($w_i = \min(\mu_1, \mu_2)$)} & \textbf{Centroid $\bar{y}_i$} \\
+\midrule
+$R_1$ & IF $x_1$ is $P$ AND $x_2$ is $P$ & $PB$ & $0.2 \times 0.2 = \mathbf{0.04}$ & $\min(0.2, 0.2) = \mathbf{0.20}$ & $+10$ \\
+$R_2$ & IF $x_1$ is $P$ AND $x_2$ is $Z$ & $P$  & $0.2 \times 0.8 = \mathbf{0.16}$ & $\min(0.2, 0.8) = \mathbf{0.20}$ & $+5$ \\
+$R_3$ & IF $x_1$ is $Z$ AND $x_2$ is $P$ & $PB$ & $0.8 \times 0.2 = \mathbf{0.16}$ & $\min(0.8, 0.2) = \mathbf{0.20}$ & $+10$ \\
+$R_4$ & IF $x_1$ is $Z$ AND $x_2$ is $Z$ & $Z$  & $0.8 \times 0.8 = \mathbf{0.64}$ & $\min(0.8, 0.8) = \mathbf{0.80}$ & $0$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{-2pt}
+\footnotesize
+\textit{Check sum of weights:} For Max-Product, $\sum_{i=1}^{4} w_i = 0.04 + 0.16 + 0.16 + 0.64 = 1.00$.
+
+\clearpage
+
+% --- SECTION 4 ---
+\section*{4. Part (b): Max-Product Inference \& Weighted Average of Centroids (48 pt)}
+In the max-product inference engine, conjunction is computed via product $t$-norm, scaling the consequent membership functions: $\mu_{C_i}(y) = w_i \cdot \mu_{B_i}(y)$.
+\begin{itemize}[noitemsep,topsep=0pt,leftmargin=*]
+    \footnotesize
+    \item \textbf{Consequent Centroids:} Because all output fuzzy sets are symmetric triangles, their centroids correspond to their peak values: $\bar{y}_{PB} = 10, \; \bar{y}_{P} = 5, \; \bar{y}_{Z} = 0, \; \bar{y}_{N} = -5, \; \bar{y}_{NB} = -10$.
+    \item \textbf{Defuzzification Method:} \textit{Weighted Average of Centroids} calculates the output as the weighted sum of centroids divided by the sum of firing strengths.
+\end{itemize}
+
+\begin{minipage}[c]{0.53\textwidth}
+\footnotesize
+\textbf{Standard Rule-Wise Centroid Formula:}
+\begin{align*}
+    y^* &= \frac{\sum_{i=1}^{4} w_i \cdot \bar{y}_i}{\sum_{i=1}^{4} w_i} = \frac{w_1 \bar{y}_{PB} + w_2 \bar{y}_{P} + w_3 \bar{y}_{PB} + w_4 \bar{y}_{Z}}{w_1 + w_2 + w_3 + w_4} \\[2pt]
+        &= \frac{0.04(10) + 0.16(5) + 0.16(10) + 0.64(0)}{0.04 + 0.16 + 0.16 + 0.64} \\[2pt]
+        &= \frac{0.40 + 0.80 + 1.60 + 0.00}{1.00} = \mathbf{2.80}
+\end{align*}
+\textit{Combined Consequent Alternative:} If rules mapping to the same fuzzy set ($R_1, R_3 \to PB$) are combined via $\max$ first: $w_{PB} = \max(0.04, 0.16) = 0.16$, yielding:
+$$y^* = \frac{0.16(10) + 0.16(5) + 0.64(0)}{0.16 + 0.16 + 0.64} = \frac{2.40}{0.96} = \mathbf{2.50}$$
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.45\textwidth}
+\centering
+\includegraphics[width=\textwidth,height=2.7cm,keepaspectratio]{submission1_fig_part_b.png}
+\captionof{figure}{\footnotesize Scaled consequents and defuzzified centroids.}
+\end{minipage}
+
+% --- SECTION 5 ---
+\section*{5. Part (c): Max-Min Inference \& Bisector of Area (BOA) Defuzzification (48 pt)}
+In the max-min inference engine, the firing strengths clip (truncate) each consequent fuzzy set at level $w_i = \min(\mu_1, \mu_2)$:
+\begin{itemize}[noitemsep,topsep=0pt,leftmargin=*]
+    \footnotesize
+    \item $R_1, R_3 \implies \mu_{C_{PB}}(y) = \min(0.20, \mu_{PB}(y))$ clipped at height $0.20$ over domain $[5, 15]$.
+    \item $R_2 \implies \mu_{C_P}(y) = \min(0.20, \mu_{P}(y))$ clipped at height $0.20$ over domain $[0, 10]$.
+    \item $R_4 \implies \mu_{C_Z}(y) = \min(0.80, \mu_{Z}(y))$ clipped at height $0.80$ over domain $[-5, 5]$.
+\end{itemize}
+
+\textbf{Fuzzy Aggregation:} $\mu_{agg}(y) = \max\left(\mu_{C_Z}(y), \, \mu_{C_P}(y), \, \mu_{C_{PB}}(y)\right)$.
+
+\begin{minipage}[c]{0.53\textwidth}
+\footnotesize
+\textbf{Piecewise Geometry of $\mu_{agg}(y)$ and Exact Area Breakdown:}
+\begin{enumerate}[noitemsep,topsep=0pt,leftmargin=*]
+    \item $y \in [-5, -1]$: Ramp $1 + y/5 \implies A_1 = \frac{1}{2}(4)(0.8) = \mathbf{1.60}$
+    \item $y \in [-1, 1]$: Plateau at $0.8 \implies A_2 = (2)(0.8) = \mathbf{1.60}$
+    \item $y \in [1, 4]$: Ramp down $1 - y/5$ from $0.8$ to $0.2 \implies A_3 = \frac{0.8 + 0.2}{2}(3) = \mathbf{1.50}$
+    \item $y \in [4, 14]$: Plateau at $0.2$ (union of $P, PB$) $\implies A_4 = (10)(0.2) = \mathbf{2.00}$
+    \item $y \in [14, 15]$: Ramp down $\frac{15 - y}{5} \implies A_5 = \frac{1}{2}(1)(0.2) = \mathbf{0.10}$
+\end{enumerate}
+\textbf{Total Area:} $A_{\text{total}} = 1.60 + 1.60 + 1.50 + 2.00 + 0.10 = \mathbf{6.80}$.\\
+\textbf{Bisector Target Half-Area:} $A_{\text{half}} = \frac{6.80}{2} = \mathbf{3.40}$.
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.45\textwidth}
+\centering
+\includegraphics[width=\textwidth,height=2.7cm,keepaspectratio]{submission1_fig_part_c.png}
+\captionof{figure}{\footnotesize Aggregated fuzzy area and Bisector of Area $y_{BOA}$.}
+\end{minipage}
+
+\vspace{2pt}
+\footnotesize
+\textbf{Analytical Bisector ($y_{BOA}$) Derivation:} \\
+Accumulating area from $y = -5$:
+\begin{itemize}[noitemsep,topsep=0pt,leftmargin=*]
+    \item Up to $y = 1$: $\text{Area} = A_1 + A_2 = 1.60 + 1.60 = 3.20 < 3.40$.
+    \item Up to $y = 4$: $\text{Area} = 3.20 + 1.50 = 4.70 > 3.40$.
+\end{itemize}
+Therefore, $y_{BOA}$ lies strictly inside the interval $[1, 4]$ where $\mu_{agg}(y) = 1 - \frac{y}{5}$. The required remaining area is $\Delta A = 3.40 - 3.20 = 0.20$:
+$$\int_{1}^{y_{BOA}} \left(1 - \frac{y}{5}\right) dy = 0.20 \quad \implies \quad \left[ y - \frac{y^2}{10} \right]_{1}^{y_{BOA}} = 0.20 \quad \implies \quad \left( y_{BOA} - \frac{y_{BOA}^2}{10} \right) - 0.90 = 0.20$$
+Rearranging into standard quadratic form:
+$$y_{BOA}^2 - 10 y_{BOA} + 11 = 0 \quad \implies \quad y_{BOA} = \frac{10 \pm \sqrt{100 - 4(1)(11)}}{2} = 5 \pm \sqrt{14}$$
+Since $y_{BOA} \in [1, 4]$, we reject the extraneous root $5 + \sqrt{14} \approx 8.7417$ and obtain the exact closed-form solution:
+$$\mathbf{y_{BOA} = 5 - \sqrt{14} \approx 1.25834}$$
+
+% --- SECTION 6 ---
+\section*{6. Final Comparative Results Summary}
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{l X c c c}
+\toprule
+\textbf{Part} & \textbf{Inference Engine} & \textbf{Defuzzification Method} & \textbf{Exact Expression} & \textbf{Final Output} \\
+\midrule
+\textbf{Part (a)} & Input Mapping & ID Fuzzification ($x_1=2, x_2=2$) & $\mathbf{X} = [2, \, 2]^T$ & $\mu_N=0, \; \mu_Z=0.8, \; \mu_P=0.2$ \\
+\textbf{Part (b)} & Max-Product & Weighted Average of Centroids & $2.80 / 1.00$ & $\mathbf{y^* = 2.80}$ (or $2.50$ merged) \\
+\textbf{Part (c)} & Max-Min & Bisector of Area (BOA) & $\mathbf{5 - \sqrt{14}}$ & $\mathbf{y_{BOA} \approx 1.2583}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

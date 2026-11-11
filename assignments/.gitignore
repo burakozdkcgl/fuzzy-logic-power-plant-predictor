@@ -1,0 +1,19 @@
+# LaTeX temporary and auxiliary files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.synctex(busy)
+*.synctex.gz
+*.toc
+*.vrb
+*.upa
+*.upb
+*.xdv
+*.run.xml
+*.bcf
