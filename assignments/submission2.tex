@@ -1,0 +1,246 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, left=1.3cm, right=1.3cm, top=1.4cm, bottom=1.4cm, headheight=21pt, headsep=10pt]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tcolorbox}
+
+% Color definitions (Modern Dark Charcoal / Slate Gray Theme - identical to HW1)
+\definecolor{primary}{RGB}{33, 37, 41}        % Dark Charcoal Gray (Header / Section Titles)
+\definecolor{secondary}{RGB}{73, 80, 87}     % Medium Dark Slate Gray (Dividers / Accents)
+\definecolor{lightbg}{RGB}{248, 249, 250}     % Clean Neutral Gray Tint
+\definecolor{boxborder}{RGB}{108, 117, 125}   % Muted Border Gray
+
+% Header & Footer
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{secondary}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.3pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{black!20}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[L]{\small\sffamily\color{primary}\textbf{Assignment Solution Submission Report}}
+\fancyhead[R]{\small\sffamily\color{secondary}\textbf{\thepage\ / \pageref{LastPage}}}
+\fancyfoot[L]{\footnotesize\sffamily\color{black!60}Takagi-Sugeno-Kang (TSK) Fuzzy Inference, Min vs. Product T-Norm Defuzzification}
+\fancyfoot[R]{\footnotesize\sffamily\color{black!60}Input: $\mathbf{X}=[x,\,y]^T=[2,\,2]^T$}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0.6pt}
+    \renewcommand{\headrule}{\hbox to\headwidth{\color{secondary}\leaders\hrule height \headrulewidth\hfill}}
+    \renewcommand{\footrulewidth}{0.3pt}
+    \renewcommand{\footrule}{\hbox to\headwidth{\color{black!20}\leaders\hrule height \footrulewidth\hfill}}
+    \fancyhead[L]{\small\sffamily\color{primary}\textbf{Assignment Solution Submission Report}}
+    \fancyhead[R]{\small\sffamily\color{secondary}\textbf{\thepage\ / \pageref{LastPage}}}
+    \fancyfoot[L]{\footnotesize\sffamily\color{black!60}Takagi-Sugeno-Kang (TSK) Fuzzy Inference, Min vs. Product T-Norm Defuzzification}
+    \fancyfoot[R]{\footnotesize\sffamily\color{black!60}Input: $\mathbf{X}=[x,\,y]^T=[2,\,2]^T$}
+}
+
+% Section styling (clean unnumbered dark charcoal section titles with slate gray rule)
+\titleformat{\section}{\small\bfseries\color{primary}\sffamily}{}{0em}{}[\vspace{1pt}{\color{secondary}\hrule height 0.5pt}]
+\titlespacing*{\section}{0pt}{3.5pt}{1.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.6pt}
+
+\tcbset{
+    colback=lightbg,
+    colframe=secondary,
+    boxrule=0.6pt,
+    arc=0mm,
+    sharp corners,
+    left=5pt, right=5pt, top=3pt, bottom=3pt
+}
+
+\begin{document}
+
+% --- TITLE HEADER ---
+\begin{tcolorbox}[colback=black!85,colframe=black!95,coltext=white,sharp corners,boxrule=0.8pt,top=4pt,bottom=4pt,left=6pt,right=6pt]
+\begin{minipage}{0.62\textwidth}
+    {\normalsize\bfseries\color{white}\sffamily BIM466 Fuzzy Logic --- Assignment Solution Submission Report} \\[2pt]
+    {\footnotesize\color{white!90}\textbf{Topic:} Two-Input First-Order Sugeno System Analysis, T-Norm Operators \& Defuzzification}
+\end{minipage}
+\hfill
+\begin{minipage}{0.36\textwidth}
+    \raggedleft
+    \footnotesize\color{white}
+    \textbf{Student ID Digits:} Left $= 2$, Right $= 2$ \\
+    \textbf{Evaluated Input:} $\mathbf{X} = [x, \, y]^T = [2, \, 2]^T$
+\end{minipage}
+\end{tcolorbox}
+\vspace{-4pt}
+
+% =========================================================================
+% SECTION: SYSTEM DEFINITION
+% =========================================================================
+\section*{Fuzzy System Architecture \& Input Membership Functions}
+The investigated system is a two-input single-output first-order Takagi-Sugeno-Kang (TSK) model. Unlike Mamdani systems where consequents are fuzzy sets requiring geometric defuzzification, a first-order Sugeno model represents rule consequents as crisp affine linear functions $z_i(x, y) = p_i x + q_i y + r_i$.
+\begin{itemize}[noitemsep,topsep=0pt,leftmargin=*]
+    \footnotesize
+    \item \textbf{Input Membership Functions for $x \in [-18, 32]$:} Two asymmetric triangular sets defined analytically as:
+    $$\text{Small}(x) = \text{triangle}(x; -15, 5, 15) = \begin{cases} 0 & x \le -15 \text{ or } x \ge 15 \\ \frac{x + 15}{20} & -15 \le x \le 5 \\ \frac{15 - x}{10} & 5 \le x \le 15 \end{cases}, \quad
+      \text{Large}(x) = \text{triangle}(x; 0, 20, 30) = \begin{cases} 0 & x \le 0 \text{ or } x \ge 30 \\ \frac{x}{20} & 0 \le x \le 20 \\ \frac{30 - x}{10} & 20 \le x \le 30 \end{cases}$$
+    \item \textbf{Input Membership Functions for $y \in [-12, 22]$:} Two asymmetric triangular sets defined analytically as:
+    $$\text{Small}(y) = \text{triangle}(y; -10, -5, 10) = \begin{cases} 0 & y \le -10 \text{ or } y \ge 10 \\ \frac{y + 10}{5} & -10 \le y \le -5 \\ \frac{10 - y}{15} & -5 \le y \le 10 \end{cases}, \quad
+      \text{Large}(y) = \text{triangle}(y; 0, 10, 20) = \begin{cases} 0 & y \le 0 \text{ or } y \ge 20 \\ \frac{y}{10} & 0 \le y \le 10 \\ \frac{20 - y}{10} & 10 \le y \le 20 \end{cases}$$
+    \item \textbf{First-Order Consequent Hyperplanes:} Four local linear control surfaces:
+    $$R_1: z_1 = -x + 4y + 1, \quad R_2: z_2 = -2y + 1, \quad R_3: z_3 = -6x + 7, \quad R_4: z_4 = x + 3y + 1$$
+\end{itemize}
+
+\begin{center}
+    \vspace{-4pt}
+    \includegraphics[width=0.98\textwidth,height=2.30cm,keepaspectratio]{submission2_fig_overview.png}
+    \vspace{-4pt}
+    \captionof{figure}{\footnotesize Input fuzzy partitions for $x$ and $y$, evaluated operating point $(x, y) = (2, 2)$, and rule consequent levels $z_i(2, 2)$.}
+\end{center}
+\vspace{-6pt}
+
+% =========================================================================
+% SECTION: PART (a)
+% =========================================================================
+\section*{Part (a): Input Mapping \& Detailed Fuzzification}
+Following the assignment guidelines, the operating inputs are uniquely derived from the student ID (leftmost digit $= 2$, rightmost digit $= 2$):
+$$\mathbf{X} = \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 2 \\ 2 \end{bmatrix}$$
+Evaluating each input membership function analytically at the designated operating point $(x = 2, \, y = 2)$:
+\begin{itemize}[noitemsep,topsep=0pt,leftmargin=*]
+    \footnotesize
+    \item \textbf{Input $x = 2$ Analytical Fuzzification:}
+    \begin{itemize}[noitemsep,topsep=0pt]
+        \item $\text{Small}(x)$: Operating point $x = 2$ lies on the ascending ramp $[-15, 5] \implies \mu_{\text{Small}}(2) = \frac{2 - (-15)}{5 - (-15)} = \frac{17}{20} = \mathbf{0.8500}$.
+        \item $\text{Large}(x)$: Operating point $x = 2$ lies on the ascending ramp $[0, 20] \implies \mu_{\text{Large}}(2) = \frac{2 - 0}{20 - 0} = \frac{2}{20} = \frac{1}{10} = \mathbf{0.1000}$.
+        \item Completeness: $\mu_{\text{Small}}(2) + \mu_{\text{Large}}(2) = 0.8500 + 0.1000 = 0.9500$ (well-defined covering over the working domain).
+    \end{itemize}
+    \item \textbf{Input $y = 2$ Analytical Fuzzification:}
+    \begin{itemize}[noitemsep,topsep=0pt]
+        \item $\text{Small}(y)$: Operating point $y = 2$ lies on the descending ramp $[-5, 10] \implies \mu_{\text{Small}}(2) = \frac{10 - 2}{10 - (-5)} = \frac{8}{15} \approx \mathbf{0.533333}$.
+        \item $\text{Large}(y)$: Operating point $y = 2$ lies on the ascending ramp $[0, 10] \implies \mu_{\text{Large}}(2) = \frac{2 - 0}{10 - 0} = \frac{2}{10} = \frac{1}{5} = \mathbf{0.2000}$.
+        \item Completeness: $\mu_{\text{Small}}(2) + \mu_{\text{Large}}(2) = \frac{8}{15} + \frac{3}{15} = \frac{11}{15} \approx 0.733333$.
+    \end{itemize}
+\end{itemize}
+Consequently, both input variables produce strictly non-zero membership vectors: $\boldsymbol{\mu}(x) = [0.8500, \, 0.1000]^T$ and $\boldsymbol{\mu}(y) = [8/15, \, 0.2000]^T$.
+
+% =========================================================================
+% SECTION: RULE BASE & CONSEQUENT EVALUATION
+% =========================================================================
+\section*{Rule Base Evaluation \& Firing Strength Execution}
+Because all antecedent memberships are strictly positive ($\mu > 0$), \textbf{all 4 rules in the rule base fire simultaneously}:
+
+\vspace{1pt}
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{c X c c c c}
+\toprule
+\textbf{Rule} & \textbf{Antecedent Formulation} & \textbf{Conseq. Equation} & \textbf{Value $z_i$} & \textbf{Min T-Norm ($w_i^{\min}$)} & \textbf{Product T-Norm ($w_i^{\text{prod}}$)} \\
+\midrule
+$R_1$ & IF $x$ is Small AND $y$ is Small & $z_1 = -x + 4y + 1$ & $\mathbf{+7}$ & $\min(\frac{17}{20}, \, \frac{8}{15}) = \mathbf{\frac{8}{15} \approx 0.5333}$  & $\frac{17}{20} \times \frac{8}{15} = \mathbf{\frac{34}{75} \approx 0.4533}$ \\
+$R_2$ & IF $x$ is Small AND $y$ is Large & $z_2 = -2y + 1$     & $\mathbf{-3}$ & $\min(\frac{17}{20}, \, \frac{1}{5}) = \mathbf{\frac{1}{5} = 0.2000}$        & $\frac{17}{20} \times \frac{1}{5} = \mathbf{\frac{17}{100} = 0.1700}$ \\
+$R_3$ & IF $x$ is Large AND $y$ is Small & $z_3 = -6x + 7$     & $\mathbf{-5}$ & $\min(\frac{1}{10}, \, \frac{8}{15}) = \mathbf{\frac{1}{10} = 0.1000}$      & $\frac{1}{10} \times \frac{8}{15} = \mathbf{\frac{4}{75} \approx 0.0533}$ \\
+$R_4$ & IF $x$ is Large AND $y$ is Large & $z_4 = x + 3y + 1$  & $\mathbf{+9}$ & $\min(\frac{1}{10}, \, \frac{1}{5}) = \mathbf{\frac{1}{10} = 0.1000}$       & $\frac{1}{10} \times \frac{1}{5} = \mathbf{\frac{1}{50} = 0.0200}$ \\
+\midrule
+\multicolumn{4}{l}{\textbf{Sum of Firing Strengths ($\sum_{i=1}^4 w_i$):}} & $\sum w_i^{\min} = \mathbf{\frac{14}{15} \approx 0.9333}$ & $\sum w_i^{\text{prod}} = \mathbf{\frac{209}{300} \approx 0.6967}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% =========================================================================
+% SECTION: INDIVIDUAL RULE CONSEQUENT ANALYSIS
+% =========================================================================
+\section*{Individual Rule Consequent Analysis \& Local Planar Geometry}
+In a first-order Sugeno architecture, each rule output represents a tangent hyperplane with distinct local sensitivities (partial derivatives):
+\begin{itemize}[noitemsep,topsep=0pt,leftmargin=*]
+    \footnotesize
+    \item \textbf{Rule 1 ($R_1$):} $z_1(x, y) = -x + 4y + 1 \implies \nabla z_1 = [-1, \, +4]^T$. Evaluating at $(2, 2)$: $z_1 = -(2) + 4(2) + 1 = \mathbf{+7.00}$. The strong positive slope along $y$ drives the output significantly upward in the primary quadrant.
+    \item \textbf{Rule 2 ($R_2$):} $z_2(x, y) = -2y + 1 \implies \nabla z_2 = [0, \, -2]^T$. Evaluating at $(2, 2)$: $z_2 = -2(2) + 1 = \mathbf{-3.00}$. Independent of $x$; acts as a damping term against high values of $y$.
+    \item \textbf{Rule 3 ($R_3$):} $z_3(x, y) = -6x + 7 \implies \nabla z_3 = [-6, \, 0]^T$. Evaluating at $(2, 2)$: $z_3 = -6(2) + 7 = \mathbf{-5.00}$. Independent of $y$; exerts strong negative feedback when $x$ transitions toward large values.
+    \item \textbf{Rule 4 ($R_4$):} $z_4(x, y) = x + 3y + 1 \implies \nabla z_4 = [+1, \, +3]^T$. Evaluating at $(2, 2)$: $z_4 = 2 + 3(2) + 1 = \mathbf{+9.00}$. Synergistic positive gradient along both coordinates producing the maximum local output.
+\end{itemize}
+
+\clearpage
+
+% =========================================================================
+% SECTION: PART (b)
+% =========================================================================
+\section*{Part (b): Minimum T-Norm Inference \& Defuzzification}
+Under the minimum t-norm operator ($T_{\min}(a, b) = \min(a, b)$), conjunction is governed by the limiting antecedent constraint. The global crisp output is computed via the standard Takagi-Sugeno weighted average formula:
+$z^* = \frac{\sum_{i=1}^{4} w_i^{\min} z_i}{\sum_{i=1}^{4} w_i^{\min}}$.
+
+\begin{minipage}[c]{0.54\textwidth}
+\footnotesize
+\textbf{1. Firing Weight Summation ($\sum w_i^{\min}$):}
+$$\sum_{i=1}^{4} w_i^{\min} = \frac{8}{15} + \frac{1}{5} + \frac{1}{10} + \frac{1}{10} = \frac{8+3+3}{15} = \mathbf{\frac{14}{15} \approx 0.933333}$$
+\textbf{2. Weighted Consequent Summation ($\sum w_i^{\min} z_i$):}
+$$\sum_{i=1}^{4} w_i^{\min} z_i = \left(\frac{8}{15}\right)(7) + \left(\frac{1}{5}\right)(-3) + \left(\frac{1}{10}\right)(-5) + \left(\frac{1}{10}\right)(9)$$
+$$= \frac{56}{15} - \frac{9}{15} - \frac{1}{2} + \frac{9}{10} = \frac{47}{15} + \frac{6}{15} = \mathbf{\frac{53}{15} \approx 3.533333}$$
+\textbf{3. Exact Analytical Defuzzification ($z_{\min}^*$):}
+$$z_{\min}^* = \frac{\sum w_i^{\min} z_i}{\sum w_i^{\min}} = \frac{53/15}{14/15} = \frac{53}{14} = \mathbf{3\frac{11}{14} \approx 3.785714}$$
+\textbf{4. Normalized Weight Distribution ($\bar{w}_i = w_i / \sum w$):}
+$$\bar{w}_1 = \frac{4}{7} \approx \mathbf{57.14\%}, \quad \bar{w}_2 = \frac{3}{14} \approx \mathbf{21.43\%}, \quad \bar{w}_3 = \bar{w}_4 = \frac{3}{28} \approx \mathbf{10.71\%}$$
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.44\textwidth}
+\centering
+\includegraphics[width=\textwidth,height=2.85cm,keepaspectratio]{submission2_fig_part_b.png}
+\captionof{figure}{\footnotesize Min t-norm weights $w_i^{\min}$, contributions $w_i z_i$, and $z^*$.}
+\end{minipage}
+
+% =========================================================================
+% SECTION: PART (c)
+% =========================================================================
+\section*{Part (c): Product T-Norm Inference \& Defuzzification}
+Under the algebraic product t-norm operator ($T_{\text{prod}}(a, b) = a \cdot b$), conjunction models probabilistic interaction between antecedents:
+$z^* = \frac{\sum_{i=1}^{4} w_i^{\text{prod}} z_i}{\sum_{i=1}^{4} w_i^{\text{prod}}}$.
+
+\begin{minipage}[c]{0.54\textwidth}
+\footnotesize
+\textbf{1. Firing Weight Summation ($\sum w_i^{\text{prod}}$):}
+$$\sum_{i=1}^{4} w_i^{\text{prod}} = \frac{34}{75} + \frac{17}{100} + \frac{4}{75} + \frac{1}{50} = \frac{152 + 51 + 6}{300} = \mathbf{\frac{209}{300} \approx 0.696667}$$
+\textbf{2. Weighted Consequent Summation ($\sum w_i^{\text{prod}} z_i$):}
+$$\sum_{i=1}^{4} w_i^{\text{prod}} z_i = \left(\frac{34}{75}\right)(7) + \left(\frac{17}{100}\right)(-3) + \left(\frac{4}{75}\right)(-5) + \left(\frac{1}{50}\right)(9)$$
+$$= \frac{238}{75} - \frac{51}{100} - \frac{20}{75} + \frac{9}{50} = \frac{872 - 153 + 54}{300} = \mathbf{\frac{773}{300} \approx 2.576667}$$
+\textbf{3. Exact Analytical Defuzzification ($z_{\text{prod}}^*$):}
+$$z_{\text{prod}}^* = \frac{\sum w_i^{\text{prod}} z_i}{\sum w_i^{\text{prod}}} = \frac{773/300}{209/300} = \frac{773}{209} = \mathbf{3\frac{146}{209} \approx 3.698565}$$
+\textbf{4. Normalized Weight Distribution ($\bar{w}_i = w_i / \sum w$):}
+$$\bar{w}_1 \approx \mathbf{65.07\%}, \quad \bar{w}_2 \approx \mathbf{24.40\%}, \quad \bar{w}_3 \approx \mathbf{7.66\%}, \quad \bar{w}_4 \approx \mathbf{2.87\%}$$
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.44\textwidth}
+\centering
+\includegraphics[width=\textwidth,height=2.85cm,keepaspectratio]{submission2_fig_part_c.png}
+\captionof{figure}{\footnotesize Product t-norm weights $w_i^{\text{prod}}$, contributions $w_i z_i$, and $z^*$.}
+\end{minipage}
+
+% =========================================================================
+% SECTION: COMPARATIVE RESULTS SUMMARY & DISCUSSION
+% =========================================================================
+\section*{Final Comparative Results Summary \& Discussion}
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{l X c c c}
+\toprule
+\textbf{Problem Part} & \textbf{Inference Operator} & \textbf{Weighted Average Formula} & \textbf{Exact Fractional Value} & \textbf{Defuzzified Output $z^*$} \\
+\midrule
+\textbf{Part (a)} & Input Fuzzification & ID Mapping ($\mathbf{X}=[2, 2]^T$) & $\mu_S(x)=0.85, \, \mu_L(x)=0.10$ & $\mu_S(y)=8/15, \, \mu_L(y)=0.20$ \\
+\textbf{Part (b)} & Minimum T-Norm ($T_{\min}$) & $z^* = \frac{\sum w_i^{\min} z_i}{\sum w_i^{\min}}$ & $\frac{53/15}{14/15} = \frac{53}{14}$ & $\mathbf{z_{\min}^* = \frac{53}{14} \approx 3.785714}$ \\
+\textbf{Part (c)} & Product T-Norm ($T_{\text{prod}}$) & $z^* = \frac{\sum w_i^{\text{prod}} z_i}{\sum w_i^{\text{prod}}}$ & $\frac{773/300}{209/300} = \frac{773}{209}$ & $\mathbf{z_{\text{prod}}^* = \frac{773}{209} \approx 3.698565}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{-3pt}
+\footnotesize
+\textbf{Engineering Insights \& Comparative Synthesis:}
+\begin{enumerate}[noitemsep,topsep=0pt,leftmargin=*]
+    \item \textbf{T-Norm Attenuation \& Total Weight Conservation:} The minimum operator evaluates conjunction via the weakest constraint ($T_{\min}(a, b) = \min(a, b)$), preserving higher firing strengths across all rules ($\sum w_i^{\min} = 14/15 \approx 0.9333$). In contrast, algebraic multiplication ($T_{\text{prod}}(a, b) = a \cdot b$) compounds fractional degrees, reducing total activated weight to $\sum w_i^{\text{prod}} = 209/300 \approx 0.6967$.
+    \item \textbf{Weight Concentration in Dominant Rules:} Because $(x, y) = (2, 2)$ lies predominantly in the $\text{Small} \times \text{Small}$ region ($\mu_S(x)=0.85, \mu_S(y) \approx 0.533$), $R_1$ carries the primary share of the system response ($57.14\%$ in Min vs $65.07\%$ in Product). Product t-norm penalizes cross-rules with small memberships ($R_3$ and $R_4$ have $\mu_L(x)=0.10$), drastically attenuating their relative shares ($R_4$ drops from $10.71\%$ in Min to $2.87\%$ in Product).
+    \item \textbf{Directional Bias Shift:} Because $R_4$ possesses a large positive consequent ($z_4 = +9.00$), its aggressive suppression under product t-norm reduces its upward pull on the numerator, causing the defuzzified output to shift downward from $z^* = 3.7857$ to $z^* = 3.6986$ ($\Delta z = -0.0871$).
+    \item \textbf{Smoothness \& Control Surface Continuity:} While the minimum t-norm generates piecewise planar hyperplanes with gradient discontinuities (creases) along the multidimensional ridge $\mu_X = \mu_Y$, the product t-norm guarantees an infinitely differentiable ($C^\infty$) control manifold across the continuous interpolation space, ensuring bumpless control actuator commands.
+    \item \textbf{Computational Complexity \& Real-Time Implementation:} While $T_{\min}$ relies purely on bitwise comparison operations ($O(1)$ without floating-point multiplier circuits), $T_{\text{prod}}$ requires floating-point multiplication. However, in modern embedded architectures, the differentiability of the product-based Sugeno model allows analytical derivation of gradients for real-time adaptive tuning (e.g., ANFIS gradient descent algorithms), making it the industry standard for neuro-fuzzy control.
+\end{enumerate}
+
+\end{document}
