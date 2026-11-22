@@ -345,7 +345,7 @@ Figure~\ref{fig:arch} presents the complete block diagram of the comparative fuz
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.45\textwidth]{system_architecture.png}
+  \includegraphics[height=7cm,keepaspectratio]{system_architecture.png}
   \caption{End-to-end comparative fuzzy inference system architecture for CCPP power output prediction.}
   \label{fig:arch}
 \end{figure}
@@ -557,7 +557,7 @@ Each input variable is partitioned into three linguistic terms: \textbf{Low}, \t
 
 \begin{figure}[H]
   \centering
-  \includegraphics[height=3.0cm,keepaspectratio]{mf_inputs.png}
+  \includegraphics[height=9.0cm,keepaspectratio]{mf_inputs.png}
   \caption{Input variable membership functions for $AT$, $AP$, and $RH$ with shaded membership regions.}
   \label{fig:mf_inputs}
 \end{figure}
@@ -840,8 +840,8 @@ To examine localized prediction fidelity at the instance level, Table~\ref{tab:s
 
 \begin{table}[H]
   \centering
-  \small
-  \renewcommand{\arraystretch}{1.15}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.03}
   \begin{tabular}{crrrrrrrc}
     \toprule
     \rowcolor{headerbg}
@@ -876,7 +876,7 @@ To examine localized prediction fidelity at the instance level, Table~\ref{tab:s
   \label{tab:samples_10}
 \end{table}
 
-Sugeno achieves a lower absolute prediction error on 8 out of the 10 representative test samples. For instance, on Sample 2 ($AT = 20.21^\circ\text{C}$, $AP = 1018.50\ \text{hPa}$, $RH = 82.73\%$), the Mamdani system assigns an output set yielding $+11.27\ \text{MW}$ error due to fuzzy discretisation quantization, whereas Sugeno's local linear plane limits error to $+2.66\ \text{MW}$.
+Sugeno achieves lower absolute prediction error on 8 of 10 test samples. For instance, on Sample 2 ($AT = 20.21^\circ\text{C}$, $AP = 1018.50\ \text{hPa}$, $RH = 82.73\%$), Mamdani yields $+11.27\ \text{MW}$ error from fuzzy discretisation quantization, whereas Sugeno's local linear plane limits error to $+2.66\ \text{MW}$.
 
 % =========================================================================
 % 8 DISCUSSION
@@ -885,7 +885,7 @@ Sugeno achieves a lower absolute prediction error on 8 out of the 10 representat
 
 \subsection{Accuracy and Interpretability Trade-off}
 
-\begin{itemize}[noitemsep, topsep=3pt, leftmargin=18pt]
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=16pt]
   \item \textbf{Mamdani --- White-Box Interpretability:} Mamdani outputs are natural language propositions (e.g., \textit{``IF Ambient Temperature is High AND Pressure is Low THEN Output is Low''}). Plant operators can inspect and validate individual rules without mathematical background. Expanding to seven output fuzzy sets improved $R^2$ to $0.8181$, but continuous regression remains constrained by fuzzy discretisation.
 
   \item \textbf{Sugeno --- Functional Precision:} Sugeno fits local affine hyperplanes to each fuzzy subspace. Its weighted average defuzzification acts as a smooth interpolation mechanism between linear models, achieving excellent fidelity ($R^2 = 0.9271$, $\text{RMSE} = 4.62\ \text{MW}$). The trade-off is reduced linguistic transparency, as consequents are multi-variable algebraic equations.
@@ -894,24 +894,26 @@ Sugeno achieves a lower absolute prediction error on 8 out of the 10 representat
 \subsection{Surface Smoothness and Continuity}
 
 Comparing Figures~\ref{fig:mamdani_surfaces} and~\ref{fig:sugeno_surfaces} highlights structural differences:
-\begin{itemize}[noitemsep, topsep=3pt, leftmargin=18pt]
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=16pt]
   \item Mamdani surfaces display plateau-like regions and stepped transitions caused by clipping implication over discrete output sets. These discontinuities can induce actuator oscillation in closed-loop control applications.
   \item Sugeno surfaces are smooth, continuously differentiable, and free of step discontinuities, which is essential for automated dispatch controllers where derivative smoothness prevents oscillation.
 \end{itemize}
 
 \subsection{Membership Function Parameter Effects}
 
-The choice of trapezoidal shoulder functions at domain extrema is a critical design decision. Flat-topped shoulders ensure that \textbf{extreme operating conditions} (very cold mornings, very high pressure days) receive a full membership grade of 1.0 rather than a partial value, preventing underestimation of their influence on rule firing. The central triangular functions for the ``Medium'' term provide sharp transitions around training data median values, maximising sensitivity in the most frequently observed operating range. Alternative Gaussian membership functions were considered but rejected due to their non-zero tails outside the universe of discourse, which can produce unexpected rule activations at domain boundaries.
+Trapezoidal shoulder functions at domain extrema ensure that \textbf{extreme operating conditions} receive full membership (1.0), preventing underestimation of their rule firing influence. Central triangular functions for ``Medium'' terms provide sharp transitions around training medians, maximising sensitivity in frequent operating regimes. Gaussian functions were evaluated but rejected due to non-zero tails outside the universe of discourse that cause spurious boundary activations.
 
 \subsection{Rule Base Effects and Coverage Analysis}
 
-The complete 27-rule base ($3 \times 3 \times 3$) ensures \textbf{universal coverage}: for any input combination $(AT, AP, RH)$ within the universe of discourse, at least one rule fires with non-zero strength. Key thermodynamic rule patterns are:
-\begin{itemize}[noitemsep, topsep=3pt, leftmargin=18pt]
-  \item \textbf{Rules 1--9} (Low AT): All yield High or Very High $PE$, consistent with high compressor intake density at low temperatures.
-  \item \textbf{Rules 19--27} (High AT): All yield Very Low or Low $PE$, consistent with reduced mass flow at elevated temperatures.
-  \item \textbf{Rules 7--9} (Low AT, High AP): The combined effect of high pressure and low temperature yields maximum output, consistent with the thermodynamic identity $\rho \propto P/T$.
+The complete 27-rule base ($3 \times 3 \times 3$) ensures \textbf{universal coverage}: at least one rule fires with non-zero strength across all operating points. Key thermodynamic patterns are:
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=16pt]
+  \item \textbf{Rules 1--9} (Low $AT$): Yield High or Very High $PE$, capturing high compressor intake density.
+  \item \textbf{Rules 19--27} (High $AT$): Yield Very Low or Low $PE$, reflecting reduced mass flow at high temperatures.
+  \item \textbf{Rules 7--9} (Low $AT$, High $AP$): Combined high pressure and low temperature yield peak power ($\rho \propto P/T$).
 \end{itemize}
-In the Sugeno system, rules with similar antecedent firing regions but different consequent hyperplane slopes allow piecewise-linear approximation of the non-linear $PE(AT,AP,RH)$ function, with $R^2 = 0.9271$ on the test partition.
+In Sugeno, rules with adjacent antecedent regions but differing hyperplane slopes provide smooth piecewise-linear approximation of the non-linear $PE(AT,AP,RH)$ manifold ($R^2 = 0.9271$).
+
+\newpage
 
 \subsection{Computational Cost and Efficiency}
 
