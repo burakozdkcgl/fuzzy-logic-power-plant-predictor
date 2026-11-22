@@ -1,0 +1,96 @@
+# =========================================================================
+# LaTeX Temporary, Auxiliary, and Compiled PDF Files (docs/)
+# =========================================================================
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.synctex
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.vrb
+*.upa
+*.upb
+*.xdv
+*.run.xml
+*.bcf
+*.lot
+*.lof
+*.idx
+*.ilg
+*.ind
+*.glo
+*.gls
+*.glg
+*.acn
+*.acr
+*.alg
+*.ist
+*.mw
+*.pdf
+
+# =========================================================================
+# Python Cache and Bytecode
+# =========================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# =========================================================================
+# Streamlit & Web Framework Caches
+# =========================================================================
+.streamlit/
+*.pyc
+
+# =========================================================================
+# Operating System & Editor Files
+# =========================================================================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*~
+
+# =========================================================================
+# Auto-generated Figures, Plots & Datasets
+# =========================================================================
+figures/
+data/

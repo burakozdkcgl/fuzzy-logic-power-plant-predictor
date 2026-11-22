@@ -1,0 +1,469 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{lmodern}
+\usepackage{array}
+
+\tcbuselibrary{skins}
+
+% =========================================================================
+% THEME BASE
+% =========================================================================
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% =========================================================================
+% COLOR PALETTE
+% =========================================================================
+\definecolor{primary}{RGB}{15, 42, 80}
+\definecolor{secondary}{RGB}{58, 74, 95}
+\definecolor{accent}{RGB}{204, 85, 0}
+\definecolor{accentlt}{RGB}{255, 155, 80}
+\definecolor{success}{RGB}{25, 110, 70}
+\definecolor{rowalt}{RGB}{235, 242, 252}
+\definecolor{headerbg}{RGB}{15, 42, 80}
+\definecolor{lightbg}{RGB}{245, 248, 252}
+\definecolor{warnbg}{RGB}{255, 248, 230}
+\definecolor{greenbg}{RGB}{228, 248, 236}
+
+% =========================================================================
+% BEAMER COLORS
+% =========================================================================
+\setbeamercolor{palette primary}{bg=primary, fg=white}
+\setbeamercolor{palette secondary}{bg=secondary, fg=white}
+\setbeamercolor{palette tertiary}{bg=primary!85, fg=white}
+\setbeamercolor{palette quaternary}{bg=primary, fg=white}
+\setbeamercolor{structure}{fg=primary}
+\setbeamercolor{title}{bg=primary, fg=white}
+\setbeamercolor{frametitle}{bg=primary, fg=white}
+\setbeamercolor{block title}{bg=primary!90, fg=white}
+\setbeamercolor{block body}{bg=lightbg, fg=black}
+\setbeamercolor{block title alerted}{bg=accent!85, fg=white}
+\setbeamercolor{block body alerted}{bg=warnbg, fg=black}
+\setbeamercolor{block title example}{bg=success!80, fg=white}
+\setbeamercolor{block body example}{bg=greenbg, fg=black}
+\setbeamercolor{normal text}{fg=black!88}
+\setbeamercolor{itemize item}{fg=accent}
+\setbeamercolor{itemize subitem}{fg=secondary}
+\setbeamercolor{enumerate item}{fg=primary}
+
+% =========================================================================
+% BEAMER FONTS
+% =========================================================================
+\setbeamerfont{title}{size=\Large, series=\bfseries, family=\sffamily}
+\setbeamerfont{subtitle}{size=\normalsize, series=\mdseries, family=\sffamily}
+\setbeamerfont{frametitle}{size=\normalsize, series=\bfseries, family=\sffamily}
+\setbeamerfont{block title}{size=\small, series=\bfseries, family=\sffamily}
+\setbeamerfont{block body}{size=\small}
+
+% =========================================================================
+% BEAMER TEMPLATES
+% =========================================================================
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.40\paperwidth,ht=2.4ex,dp=1ex,left,leftskip=4pt]{palette primary}%
+      \usebeamerfont{author in head/foot}\insertshortauthor\ \textbar\ BİM466 Fuzzy Logic
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.40\paperwidth,ht=2.4ex,dp=1ex,center]{palette secondary}%
+      \usebeamerfont{title in head/foot}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.20\paperwidth,ht=2.4ex,dp=1ex,right,rightskip=4pt]{palette tertiary}%
+      \usebeamerfont{date in head/foot}
+      Slide \insertframenumber\ / \inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+\setbeamertemplate{itemize item}{\color{accent}\textbullet}
+\setbeamertemplate{itemize subitem}{\color{secondary}$\triangleright$}
+\setbeamertemplate{enumerate item}{\color{primary}\bfseries\insertenumlabel.}
+
+% =========================================================================
+% GRAPHICS PATH
+% =========================================================================
+\graphicspath{{../figures/}{figures/}}
+
+% =========================================================================
+% CUSTOM COLUMN TYPE
+% =========================================================================
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% =========================================================================
+% TITLE METADATA
+% =========================================================================
+\title[Mamdani vs.\ Sugeno FIS --- CCPP]{%
+  Dataset-Based Comparison of\\
+  \textbf{Mamdani} and \textbf{Sugeno} Fuzzy Inference Systems}
+\subtitle{Net Electrical Energy Output Prediction for Combined Cycle Power Plant}
+\author[Group 13 --- BİM466]{%
+  Student One \and Student Two \and Student Three}
+\institute[ESTU]{%
+  Department of Computer Engineering \quad\textbar\quad Faculty of Engineering\\
+  \textbf{Eskişehir Technical University}}
+\date[Fall 2026]{BİM466 Fuzzy Logic Course Project \quad\textbullet\quad November 2026}
+
+% =========================================================================
+\begin{document}
+% =========================================================================
+
+% =========================================================================
+% SLIDE 1 — Title (0:30)
+% =========================================================================
+\begin{frame}
+  \titlepage
+  \vspace{-0.3cm}
+  \begin{center}
+    \footnotesize
+    \begin{tabular}{ccc}
+      \textbf{Dataset:} UCI CCPP (ID: 294, $N=9{,}568$) &
+      \textbf{Inputs:} $AT$, $AP$, $RH$ &
+      \textbf{Target:} Net Output $PE$ (MW) \\
+    \end{tabular}
+  \end{center}
+\end{frame}
+
+% =========================================================================
+% SLIDE 2 — Problem Definition (0:45) — Student 1
+% =========================================================================
+\begin{frame}{Problem Definition \& System Architecture%
+  \hfill\small\color{white!80}[0:45] \textbar\ Student 1}
+
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \begin{block}{Thermodynamic Context}
+        \begin{itemize}\setlength\itemsep{3pt}
+          \item Combined Cycle Plants couple \textbf{Brayton} (gas) and \textbf{Rankine} (steam) cycles.
+          \item Atmospheric conditions dictate compressor intake mass flow:
+            \[ \rho = \frac{P_{\text{amb}}}{R\,T_{\text{amb}}}, \quad \dot{m} = \rho A v \]
+          \item Non-linear $AT$, $AP$, $RH$ interactions make physics-based dispatch models difficult.
+          \item \textbf{Objective:} Compare \textcolor{primary}{\textbf{Mamdani}} (linguistic) vs.\ \textcolor{accent}{\textbf{Sugeno}} (functional) FIS for $PE$ prediction.
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.54\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{system_architecture.png}\\[2pt]
+      {\scriptsize \textbf{Figure:} End-to-end comparative FIS pipeline architecture.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 3 — Dataset & Variables (1:00) — Student 1
+% =========================================================================
+\begin{frame}{Dataset \& Variable Characteristics%
+  \hfill\small\color{white!80}[1:00] \textbar\ Student 1}
+
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}\setlength\itemsep{4pt}
+        \item \textbf{Source:} UCI ML Repository --- Kaya et al.\ (2012)
+        \item \textbf{Size:} 9{,}568 full-load hourly observations (2006--2011)
+        \item \textbf{Split:} \textcolor{success}{\textbf{70\% Train}} ($6{,}697$) / \textcolor{accent}{\textbf{30\% Test}} ($2{,}871$) --- seed 42
+      \end{itemize}
+
+      \vspace{6pt}
+      \renewcommand{\arraystretch}{1.4}
+      \begin{tabular}{clc}
+        \toprule
+        \rowcolor{headerbg}
+        \textcolor{white}{\textbf{Var}} &
+        \textcolor{white}{\textbf{Physical Role}} &
+        \textcolor{white}{\textbf{$r$ vs PE}} \\
+        \midrule
+        $AT$ & Ambient Temp (°C) & \textcolor{accent}{\textbf{$-$0.948}} \\
+        \rowcolor{rowalt}
+        $AP$ & Pressure (hPa) & \textcolor{success}{\textbf{$+$0.518}} \\
+        $RH$ & Humidity (\%) & \textcolor{success}{\textbf{$+$0.390}} \\
+        \rowcolor{rowalt}
+        $PE$ & \textit{Target}: Net Output (MW) & --- \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+
+    \begin{column}{0.46\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{correlation_heatmap.png}\\[2pt]
+      {\scriptsize \textbf{Figure:} Pearson correlation matrix (Training partition).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 4 — Preprocessing & Fuzzification (1:15) — Student 1
+% =========================================================================
+\begin{frame}{Data Preprocessing \& Antecedent Fuzzification%
+  \hfill\small\color{white!80}[1:15] \textbar\ Student 1}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}\setlength\itemsep{3pt}
+        \item \textbf{Data Quality:} Zero missing values; 72 outliers retained (1.07\% --- genuine meteorological extremes)
+        \item \textbf{3 Linguistic Terms per Input:} \textit{Low}, \textit{Medium}, \textit{High}
+        \item \textbf{Hybrid MF Geometry:}
+          \begin{itemize}
+            \item Shoulder \textbf{trapezoids} at extrema $\Rightarrow$ full coverage, no dead zones
+            \item Central symmetric \textbf{triangles} $\Rightarrow$ sharp sensitivity at median
+          \end{itemize}
+        \item \textbf{Boundaries from Training Percentiles:}\\[2pt]
+          \footnotesize
+          \begin{tabular}{lll}
+            $AT$: & Low $\le 18$°C & High $\ge 20.3$°C \\
+            $AP$: & Low $\le 1013$ & High $\ge 1013$ hPa \\
+            $RH$: & Low $\le 75$\% & High $\ge 75$\% \\
+          \end{tabular}
+        \normalsize
+        \item \textbf{Identical antecedents} shared across both FIS models
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.50\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{mf_inputs.png}\\[2pt]
+      {\scriptsize \textbf{Figure:} Antecedent MFs for $AT$, $AP$, $RH$ with shaded regions.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 5 — Mamdani FIS (1:30) — Student 2
+% =========================================================================
+\begin{frame}{Mamdani Fuzzy Inference System Design%
+  \hfill\small\color{white!80}[1:30] \textbar\ Student 2}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{System Components}
+        \begin{itemize}\setlength\itemsep{2pt}\footnotesize
+          \item \textbf{Output:} 7 fuzzy sets on $PE \in [415,\ 505]$ MW
+          \item \textbf{Rules:} Complete 27-rule base ($3{\times}3{\times}3$)
+          \item \textbf{T-norm:} Minimum (AND)
+          \item \textbf{Implication:} Minimum clipping
+          \item \textbf{Aggregation:} Maximum T-conorm
+          \item \textbf{Defuzzification:} Centroid (COG):
+            \[
+              \hat{y} = \frac{\int y\,\mu_{\text{agg}}(y)\,dy}
+                             {\int \mu_{\text{agg}}(y)\,dy}
+            \]
+        \end{itemize}
+      \end{block}
+
+      \vspace{2pt}
+      \begin{alertblock}{Key Characteristic}
+        \scriptsize Stepped 3D surfaces reveal rule discretisation --- full linguistic transparency for operator inspection.
+      \end{alertblock}
+    \end{column}
+
+    \begin{column}{0.50\textwidth}
+      \centering
+      \includegraphics[height=2.4cm,keepaspectratio]{mf_output_mamdani.png}\\[1pt]
+      {\scriptsize \textbf{Figure:} Mamdani 7-term output MFs for $PE$.}\\[3pt]
+      \includegraphics[height=2.6cm,keepaspectratio]{surface_mamdani_at_ap.png}\\[1pt]
+      {\scriptsize \textbf{Figure:} Mamdani control surface ($AT\ \&\ AP$ vs.\ $PE$).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 6 — Sugeno FIS (1:30) — Student 2
+% =========================================================================
+\begin{frame}{Sugeno (TSK) Fuzzy Inference System Design%
+  \hfill\small\color{white!80}[1:30] \textbar\ Student 2}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{First-Order Linear Consequents}
+        \begin{itemize}\setlength\itemsep{2pt}\footnotesize
+          \item \textbf{Rule $i$ consequent:}
+            \[ z_i = p_i\!\cdot\!AT + q_i\!\cdot\!AP + r_i\!\cdot\!RH + s_i \]
+          \item \textbf{Defuzzification:} Weighted average:
+            \[ \hat{y}_{\text{Sug}} = \sum_{i=1}^{27} \bar{w}_i(\mathbf{x})\cdot z_i \]
+          \item \textbf{Parameter derivation:} $\boldsymbol{\theta}\!\in\!\mathbb{R}^{108}$ via Ridge ($\alpha\!=\!0.8$) on 6{,}697 training samples \emph{exclusively}
+          \item \textbf{T-norm:} Product (smooth transitions)
+        \end{itemize}
+      \end{block}
+
+      \vspace{2pt}
+      \begin{exampleblock}{Key Characteristic}
+        \scriptsize Smooth, continuously differentiable surfaces --- suitable for real-time closed-loop control.
+      \end{exampleblock}
+    \end{column}
+
+    \begin{column}{0.50\textwidth}
+      \centering
+      \includegraphics[height=2.6cm,keepaspectratio]{surface_sugeno_at_ap.png}\\[1pt]
+      {\scriptsize \textbf{Figure:} Sugeno smooth surface ($AT\ \&\ AP$ vs.\ $PE$).}\\[3pt]
+      \includegraphics[height=2.6cm,keepaspectratio]{surface_sugeno_at_rh.png}\\[1pt]
+      {\scriptsize \textbf{Figure:} Sugeno smooth surface ($AT\ \&\ RH$ vs.\ $PE$).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 7 — Experimental Results (2:00) — Student 3
+% =========================================================================
+\begin{frame}{Experimental Results on 2{,}871 Test Samples%
+  \hfill\small\color{white!80}[2:00] \textbar\ Student 3}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+
+      \renewcommand{\arraystretch}{1.3}
+      \begin{tabular}{lcc}
+        \toprule
+        \rowcolor{headerbg}
+        \textcolor{white}{\textbf{Metric}} &
+        \textcolor{white}{\textbf{Mamdani}} &
+        \textcolor{white}{\textbf{Sugeno}} \\
+        \midrule
+        \textbf{MAE}      & 5.76 MW  & \textbf{3.59 MW}  \\
+        \rowcolor{rowalt}
+        \textbf{RMSE}     & 7.30 MW  & \textbf{4.62 MW}  \\
+        \textbf{$R^2$}    & 0.8181   & \textbf{0.9271}   \\
+        \rowcolor{rowalt}
+        \textbf{Latency}  & 0.0224 ms & \textbf{0.0024 ms} \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{3pt}
+      \begin{itemize}\setlength\itemsep{1.5pt}
+        \scriptsize
+        \item \textcolor{success}{\textbf{36.7\% RMSE reduction}} with Sugeno
+        \item Sugeno explains \textcolor{success}{\textbf{92.7\%}} of variance ($R^2$)
+        \item Sugeno inference \textcolor{success}{\textbf{$\approx$9.3$\times$ faster}} per sample
+        \item Sugeno residuals: Gaussian ($\mu\!=\!-0.06$, $\sigma\!=\!4.62$ MW)
+      \end{itemize}
+
+      \vspace{2pt}
+      \centering
+      \includegraphics[height=2.1cm,keepaspectratio]{metrics_comparison.png}
+    \end{column}
+
+    \begin{column}{0.50\textwidth}
+      \centering
+      \includegraphics[height=2.6cm,keepaspectratio]{actual_vs_predicted.png}\\[1pt]
+      {\scriptsize \textbf{Figure:} Actual vs.\ Predicted PE (2,871 test samples).}\\[3pt]
+      \includegraphics[height=2.6cm,keepaspectratio]{residual_plots.png}\\[1pt]
+      {\scriptsize \textbf{Figure:} Residual scatter and error distribution histograms.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 8 — Comparison (1:00) — Student 3
+% =========================================================================
+\begin{frame}{Mamdani vs.\ Sugeno --- Comparative Trade-off Analysis%
+  \hfill\small\color{white!80}[1:00] \textbar\ Student 3}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[
+        enhanced, colback=lightbg, colframe=primary, arc=3pt,
+        title={\textbf{Mamdani FIS --- Linguistic White-Box}},
+        fonttitle=\small\sffamily\bfseries\color{white},
+        attach boxed title to top left={yshift=-2mm,xshift=5mm},
+        boxed title style={colback=primary,arc=1pt,boxrule=0pt}
+      ]
+        \begin{itemize}\setlength\itemsep{3pt}\footnotesize
+          \item[\textcolor{success}{$+$}] Fully interpretable IF-THEN rules
+          \item[\textcolor{success}{$+$}] Human operators can audit rule base
+          \item[\textcolor{success}{$+$}] 7 output fuzzy sets for granularity
+          \item[\textcolor{accent}{$-$}] Stepped surface; discretisation artefacts
+          \item[\textcolor{accent}{$-$}] $22\,\mu$s/sample; slower inference
+          \item[\textcolor{accent}{$-$}] $R^2 = 0.818$ --- limited regression fidelity
+        \end{itemize}
+        \vspace{2pt}
+        \textbf{Ideal Use:} Supervisory dashboards, operator advisory, safety monitoring
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[
+        enhanced, colback=greenbg, colframe=success, arc=3pt,
+        title={\textbf{Sugeno FIS --- High-Precision Automation}},
+        fonttitle=\small\sffamily\bfseries\color{white},
+        attach boxed title to top left={yshift=-2mm,xshift=5mm},
+        boxed title style={colback=success,arc=1pt,boxrule=0pt}
+      ]
+        \begin{itemize}\setlength\itemsep{3pt}\footnotesize
+          \item[\textcolor{success}{$+$}] $R^2 = 0.927$ --- excellent numerical accuracy
+          \item[\textcolor{success}{$+$}] Smooth, continuously differentiable surface
+          \item[\textcolor{success}{$+$}] $2.4\,\mu$s/sample --- real-time capable
+          \item[\textcolor{success}{$+$}] Data-driven consequents; no manual mapping
+          \item[\textcolor{accent}{$-$}] Algebraic consequents less intuitive
+          \item[\textcolor{accent}{$-$}] Requires sufficient training data
+        \end{itemize}
+        \vspace{2pt}
+        \textbf{Ideal Use:} Automated dispatch, digital twins, closed-loop turbine control
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+
+  \vspace{6pt}
+  \begin{tcolorbox}[enhanced, colback=warnbg, colframe=accent!70, arc=2pt, boxrule=0.8pt, left=6pt, right=6pt, top=3pt, bottom=3pt]
+    \footnotesize
+    \textbf{Hybrid Recommendation:} Combine Mamdani's interpretable rule base as an \textit{operator advisory layer} with the Sugeno engine driving \textit{automated control} for next-generation intelligent plant management.
+  \end{tcolorbox}
+\end{frame}
+
+% =========================================================================
+% SLIDE 9 — Conclusion & Contributions (0:30) — All Students
+% =========================================================================
+\begin{frame}{Conclusion \& Team Contributions%
+  \hfill\small\color{white!80}[0:30] \textbar\ All Members}
+
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Final Conclusions}
+        \begin{enumerate}\setlength\itemsep{4pt}\footnotesize
+          \item \textbf{Sugeno} is superior in accuracy ($R^2$: 0.927), speed (9.3$\times$), and surface continuity.
+          \item \textbf{Mamdani} excels in linguistic transparency --- best for human operator interfaces.
+          \item Both systems correctly encode thermodynamic laws: high $AT$ $\Rightarrow$ low $PE$; high $AP$ $\Rightarrow$ high $PE$.
+          \item \textbf{Recommended for automated dispatch:} \textcolor{success}{\textbf{Sugeno FIS}}
+        \end{enumerate}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Team Member Contributions (100\%)}
+        \centering
+        \renewcommand{\arraystretch}{1.4}
+        \begin{tabular}{C{1.6cm}L{3.0cm}c}
+          \toprule
+          \rowcolor{headerbg}
+          \textcolor{white}{\textbf{Member}} &
+          \textcolor{white}{\textbf{Core Responsibilities}} &
+          \textcolor{white}{\textbf{\%}} \\
+          \midrule
+          Student 1 & Data analysis, EDA, preprocessing & 33.3 \\
+          \rowcolor{rowalt}
+          Student 2 & FIS architecture, math, code    & 33.4 \\
+          Student 3 & Validation, report, slides       & 33.3 \\
+          \midrule
+          \textbf{Total} & & \textbf{100} \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \vspace{10pt}
+  \centering
+  {\Large\bfseries\color{primary} Thank you for your attention!}\\[4pt]
+  {\small\color{secondary} Questions \& Discussion \quad\textbullet\quad Group 13 --- BİM466 Fuzzy Logic --- Fall 2026}
+\end{frame}
+
+\end{document}

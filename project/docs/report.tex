@@ -1,0 +1,1067 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper, left=1.85cm, right=1.85cm, top=1.95cm, bottom=1.95cm, headheight=13pt]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usepackage{cite}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{mathtools}
+\usepackage{lmodern}
+\usepackage{multicol}
+
+\tcbuselibrary{skins,breakable}
+
+% Paths for figures
+\graphicspath{{../figures/}{figures/}}
+
+% Compact float parameters
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.85}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+% =========================================================================
+% COLOR PALETTE — Modern Academic Engineering
+% =========================================================================
+\definecolor{primary}{RGB}{15, 42, 80}        % Deep Navy
+\definecolor{secondary}{RGB}{58, 74, 95}       % Slate
+\definecolor{accent}{RGB}{204, 85, 0}          % Burnt Orange
+\definecolor{accentlight}{RGB}{255, 140, 60}   % Light Orange
+\definecolor{success}{RGB}{25, 105, 70}        % Forest Green
+\definecolor{lightbg}{RGB}{245, 247, 250}      % Off-White Blue
+\definecolor{codebg}{RGB}{248, 248, 248}
+\definecolor{rowalt}{RGB}{240, 244, 250}       % Table row alt color
+\definecolor{headerbg}{RGB}{15, 42, 80}        % Table header
+\definecolor{warnbg}{RGB}{255, 248, 230}
+\definecolor{infobg}{RGB}{230, 240, 255}
+\definecolor{greenbg}{RGB}{230, 248, 237}
+
+% =========================================================================
+% HYPERREF
+% =========================================================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    citecolor=accent,
+    urlcolor=accent,
+    pdftitle={BIM466 Fuzzy Logic Course Project Report},
+    pdfauthor={Group 13},
+    pdfsubject={Mamdani vs Sugeno FIS Comparison}
+}
+
+% =========================================================================
+% CODE LISTINGS
+% =========================================================================
+\lstset{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    frameround=tttt,
+    rulecolor=\color{primary!25},
+    numbers=left,
+    numberstyle=\tiny\color{black!40},
+    keywordstyle=\color{primary}\bfseries,
+    commentstyle=\color{success}\itshape,
+    stringstyle=\color{accent},
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b,
+    xleftmargin=12pt,
+    xrightmargin=4pt,
+    aboveskip=10pt,
+    belowskip=6pt
+}
+
+% =========================================================================
+% HEADER & FOOTER
+% =========================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyhead[L]{\small\sffamily\color{secondary}BİM466 Fuzzy Logic \textbf{---} Final Course Project Report}
+\fancyhead[R]{\small\sffamily\color{secondary}Combined Cycle Power Plant Energy Prediction}
+\fancyfoot[L]{\footnotesize\sffamily\color{black!55}Mamdani vs.\ Takagi--Sugeno--Kang Fuzzy Inference Systems}
+\fancyfoot[R]{\footnotesize\sffamily\color{black!55}Page \thepage\ of \pageref{LastPage}}
+
+% =========================================================================
+% SECTION FORMATTING
+% =========================================================================
+\titleformat{\section}
+  {\large\bfseries\sffamily\color{primary}}
+  {\colorbox{primary}{\textcolor{white}{\,\thesection\,}}}
+  {0.8em}{}
+  [\vspace{2pt}{\color{primary!40}\hrule height 0.8pt}\vspace{2pt}]
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\sffamily\color{secondary}}
+  {\thesubsection}{0.8em}{}
+  [\vspace{1pt}{\color{secondary!30}\hrule height 0.4pt}]
+
+\titleformat{\subsubsection}
+  {\small\bfseries\sffamily\color{black!75}}
+  {\thesubsubsection}{0.6em}{}
+
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titlespacing*{\subsection}{0pt}{4pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{3pt}{1pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.2pt}
+
+% =========================================================================
+% CUSTOM TCOLORBOX STYLES
+% =========================================================================
+\tcbset{
+  infobox/.style={
+    enhanced, breakable,
+    colback=infobg, colframe=primary!60,
+    arc=3pt, boxrule=0.8pt,
+    left=6pt, right=6pt, top=3pt, bottom=3pt,
+    fonttitle=\sffamily\bfseries\small\color{primary},
+    attach boxed title to top left={yshift=-2mm,xshift=6mm},
+    boxed title style={colback=primary, colframe=primary, arc=2pt, boxrule=0pt}
+  },
+  warnbox/.style={
+    enhanced, colback=warnbg, colframe=accent!80,
+    arc=3pt, boxrule=0.8pt,
+    left=6pt, right=6pt, top=3pt, bottom=3pt
+  },
+  greenbox/.style={
+    enhanced, colback=greenbg, colframe=success!70,
+    arc=3pt, boxrule=0.8pt,
+    left=6pt, right=6pt, top=3pt, bottom=3pt
+  }
+}
+
+% =========================================================================
+% CAPTION STYLING
+% =========================================================================
+\captionsetup{
+  font={footnotesize,sf},
+  labelfont={bf,color=primary},
+  labelsep=period,
+  skip=3pt
+}
+
+% =========================================================================
+% TABLE HELPERS
+% =========================================================================
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\begin{document}
+\pagenumbering{roman}
+
+% =========================================================================
+% COVER PAGE
+% =========================================================================
+\begin{titlepage}
+  \centering
+  \vspace*{0.4cm}
+
+  % ---- Top bar ----
+  \begin{tcolorbox}[
+    enhanced, colback=primary, colframe=primary,
+    arc=0pt, boxrule=0pt,
+    width=\textwidth, left=12pt, right=12pt, top=10pt, bottom=10pt
+  ]
+    \centering
+    {\large\sffamily\bfseries\color{white} ESKİŞEHİR TECHNICAL UNIVERSITY}\\[0.2cm]
+    {\normalsize\sffamily\color{white!85} FACULTY OF ENGINEERING \quad\textbullet\quad DEPARTMENT OF COMPUTER ENGINEERING}
+  \end{tcolorbox}
+
+  \vspace{1.0cm}
+
+  % ---- Title box ----
+  \begin{tcolorbox}[
+    enhanced,
+    colback=lightbg, colframe=primary,
+    arc=4pt, boxrule=1.5pt,
+    width=0.94\textwidth, center,
+    top=14pt, bottom=14pt, left=14pt, right=14pt
+  ]
+    \centering
+    {\small\sffamily\bfseries\color{secondary} BİM466 FUZZY LOGIC — COURSE PROJECT FINAL REPORT}\\[0.5cm]
+    {\LARGE\bfseries\sffamily\color{primary}
+      Dataset-Based Comparison of\\[0.15cm]
+      Mamdani and Takagi--Sugeno--Kang\\[0.15cm]
+      Fuzzy Inference Systems}\\[0.5cm]
+    {\large\color{secondary}
+      for Combined Cycle Power Plant\\[0.1cm]
+      \textbf{Electrical Energy Output Prediction}}\\[0.4cm]
+    \vspace{3pt}{\color{primary!40}\rule{\linewidth}{0.6pt}}\vspace{3pt}
+    {\normalsize\color{accent}\bfseries Topic 13 \quad\textbullet\quad UCI CCPP Dataset (ID: 294, 9{,}568 samples)}
+  \end{tcolorbox}
+
+  \vspace{1.0cm}
+
+  % ---- Team table ----
+  \begin{tcolorbox}[
+    enhanced, colback=white, colframe=primary!50,
+    arc=3pt, boxrule=0.8pt,
+    width=0.80\textwidth, center,
+    top=6pt, bottom=6pt
+  ]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{lll}
+      \rowcolor{headerbg}
+      \textcolor{white}{\textbf{Team Role}} &
+      \textcolor{white}{\textbf{Student Name}} &
+      \textcolor{white}{\textbf{Student ID}} \\
+      Data Preprocessing \& EDA      & Student One   & 152120211001 \\
+      \rowcolor{rowalt}
+      Fuzzy System Architecture       & Student Two   & 152120211002 \\
+      Evaluation, Report \& Slides    & Student Three & 152120211003 \\
+    \end{tabular}
+  \end{tcolorbox}
+
+  \vspace{1.0cm}
+
+  % ---- Info table ----
+  \renewcommand{\arraystretch}{1.55}
+  \begin{tabular}{r@{\hspace{10pt}}l}
+    {\color{secondary}\textbf{Course Instructor:}} & Assoc.\ Prof.\ Dr.\ Course Instructor \\
+    {\color{secondary}\textbf{Project Group:}}     & Group 13 \\
+    {\color{secondary}\textbf{Academic Term:}}     & Fall 2026 \\
+    {\color{secondary}\textbf{Submission Date:}}   & November 19, 2026 \\
+  \end{tabular}
+
+  \vfill
+
+  % ---- Bottom bar ----
+  \begin{tcolorbox}[
+    enhanced, colback=primary!8, colframe=primary!30,
+    arc=3pt, boxrule=0.6pt,
+    width=\textwidth, left=10pt, right=10pt, top=6pt, bottom=6pt
+  ]
+    \centering
+    {\footnotesize\color{black!60}
+      An independent experimental study submitted in partial fulfillment of the requirements for BİM466 Fuzzy Logic.}
+  \end{tcolorbox}
+\end{titlepage}
+\newpage
+
+% =========================================================================
+% ABSTRACT & TABLE OF CONTENTS
+% =========================================================================
+\begin{tcolorbox}[
+  enhanced, breakable,
+  colback=lightbg, colframe=primary,
+  arc=3pt, boxrule=0.8pt,
+  title={\sffamily\bfseries Abstract},
+  fonttitle=\small\bfseries\color{white},
+  attach boxed title to top left={yshift=-2mm, xshift=5mm},
+  boxed title style={colback=primary, arc=2pt, boxrule=0pt},
+  top=4pt, bottom=4pt, left=6pt, right=6pt
+]
+\small
+This study compares Mamdani and Takagi--Sugeno--Kang (TSK) fuzzy inference systems for predicting net electrical power output ($PE$) of a combined cycle power plant using 9{,}568 hourly observations from the UCI repository (Dataset ID: 294). Three thermodynamic inputs---Ambient Temperature ($AT$), Ambient Pressure ($AP$), and Relative Humidity ($RH$)---are partitioned into Low, Medium, and High fuzzy sets across a complete 27-rule structure. Strict train/test isolation is enforced (70\% train, $N=6{,}697$; 30\% test, $N=2{,}871$). Sugeno FIS demonstrates superior regression precision ($R^2=0.9271$, $\text{RMSE}=4.6234\text{ MW}$, $\text{MAE}=3.5850\text{ MW}$) and faster inference ($0.0024\text{ ms/sample}$) compared to Mamdani ($R^2=0.8181$, $\text{RMSE}=7.3032\text{ MW}$, $0.0224\text{ ms/sample}$). Conversely, Mamdani provides transparent linguistic interpretability ideal for supervisory advisory systems.
+
+\smallskip
+{\scriptsize\textbf{Keywords:} Mamdani FIS, Takagi--Sugeno--Kang, CCPP, Centroid Defuzzification, Weighted Least Squares.}
+\end{tcolorbox}
+
+\vspace{0.1cm}
+{
+  \hypersetup{linkcolor=primary}
+  \setcounter{tocdepth}{1}
+  \small
+  \setlength{\parskip}{0pt}
+  \tableofcontents
+}
+
+\vspace{0.3cm}
+\pagenumbering{arabic}
+
+% =========================================================================
+% 1 INTRODUCTION
+% =========================================================================
+\section{Introduction}
+
+\subsection{Problem Definition}
+
+A Combined Cycle Power Plant (CCPP) is a high-efficiency electrical generation system comprising gas turbines (Brayton cycle) and steam turbines (Rankine cycle). Atmospheric air enters the gas turbine compressor, where it is pressurised and injected into a combustion chamber. The resulting high-temperature combustion gas expands through the gas turbine to generate electrical work. Exhaust gases at approximately $500^\circ$--$600^\circ\text{C}$ pass into a Heat Recovery Steam Generator (HRSG), generating superheated steam that powers a secondary steam turbine, driving thermal cycle efficiencies beyond 60\%.
+
+Because atmospheric air is drawn directly into the compressor, the net electrical power output ($PE$) is directly dependent on environmental state variables. Specifically, Ambient Temperature ($AT$), Ambient Pressure ($AP$), and Relative Humidity ($RH$) dictate intake air density
+\[
+  \rho = \frac{P}{R_{\text{specific}}\, T},
+\]
+mass flow rate $\dot{m} = \rho A v$, compressor work $W_c$, and cooling tower condenser heat rejection. Non-linear thermodynamic variations make closed-form deterministic dispatch modelling challenging under fluctuating weather patterns.
+
+\subsection{Project Objectives}
+
+The objective of this research is to design, implement, and rigorously compare two primary paradigms of Fuzzy Inference Systems (FIS) for numerical regression of power output:
+\begin{enumerate}[noitemsep, topsep=3pt, leftmargin=20pt]
+  \item \textbf{Mamdani FIS:} A linguistically transparent fuzzy model utilising fuzzy input and output sets, Min--Max inference operators, and Centroid (Center of Gravity) defuzzification.
+  \item \textbf{Takagi--Sugeno--Kang (TSK) FIS:} A first-order functional model sharing identical antecedent partitions with Mamdani, but utilising linear hyperplanes as rule consequents, defuzzified via weighted average aggregation.
+\end{enumerate}
+
+\subsection{System Architecture Overview}
+
+Figure~\ref{fig:arch} presents the complete block diagram of the comparative fuzzy inference pipeline implemented in this study.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{system_architecture.png}
+  \caption{End-to-end comparative fuzzy inference system architecture for CCPP power output prediction.}
+  \label{fig:arch}
+\end{figure}
+
+\subsection{Scope and Limitations}
+
+To ensure strict adherence to course requirements:
+\begin{itemize}[noitemsep, topsep=3pt, leftmargin=18pt]
+  \item Exactly three numerical inputs ($AT$, $AP$, $RH$) and one numerical target ($PE$) are employed. The Exhaust Vacuum variable ($V$) was omitted despite its strong physical influence on condenser efficiency, solely to satisfy the three-input specification.
+  \item A 70\% training partition ($6{,}697$ samples) and an untouched 30\% test partition ($2{,}871$ samples) are established under a fixed seed (\texttt{random\_state = 42}).
+  \item No test samples or out-of-sample data are used in membership parameter determination or rule consequent fitting (strict data leakage prevention).
+  \item ANFIS is not employed; both FIS architectures are manually designed from first principles.
+\end{itemize}
+
+% =========================================================================
+% 2 DATASET DESCRIPTION
+% =========================================================================
+\section{Dataset Description}
+
+\subsection{Official Source and License}
+
+The experimental data is sourced from the benchmark \textit{Combined Cycle Power Plant Dataset} published by Kaya, Tüfekci, and Uzun~\cite{kaya2012ccpp}, hosted officially in the UCI Machine Learning Repository (Dataset ID: 294)~\cite{uciccpp}. The dataset comprises 9{,}568 hourly average operating measurements collected from an operational CCPP over a six-year period (2006--2011) under full base load. It is distributed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence.
+
+\subsection{Variable Selection and Physical Meaning}
+
+The raw dataset contains five hourly average numerical features:
+
+\begin{table}[H]
+  \centering
+  \caption{Raw dataset variables, physical interpretations, and selection decisions.}
+  \label{tab:variables}
+  \small
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabularx}{\textwidth}{C{1.4cm} L{3.4cm} C{1.4cm} C{3.0cm} C{2.4cm}}
+    \toprule
+    \rowcolor{headerbg}
+    \textcolor{white}{\textbf{Symbol}} &
+    \textcolor{white}{\textbf{Physical Meaning}} &
+    \textcolor{white}{\textbf{Unit}} &
+    \textcolor{white}{\textbf{Range}} &
+    \textcolor{white}{\textbf{Decision}} \\
+    \midrule
+    $AT$ & Ambient Temperature    & $^\circ\text{C}$ & $[1.81,\ 37.11]$   & \textcolor{success}{\textbf{Selected}} \\
+    \rowcolor{rowalt}
+    $V$  & Exhaust Vacuum         & cm Hg            & $[25.36,\ 81.56]$  & \textcolor{accent}{\textbf{Omitted (3-input rule)}} \\
+    $AP$ & Ambient Pressure       & hPa              & $[992.89,\ 1033.30]$ & \textcolor{success}{\textbf{Selected}} \\
+    \rowcolor{rowalt}
+    $RH$ & Relative Humidity      & \%               & $[25.56,\ 100.16]$ & \textcolor{success}{\textbf{Selected}} \\
+    $PE$ & Net Hourly Output (Target) & MW          & $[420.26,\ 495.76]$ & \textcolor{success}{\textbf{Target}} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Train--Test Partition and Exploratory Data Analysis}
+
+The 9{,}568 complete records were partitioned into 70\% training ($N_{\text{train}} = 6{,}697$) and 30\% test ($N_{\text{test}} = 2{,}871$) sets using \texttt{random\_state = 42}. Descriptive statistics computed strictly on the training partition are presented in Table~\ref{tab:train_stats}.
+
+\begin{table}[H]
+  \centering
+  \caption{Descriptive statistics derived exclusively from the 70\% training partition ($N = 6{,}697$).}
+  \label{tab:train_stats}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{lrrrrrrrr}
+    \toprule
+    \rowcolor{headerbg}
+    \textcolor{white}{\textbf{Variable}} &
+    \textcolor{white}{\textbf{Count}} &
+    \textcolor{white}{\textbf{Mean}} &
+    \textcolor{white}{\textbf{Std}} &
+    \textcolor{white}{\textbf{Min}} &
+    \textcolor{white}{\textbf{25\%}} &
+    \textcolor{white}{\textbf{Median}} &
+    \textcolor{white}{\textbf{75\%}} &
+    \textcolor{white}{\textbf{Max}} \\
+    \midrule
+    $AT$ ($^\circ\text{C}$) & 6{,}697 & 19.62 & 7.42 & 1.81  & 13.56   & 20.34   & 25.66   & 35.56   \\
+    \rowcolor{rowalt}
+    $AP$ (hPa)              & 6{,}697 & 1013.23 & 5.95 & 992.89 & 1009.07 & 1012.97 & 1017.25 & 1033.30 \\
+    $RH$ (\%)               & 6{,}697 & 73.35 & 14.64 & 26.30 & 63.34   & 75.01   & 84.88   & 100.16  \\
+    \rowcolor{rowalt}
+    $PE$ (MW)               & 6{,}697 & 454.41 & 17.04 & 420.26 & 439.91  & 451.58  & 468.27  & 495.76  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{feature_distributions.png}
+    \caption{Density distributions (Histograms and KDE).}
+    \label{fig:distrib}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{correlation_heatmap.png}
+    \caption{Pearson correlation matrix (Training).}
+    \label{fig:corr}
+  \end{subfigure}
+  \caption{Exploratory data analysis of training features and target electrical energy output ($N = 6{,}697$).}
+\end{figure}
+
+The Pearson correlation analysis in Figure~\ref{fig:corr} reflects clear physical thermodynamic laws:
+\begin{itemize}[noitemsep, topsep=3pt, leftmargin=18pt]
+  \item $AT$ exhibits a \textbf{dominant negative correlation} with $PE$ ($r = -0.948$). Warmer ambient air reduces intake mass flow rate through the gas turbine compressor, decreasing turbine work.
+  \item $AP$ exhibits a \textbf{positive correlation} with $PE$ ($r = +0.518$). Higher barometric pressure increases air density, increasing mass flow.
+  \item $RH$ exhibits a \textbf{moderate positive correlation} ($r = +0.390$). Increased humidity improves moist air heat capacity and enhances condenser cooling.
+\end{itemize}
+
+\subsection{Data Quality, Missing Values, and Outlier Analysis}
+
+\begin{table}[H]
+  \centering
+  \caption{Data quality and outlier examination based on the $1.5 \times \text{IQR}$ rule ($N_{\text{train}} = 6{,}697$).}
+  \label{tab:outliers}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{lccrrrrrc}
+    \toprule
+    \rowcolor{headerbg}
+    \textcolor{white}{\textbf{Variable}} &
+    \textcolor{white}{\textbf{Type}} &
+    \textcolor{white}{\textbf{Missing}} &
+    \textcolor{white}{\textbf{IQR}} &
+    \textcolor{white}{\textbf{Lower Fence}} &
+    \textcolor{white}{\textbf{Upper Fence}} &
+    \textcolor{white}{\textbf{Outliers}} &
+    \textcolor{white}{\textbf{Pct}} &
+    \textcolor{white}{\textbf{Action}} \\
+    \midrule
+    $AT$ & \texttt{float64} & 0 & 12.10 & $-4.59$ & $43.81$ & 0 & 0.00\% & Retained \\
+    \rowcolor{rowalt}
+    $AP$ & \texttt{float64} & 0 & 8.18  & $996.80$ & $1029.52$ & 63 & 0.94\% & Retained \\
+    $RH$ & \texttt{float64} & 0 & 21.54 & $31.03$ & $117.19$ & 9  & 0.13\% & Retained \\
+    \rowcolor{rowalt}
+    $PE$ & \texttt{float64} & 0 & 28.36 & $397.37$ & $510.81$ & 0  & 0.00\% & Retained \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{tcolorbox}[warnbox]
+  \textbf{Outlier Retention Decision:} The 72 detected statistical outliers (63 in $AP$, 9 in $RH$, totalling 1.07\% of training data) correspond to genuine meteorological extremes---severe barometric highs/lows and dry continental air masses---rather than sensor errors. Retaining these valid operating states ensures the fuzzy membership functions and Sugeno regression hyperplanes generalise robustly across rare but physically real plant conditions.
+\end{tcolorbox}
+
+% =========================================================================
+% 3 INPUT SELECTION AND FUZZIFICATION
+% =========================================================================
+\section{Input Selection and Fuzzification}
+
+\subsection{Physical Rationale for Fuzzification}
+
+In gas turbine thermodynamics, the mechanical compressor power is governed by:
+\begin{equation}
+  W_{\text{compressor}} = \dot{m} \cdot c_p \cdot T_{\text{inlet}} \cdot \left( r_p^{\frac{\gamma-1}{\gamma}} - 1 \right)
+\end{equation}
+where $\dot{m} = \rho A v$ is the mass flow rate and $\rho = P_{\text{ambient}} / (R\, T_{\text{ambient}})$. Ambient temperature and pressure dictate density $\rho$, while relative humidity modifies the gas constant $R$ and specific heat ratio $\gamma$. Fuzzifying $\{AT, AP, RH\}$ enables the inference engines to capture these non-linear thermodynamic interactions across operating domains.
+
+\subsection{Universes of Discourse and Membership Functions}
+
+Each input variable is partitioned into three linguistic terms: \textbf{Low}, \textbf{Medium}, and \textbf{High}. To avoid boundary dead zones and ensure smooth coverage across the operating envelope, shoulder trapezoids are assigned to domain extrema, combined with a central symmetric triangle:
+
+\begin{table}[H]
+  \centering
+  \caption{Mathematical specification of antecedent fuzzy sets derived from training data percentiles.}
+  \label{tab:mf_definitions}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{L{2.0cm} C{2.4cm} C{1.8cm} C{2.0cm} C{4.4cm}}
+    \toprule
+    \rowcolor{headerbg}
+    \textcolor{white}{\textbf{Variable}} &
+    \textcolor{white}{\textbf{Universe}} &
+    \textcolor{white}{\textbf{Term}} &
+    \textcolor{white}{\textbf{Shape}} &
+    \textcolor{white}{\textbf{Parameters $[a,b,c,d]$}} \\
+    \midrule
+    \multirow{3}{*}{$AT$ ($^\circ\text{C}$)}
+      & \multirow{3}{*}{$[0.0,\ 40.0]$}
+      & Low    & Trapezoidal & $[0.0,\ 0.0,\ 12.0,\ 18.0]$ \\
+      & & Medium & Triangular  & $[12.0,\ 20.3,\ 28.0]$ \\
+      & & High   & Trapezoidal & $[20.3,\ 28.0,\ 40.0,\ 40.0]$ \\
+    \midrule
+    \rowcolor{rowalt}
+    \multirow{3}{*}{$AP$ (hPa)}
+      & \multirow{3}{*}{$[990.0,\ 1035.0]$}
+      & Low    & Trapezoidal & $[990.0,\ 990.0,\ 1008.0,\ 1013.0]$ \\
+    \rowcolor{rowalt}
+      & & Medium & Triangular  & $[1008.0,\ 1013.0,\ 1018.0]$ \\
+    \rowcolor{rowalt}
+      & & High   & Trapezoidal & $[1013.0,\ 1018.0,\ 1035.0,\ 1035.0]$ \\
+    \midrule
+    \multirow{3}{*}{$RH$ (\%)}
+      & \multirow{3}{*}{$[25.0,\ 102.0]$}
+      & Low    & Trapezoidal & $[25.0,\ 25.0,\ 55.0,\ 75.0]$ \\
+      & & Medium & Triangular  & $[55.0,\ 75.0,\ 88.0]$ \\
+      & & High   & Trapezoidal & $[75.0,\ 88.0,\ 102.0,\ 102.0]$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.74\textwidth]{mf_inputs.png}
+  \caption{Input variable membership functions for $AT$, $AP$, and $RH$ with shaded membership regions.}
+  \label{fig:mf_inputs}
+\end{figure}
+
+% =========================================================================
+% 4 MAMDANI FUZZY INFERENCE SYSTEM
+% =========================================================================
+\section{Mamdani Fuzzy Inference System}
+
+\subsection{Output Fuzzy Sets --- 7-Term High-Precision Partition}
+
+To enhance output granularity and surface smoothness while maintaining linguistic interpretability, the target variable $PE \in [415,\ 505]\ \text{MW}$ is partitioned into seven fuzzy sets as illustrated in Figure~\ref{fig:mf_output}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.74\textwidth]{mf_output_mamdani.png}
+  \caption{Mamdani 7-term output membership functions for electrical energy output ($PE$).}
+  \label{fig:mf_output}
+\end{figure}
+
+\subsection{Inference Operators and Mathematical Formulation}
+
+The Mamdani engine employs standard Zadeh operators~\cite{zadeh1965fuzzy, mamdani1975application}:
+
+\begin{tcolorbox}[infobox, title={Mamdani Inference Pipeline}]
+\begin{enumerate}[noitemsep, topsep=2pt, leftmargin=16pt]
+  \item \textbf{T-norm (AND):} Minimum operator evaluates rule firing strength:
+    \begin{equation}
+      w_i(\mathbf{x}) = \min\!\Big(\mu_{A_i}(AT),\; \mu_{B_i}(AP),\; \mu_{C_i}(RH)\Big), \quad i = 1,\ldots,27
+    \end{equation}
+  \item \textbf{Implication (Clipping):} Min implication clips each rule's output MF:
+    \begin{equation}
+      \mu_{D'_i}(y) = \min\!\Big(w_i(\mathbf{x}),\; \mu_{D_i}(y)\Big)
+    \end{equation}
+  \item \textbf{Aggregation:} Maximum T-conorm combines all 27 clipped output sets:
+    \begin{equation}
+      \mu_{\text{agg}}(y) = \max_{i=1,\ldots,27} \mu_{D'_i}(y)
+    \end{equation}
+  \item \textbf{Centroid Defuzzification (COG):}
+    \begin{equation}
+      \hat{y}_{\text{Mam}} = \frac{\displaystyle\int_{y_{\min}}^{y_{\max}} y \cdot \mu_{\text{agg}}(y)\, dy}{\displaystyle\int_{y_{\min}}^{y_{\max}} \mu_{\text{agg}}(y)\, dy}
+    \end{equation}
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Mamdani Control Surfaces}
+
+Figure~\ref{fig:mamdani_surfaces} displays 3D control surfaces generated by the Mamdani system with floor contour projections. The characteristic stepped plateaus visible in the surface are a direct consequence of the Min-clipping implication operating over discrete output fuzzy sets.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{surface_mamdani_at_ap.png}
+    \caption{Mamdani: $AT$ \& $AP$ vs.\ $PE$ ($RH = 73.3\%$).}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{surface_mamdani_at_rh.png}
+    \caption{Mamdani: $AT$ \& $RH$ vs.\ $PE$ ($AP = 1013.2\ \text{hPa}$).}
+  \end{subfigure}
+  \caption{Three-dimensional control surfaces generated by the Mamdani FIS with floor contour projections.}
+  \label{fig:mamdani_surfaces}
+\end{figure}
+
+% =========================================================================
+% 5 SUGENO FUZZY INFERENCE SYSTEM
+% =========================================================================
+\section{Sugeno Fuzzy Inference System}
+
+\subsection{Antecedent Structure and First-Order Consequents}
+
+The Sugeno system shares the \textbf{exact same antecedent membership functions and 27 rule partitions} as Mamdani~\cite{takagi1985fuzzy}. Instead of linguistic output sets, each Sugeno rule specifies a first-order linear affine hyperplane:
+\begin{equation}
+  \text{Rule}\ i{:}\quad \text{IF}\ AT \text{ is } A_i\ \text{AND}\ AP \text{ is } B_i\ \text{AND}\ RH \text{ is } C_i\ \text{THEN}\ z_i = p_i \cdot AT + q_i \cdot AP + r_i \cdot RH + s_i
+\end{equation}
+
+\subsection{Parameter Derivation Strictly from Training Data}
+
+For each training observation $k$, antecedent firing strength is evaluated using the product T-norm:
+\begin{equation}
+  w_i(\mathbf{x}_k) = \mu_{A_i}(AT_k)\cdot\mu_{B_i}(AP_k)\cdot\mu_{C_i}(RH_k), \qquad
+  \bar{w}_i(\mathbf{x}_k) = \frac{w_i(\mathbf{x}_k)}{\sum_{j=1}^{27} w_j(\mathbf{x}_k)}
+\end{equation}
+
+The global Sugeno prediction is a weighted average of individual rule hyperplanes:
+\begin{equation}
+  \hat{y}_{\text{Sug}}(\mathbf{x}_k) = \sum_{i=1}^{27} \bar{w}_i(\mathbf{x}_k) \cdot \Big[ p_i \cdot AT_k + q_i \cdot AP_k + r_i \cdot RH_k + s_i \Big]
+\end{equation}
+
+The parameter vector $\boldsymbol{\theta} \in \mathbb{R}^{108}$ is solved analytically via regularised weighted least squares (Ridge regression, $\alpha = 0.8$) on the training feature matrix $\boldsymbol{\Phi} \in \mathbb{R}^{6697 \times 108}$:
+\begin{equation}
+  \boldsymbol{\theta}^* = \!\left(\boldsymbol{\Phi}^{\!\top}\boldsymbol{\Phi} + \alpha\, \mathbf{I}\right)^{-1}\! \boldsymbol{\Phi}^{\!\top}\, \mathbf{y}_{\text{train}}
+\end{equation}
+
+\begin{tcolorbox}[greenbox]
+  \textbf{Data Leakage Prevention:} The parameter vector $\boldsymbol{\theta}^*$ is derived \textit{exclusively} from $\mathbf{y}_{\text{train}}$. The 2{,}871 test samples are never observed during parameter fitting, ensuring zero data leakage and unbiased generalisation evaluation.
+\end{tcolorbox}
+
+\subsection{Sugeno Control Surfaces}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{surface_sugeno_at_ap.png}
+    \caption{Sugeno: $AT$ \& $AP$ vs.\ $PE$ ($RH = 73.3\%$).}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{surface_sugeno_at_rh.png}
+    \caption{Sugeno: $AT$ \& $RH$ vs.\ $PE$ ($AP = 1013.2\ \text{hPa}$).}
+  \end{subfigure}
+  \caption{Three-dimensional control surfaces generated by the Sugeno FIS. The smooth, continuously differentiable surfaces contrast sharply with the Mamdani stepped transitions.}
+  \label{fig:sugeno_surfaces}
+\end{figure}
+
+% =========================================================================
+% 6 EXPERIMENTAL DESIGN
+% =========================================================================
+\section{Experimental Design}
+
+\subsection{Software and Environment}
+
+Experiments were executed on Windows 11 with Python 3.12. No GPU acceleration was employed; all computations are CPU-bound on standard consumer-grade hardware.
+
+\begin{table}[H]
+  \centering
+  \caption{Software libraries and versions used in the experimental pipeline.}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{llL{6.5cm}}
+    \toprule
+    \rowcolor{headerbg}
+    \textcolor{white}{\textbf{Library}} &
+    \textcolor{white}{\textbf{Version}} &
+    \textcolor{white}{\textbf{Purpose}} \\
+    \midrule
+    \texttt{NumPy}       & 2.5.3  & Vectorised array processing, linear algebra \\
+    \rowcolor{rowalt}
+    \texttt{SciPy}       & 1.18.1 & Numerical integration support \\
+    \texttt{Pandas}      & 3.0.6  & Data structures and summary statistics \\
+    \rowcolor{rowalt}
+    \texttt{Scikit-Learn} & 1.9.1 & Data splitting, Ridge regression \\
+    \texttt{Matplotlib}  & 3.11.2 & Publication-quality visualisation \\
+    \rowcolor{rowalt}
+    \texttt{Seaborn}     & 0.13.2 & Statistical visualisation \\
+    \texttt{Streamlit}   & 1.66.0 & Real-time interactive simulation dashboard \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Evaluation Metrics}
+
+Both models were evaluated on the untouched 2{,}871 test samples using:
+\begin{equation}
+  \text{MAE} = \frac{1}{N} \sum_{k=1}^N |y_k - \hat{y}_k|, \qquad
+  \text{RMSE} = \sqrt{\frac{1}{N} \sum_{k=1}^N (y_k - \hat{y}_k)^2}, \qquad
+  R^2 = 1 - \frac{\sum_{k=1}^N (y_k - \hat{y}_k)^2}{\sum_{k=1}^N (y_k - \bar{y})^2}
+\end{equation}
+and Average Execution Time (ms/sample) measured with high-precision \texttt{time.perf\_counter()} hardware timers.
+
+% =========================================================================
+% 7 EXPERIMENTAL RESULTS
+% =========================================================================
+\section{Experimental Results}
+
+\subsection{Summary Metric Comparison}
+
+\begin{table}[H]
+  \centering
+  \caption{Course-required summary results table on the test dataset ($N = 2{,}871$).}
+  \label{tab:results_summary}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{lcc}
+    \toprule
+    \rowcolor{headerbg}
+    \textcolor{white}{\textbf{Evaluation Metric}} &
+    \textcolor{white}{\textbf{Mamdani FIS}} &
+    \textcolor{white}{\textbf{Sugeno FIS}} \\
+    \midrule
+    \textbf{MAE}                     & $5.7616\ \text{MW}$        & $\mathbf{3.5850\ \text{MW}}$  \\
+    \rowcolor{rowalt}
+    \textbf{RMSE}                    & $7.3032\ \text{MW}$        & $\mathbf{4.6234\ \text{MW}}$  \\
+    \textbf{R\textsuperscript{2}}    & $0.8181$                   & $\mathbf{0.9271}$             \\
+    \rowcolor{rowalt}
+    \textbf{Avg.\ Execution Time}    & $0.0224\ \text{ms/sample}$ & $\mathbf{0.0024\ \text{ms/sample}}$ \\
+    \midrule
+    Total Test Runtime               & $0.0643\ \text{s}$         & $\mathbf{0.0070\ \text{s}}$   \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{tcolorbox}[greenbox]
+  \textbf{Key Findings:} Sugeno achieved a \textbf{36.7\% RMSE reduction} and explained \textbf{92.7\% of output variance} ($R^2 = 0.9271$). Sugeno inference was approximately \textbf{9.3$\times$ faster} per sample ($2.4\ \mu\text{s}$ vs.\ $22.4\ \mu\text{s}$).
+\end{tcolorbox}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{metrics_comparison.png}
+  \caption{Bar chart comparison of MAE, RMSE, and $R^2$ score on the 30\% test dataset.}
+  \label{fig:metrics_bar}
+\end{figure}
+
+\subsection{Actual vs.\ Predicted Output Analysis}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{actual_vs_predicted.png}
+  \caption{Actual vs.\ Predicted electrical energy output ($PE$) for Mamdani (left) and Sugeno (right). Sugeno predictions closely follow the ideal identity line ($y=x$) across the full dynamic range.}
+  \label{fig:actual_vs_pred}
+\end{figure}
+
+\subsection{Residual Error Distribution}
+
+Sugeno residuals follow a compact zero-mean Gaussian distribution ($\mu = -0.06\ \text{MW}$, $\sigma = 4.62\ \text{MW}$) with consistent variance across all predicted output levels, confirming model reliability. Mamdani residuals exhibit visible discretisation bands corresponding to output fuzzy set centroids.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{residual_plots.png}
+  \caption{Residual analysis: scatter vs.\ predicted values and error distribution histograms for both systems.}
+  \label{fig:residuals}
+\end{figure}
+
+\subsection{Representative Test Samples Comparison}
+
+\begin{table}[H]
+  \centering
+  \caption{Comparison of Mamdani and Sugeno predictions on 10 representative test samples.}
+  \label{tab:samples_10}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{crrrrrrrc}
+    \toprule
+    \rowcolor{headerbg}
+    \textcolor{white}{\textbf{\#}} &
+    \textcolor{white}{\textbf{AT}} &
+    \textcolor{white}{\textbf{AP}} &
+    \textcolor{white}{\textbf{RH}} &
+    \textcolor{white}{\textbf{Actual}} &
+    \textcolor{white}{\textbf{Mam Pred}} &
+    \textcolor{white}{\textbf{Mam Err}} &
+    \textcolor{white}{\textbf{Sug Pred}} &
+    \textcolor{white}{\textbf{Sug Err}} \\
+    \midrule
+    1  & 19.64 & 1014.81 & 74.96 & 455.27 & 452.27 & $-3.00$  & 454.31 & $\mathbf{-0.96}$ \\
+    \rowcolor{rowalt}
+    2  & 20.21 & 1018.50 & 82.73 & 447.73 & 459.00 & $+11.27$ & 450.39 & $\mathbf{+2.66}$ \\
+    3  & 24.33 & 1013.02 & 64.81 & 442.93 & 442.42 & $\mathbf{-0.51}$  & 445.80 & $+2.87$ \\
+    \rowcolor{rowalt}
+    4  & 13.05 & 1018.31 & 64.99 & 472.69 & 467.72 & $-4.97$  & 467.92 & $\mathbf{-4.77}$ \\
+    5  & 26.82 & 1016.32 & 55.76 & 439.48 & 446.17 & $+6.69$  & 441.26 & $\mathbf{+1.78}$ \\
+    \rowcolor{rowalt}
+    6  & 14.28 & 1024.84 & 79.09 & 474.57 & 466.36 & $-8.21$  & 467.80 & $\mathbf{-6.77}$ \\
+    7  & 15.34 & 1019.79 & 77.56 & 457.10 & 464.74 & $+7.64$  & 461.95 & $\mathbf{+4.85}$ \\
+    \rowcolor{rowalt}
+    8  & 27.44 & 1010.99 & 56.42 & 452.00 & 438.28 & $-13.72$ & 439.88 & $\mathbf{-12.12}$ \\
+    9  & 28.74 & 1011.53 & 48.60 & 430.12 & 437.00 & $+6.88$  & 438.40 & $+8.28$ \\
+    \rowcolor{rowalt}
+    10 & 23.61 & 1012.90 & 87.06 & 441.57 & 443.12 & $+1.55$  & 440.81 & $\mathbf{-0.76}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% =========================================================================
+% 8 DISCUSSION
+% =========================================================================
+\section{Discussion}
+
+\subsection{Interpretability vs.\ Numerical Precision Trade-off}
+
+\begin{itemize}[noitemsep, topsep=3pt, leftmargin=18pt]
+  \item \textbf{Mamdani --- White-Box Interpretability:} Mamdani outputs are natural language propositions (e.g., \textit{``IF Ambient Temperature is High AND Pressure is Low THEN Output is Low''}). Plant operators can inspect and validate individual rules without mathematical background. Expanding to seven output fuzzy sets improved $R^2$ to $0.8181$, but continuous regression remains constrained by fuzzy discretisation.
+
+  \item \textbf{Sugeno --- Functional Precision:} Sugeno fits local affine hyperplanes to each fuzzy subspace. Its weighted average defuzzification acts as a smooth interpolation mechanism between linear models, achieving excellent fidelity ($R^2 = 0.9271$, $\text{RMSE} = 4.62\ \text{MW}$). The trade-off is reduced linguistic transparency, as consequents are multi-variable algebraic equations.
+\end{itemize}
+
+\subsection{Surface Smoothness and Continuity}
+
+Comparing Figures~\ref{fig:mamdani_surfaces} and~\ref{fig:sugeno_surfaces} highlights structural differences:
+\begin{itemize}[noitemsep, topsep=3pt, leftmargin=18pt]
+  \item Mamdani surfaces display plateau-like regions and stepped transitions caused by clipping implication over discrete output sets. These discontinuities can induce actuator oscillation in closed-loop control applications.
+  \item Sugeno surfaces are smooth, continuously differentiable, and free of step discontinuities, which is essential for automated dispatch controllers where derivative smoothness prevents oscillation.
+\end{itemize}
+
+\subsection{Membership Function Parameter Effects}
+
+The choice of trapezoidal shoulder functions at domain extrema is a critical design decision. Flat-topped shoulders ensure that \textbf{extreme operating conditions} (very cold mornings, very high pressure days) receive a full membership grade of 1.0 rather than a partial value, preventing underestimation of their influence on rule firing. The central triangular functions for the ``Medium'' term provide sharp transitions around training data median values, maximising sensitivity in the most frequently observed operating range. Alternative Gaussian membership functions were considered but rejected due to their non-zero tails outside the universe of discourse, which can produce unexpected rule activations at domain boundaries.
+
+\subsection{Rule Base Effects and Coverage Analysis}
+
+The complete 27-rule base ($3 \times 3 \times 3$) ensures \textbf{universal coverage}: for any input combination $(AT, AP, RH)$ within the universe of discourse, at least one rule fires with non-zero strength. Key thermodynamic rule patterns are:
+\begin{itemize}[noitemsep, topsep=3pt, leftmargin=18pt]
+  \item \textbf{Rules 1--9} (Low AT): All yield High or Very High $PE$, consistent with high compressor intake density at low temperatures.
+  \item \textbf{Rules 19--27} (High AT): All yield Very Low or Low $PE$, consistent with reduced mass flow at elevated temperatures.
+  \item \textbf{Rules 7--9} (Low AT, High AP): The combined effect of high pressure and low temperature yields maximum output, consistent with the thermodynamic identity $\rho \propto P/T$.
+\end{itemize}
+In the Sugeno system, rules with similar antecedent firing regions but different consequent hyperplane slopes allow piecewise-linear approximation of the non-linear $PE(AT,AP,RH)$ function, with $R^2 = 0.9271$ on the test partition.
+
+\subsection{Computational Efficiency}
+
+With an average latency of $0.0024\ \text{ms/sample}$, Sugeno inference was over 9.3$\times$ faster than Mamdani ($0.0224\ \text{ms/sample}$). Mamdani centroid defuzzification requires numerical integration over the output universe across a discretised 500-point grid, whereas Sugeno defuzzification requires only an inner dot-product and scalar division --- a fundamentally $O(27)$ arithmetic operation.
+
+\subsection{Advantages and Limitations}
+
+\begin{table}[H]
+  \centering
+  \caption{Comparative advantages and limitations of both fuzzy inference architectures.}
+  \small
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabularx}{\textwidth}{C{1.6cm} X X}
+    \toprule
+    \rowcolor{headerbg}
+    \textcolor{white}{\textbf{Dimension}} &
+    \textcolor{white}{\textbf{Mamdani FIS}} &
+    \textcolor{white}{\textbf{Sugeno FIS}} \\
+    \midrule
+    Accuracy     & $R^2 = 0.8181$; acceptable for advisory use & $R^2 = 0.9271$; suitable for precision control \\
+    \rowcolor{rowalt}
+    Interpretability & Full linguistic transparency; human-readable rules & Algebraic consequents; reduced operator interpretability \\
+    Speed        & $22.4\ \mu\text{s/sample}$; suitable for offline analysis & $2.4\ \mu\text{s/sample}$; real-time capable \\
+    \rowcolor{rowalt}
+    Surface      & Stepped; plateau transitions from clipping & Smooth, continuously differentiable \\
+    Scalability  & Adding output terms improves accuracy at compute cost & Consequent complexity grows linearly with rule count \\
+    \rowcolor{rowalt}
+    Design Effort & Manual rule-to-output linguistic mapping required & Consequent parameters derived automatically from data \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =========================================================================
+% 9 TEAM MEMBER CONTRIBUTIONS
+% =========================================================================
+\section{Team Member Contributions}
+
+\begin{table}[H]
+  \centering
+  \caption{Course-required team member contribution statement.}
+  \label{tab:contributions}
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabularx}{\textwidth}{C{2.4cm} X C{2.0cm}}
+    \toprule
+    \rowcolor{headerbg}
+    \textcolor{white}{\textbf{Team Member}} &
+    \textcolor{white}{\textbf{Specific Responsibilities}} &
+    \textcolor{white}{\textbf{Contribution}} \\
+    \midrule
+    \textbf{Student 1} &
+      Problem formulation, thermodynamic literature review, UCI CCPP dataset acquisition, exploratory data analysis, data preprocessing, train/test partitioning, and outlier analysis. &
+      33.3\% \\
+    \rowcolor{rowalt}
+    \textbf{Student 2} &
+      Mathematical design of input/output membership functions, Mamdani FIS architecture, Sugeno weighted least-squares parameter derivation, and Python implementation (\texttt{app.py}). &
+      33.4\% \\
+    \textbf{Student 3} &
+      Model validation, comparative performance evaluation, figure generation, 3D control surfaces, \LaTeX{} report synthesis, and Beamer presentation slides. &
+      33.3\% \\
+    \midrule
+    \textbf{Total} & & \textbf{100.0\%} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =========================================================================
+% 10 CONCLUSION
+% =========================================================================
+\section{Conclusion}
+
+This investigation conducted a systematic comparative evaluation of Mamdani and Takagi--Sugeno--Kang fuzzy inference systems for predicting combined cycle power plant electrical energy output. By grounding both architectures in gas turbine thermodynamic principles, using identical antecedent partitions derived from 6{,}697 training samples, and evaluating both systems on an untouched 2{,}871 test samples, several decisive conclusions emerge:
+
+\begin{enumerate}[noitemsep, topsep=4pt, leftmargin=20pt]
+  \item \textbf{Accuracy Superiority of Sugeno:} With $R^2 = 0.9271$ and $\text{RMSE} = 4.6234\ \text{MW}$, the first-order Sugeno system outperforms Mamdani ($R^2 = 0.8181$, $\text{RMSE} = 7.3032\ \text{MW}$), capturing intricate non-linear thermodynamic relationships across varying operating regimes.
+
+  \item \textbf{Operational Suitability Recommendation:} For \textbf{automated power grid dispatch, load forecasting, and digital-twin control systems} where numerical accuracy and real-time computation are paramount, \textbf{the Sugeno FIS is the more suitable architecture}. Conversely, for \textbf{supervisory advisory dashboards and human-in-the-loop expert systems} where explaining rule reasoning to plant operators is required, the Mamdani system provides superior semantic transparency.
+
+  \item \textbf{Design Synergy:} A hybrid approach combining Mamdani's interpretable rule base as an operator-facing advisory layer with the Sugeno engine driving automated control represents a compelling real-world architecture for next-generation intelligent power plant management systems.
+\end{enumerate}
+
+% =========================================================================
+% REFERENCES
+% =========================================================================
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{0pt}
+
+\bibitem{kaya2012ccpp}
+H.~Kaya, P.~Tüfekci, and F.~S.~Uzun, ``Predicting electrical power output of combined cycle power plants using a novel local feature selection approach,'' \textit{Neurocomputing}, vol.~97, pp.~248--256, 2012.
+
+\bibitem{uciccpp}
+P.~Tüfekci and H.~Kaya, ``Combined Cycle Power Plant,'' \textit{UCI Machine Learning Repository}, 2014. [Online]. Available: \url{https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant}
+
+\bibitem{zadeh1965fuzzy}
+L.~A.~Zadeh, ``Fuzzy sets,'' \textit{Information and Control}, vol.~8, no.~3, pp.~338--353, 1965.
+
+\bibitem{mamdani1975application}
+E.~H.~Mamdani and S.~Assilian, ``An experiment in linguistic synthesis with a fuzzy logic controller,'' \textit{International Journal of Man-Machine Studies}, vol.~7, no.~1, pp.~1--13, 1975.
+
+\bibitem{takagi1985fuzzy}
+T.~Takagi and M.~Sugeno, ``Fuzzy identification of systems and its applications to modeling and control,'' \textit{IEEE Transactions on Systems, Man, and Cybernetics}, vol.~SMC-15, no.~1, pp.~116--132, 1985.
+
+\bibitem{jang1993anfis}
+J.-S.~R.~Jang, ``ANFIS: Adaptive-network-based fuzzy inference system,'' \textit{IEEE Transactions on Systems, Man, and Cybernetics}, vol.~23, no.~3, pp.~665--685, 1993.
+
+\bibitem{saravanamuttoo2009gas}
+H.~I.~H.~Saravanamuttoo, G.~F.~C.~Rogers, H.~Cohen, and P.~V.~Straznicky, \textit{Gas Turbine Theory}, 6th ed.\ Pearson Education, 2009.
+
+\end{thebibliography}
+
+\vspace{0.2cm}
+
+% =========================================================================
+% APPENDICES
+% =========================================================================
+\appendix
+\section{Complete 27-Rule Table with Sugeno Consequents}
+\label{app:rules}
+
+Table~\ref{tab:full_rules} details the complete 27-rule base. Antecedents are identical for both models; Mamdani specifies linguistic fuzzy sets, whereas Sugeno specifies linear hyperplane equations $z_i = p_i \cdot AT + q_i \cdot AP + r_i \cdot RH + s_i$ derived via weighted least squares.
+
+\begin{table}[H]
+  \centering
+  \caption{Complete 27-Rule Structure: Antecedents, Mamdani Outputs, and Sugeno Consequent Hyperplane Parameters ($z_i = p_i \cdot AT + q_i \cdot AP + r_i \cdot RH + s_i$).}
+  \label{tab:full_rules}
+  \tiny
+  \setlength{\tabcolsep}{2.0pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \begin{tabular}{rlllrrrrr}
+      \toprule
+      \rowcolor{headerbg}
+      \textcolor{white}{\textbf{\#}} &
+      \textcolor{white}{\textbf{AT}} &
+      \textcolor{white}{\textbf{AP}} &
+      \textcolor{white}{\textbf{RH}} &
+      \textcolor{white}{\textbf{Mam}} &
+      \textcolor{white}{\textbf{p}} &
+      \textcolor{white}{\textbf{q}} &
+      \textcolor{white}{\textbf{r}} &
+      \textcolor{white}{\textbf{s}} \\
+      \midrule
+      1  & Low & Low & Low & High & $-2.22$ & $0.50$ & $-0.15$ & $0.05$ \\
+      \rowcolor{rowalt}
+      2  & Low & Low & Med & High & $-2.23$ & $0.49$ & $+0.03$ & $0.44$ \\
+      3  & Low & Low & High & High & $-2.32$ & $0.49$ & $-0.01$ & $1.34$ \\
+      \rowcolor{rowalt}
+      4  & Low & Med & Low & High & $-2.76$ & $0.51$ & $-0.20$ & $0.05$ \\
+      5  & Low & Med & Med & High & $-2.22$ & $0.55$ & $-0.80$ & $-0.28$ \\
+      \rowcolor{rowalt}
+      6  & Low & Med & High & High & $-2.07$ & $0.54$ & $-0.53$ & $-0.42$ \\
+      7  & Low & High & Low & High & $-3.57$ & $0.49$ & $+0.19$ & $0.61$ \\
+      \rowcolor{rowalt}
+      8  & Low & High & Med & High & $-2.12$ & $0.46$ & $+0.34$ & $4.34$ \\
+      9  & Low & High & High & High & $-2.08$ & $0.50$ & $-0.24$ & $4.68$ \\
+      \rowcolor{rowalt}
+      10 & Med & Low & Low & Low & $-1.23$ & $0.50$ & $-0.44$ & $0.52$ \\
+      11 & Med & Low & Med & Low & $-2.35$ & $0.53$ & $-0.42$ & $1.10$ \\
+      \rowcolor{rowalt}
+      12 & Med & Low & High & Low & $-3.47$ & $0.53$ & $-0.22$ & $0.70$ \\
+      13 & Med & Med & Low & Low & $-2.60$ & $0.52$ & $-0.34$ & $-0.22$ \\
+      \rowcolor{rowalt}
+      14 & Med & Med & Med & Low & $-2.86$ & $0.53$ & $-0.38$ & $-0.46$ \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \begin{tabular}{rlllrrrrr}
+      \toprule
+      \rowcolor{headerbg}
+      \textcolor{white}{\textbf{\#}} &
+      \textcolor{white}{\textbf{AT}} &
+      \textcolor{white}{\textbf{AP}} &
+      \textcolor{white}{\textbf{RH}} &
+      \textcolor{white}{\textbf{Mam}} &
+      \textcolor{white}{\textbf{p}} &
+      \textcolor{white}{\textbf{q}} &
+      \textcolor{white}{\textbf{r}} &
+      \textcolor{white}{\textbf{s}} \\
+      \midrule
+      15 & Med & Med & High & Low & $-1.87$ & $0.50$ & $-0.21$ & $-0.15$ \\
+      \rowcolor{rowalt}
+      16 & Med & High & Low & Med & $-3.24$ & $0.52$ & $-0.07$ & $0.60$ \\
+      17 & Med & High & Med & Med & $-0.80$ & $0.45$ & $+0.09$ & $0.95$ \\
+      \rowcolor{rowalt}
+      18 & Med & High & High & Med & $-2.11$ & $0.49$ & $-0.07$ & $0.16$ \\
+      19 & High & Low & Low & VLow & $-0.90$ & $0.46$ & $-0.06$ & $0.59$ \\
+      \rowcolor{rowalt}
+      20 & High & Low & Med & VLow & $-0.61$ & $0.44$ & $+0.07$ & $0.53$ \\
+      21 & High & Low & High & VLow & $-1.61$ & $0.46$ & $+0.14$ & $0.13$ \\
+      \rowcolor{rowalt}
+      22 & High & Med & Low & VLow & $-1.33$ & $0.47$ & $+0.09$ & $-0.08$ \\
+      23 & High & Med & Med & VLow & $-3.33$ & $0.55$ & $-0.38$ & $-0.20$ \\
+      \rowcolor{rowalt}
+      24 & High & Med & High & VLow & $-1.17$ & $0.51$ & $-0.62$ & $-0.02$ \\
+      25 & High & High & Low & Low & $-2.30$ & $0.50$ & $-0.06$ & $0.14$ \\
+      \rowcolor{rowalt}
+      26 & High & High & Med & Low & $-1.36$ & $0.51$ & $-0.69$ & $0.11$ \\
+      27 & High & High & High & VLow & $-0.80$ & $0.30$ & $+1.72$ & $0.00$ \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}
+\end{table}
+
+\section{Core Source Code Implementation}
+\label{app:code}
+
+Vectorised inference engines for Mamdani and Sugeno FIS (\texttt{app.py}):
+
+\begin{lstlisting}[language=Python, basicstyle=\ttfamily\scriptsize]
+def predict_mamdani(X, rules, rule_consequents, out_mf_grid, y_grid):
+    W = compute_rule_activations(X, t_norm='min')       # Firing strengths (N, 27)
+    alpha = np.zeros((len(X), 7))
+    for r_idx, out_term in enumerate(rule_consequents):
+        alpha[:, term_to_idx[out_term]] = np.maximum(alpha[:, term_to_idx[out_term]], W[:, r_idx])
+    clipped = np.minimum(alpha[:, :, None], out_mf_grid[None, :, :])   # Min Implication
+    aggregated = np.max(clipped, axis=1)                              # Max Aggregation
+    num = np.sum(aggregated * y_grid, axis=1); den = np.sum(aggregated, axis=1)
+    return np.where(den > 1e-9, num / den, np.mean(y_grid))           # Centroid Defuzz
+
+def predict_sugeno(X, rules, consequent_params):
+    _, W_norm = compute_normalized_weights(X)           # Normalised rule weights (N, 27)
+    y_pred = np.zeros(len(X))
+    for r_idx in range(len(rules)):
+        p, q, r, s = consequent_params[r_idx]
+        y_pred += W_norm[:, r_idx] * (p*X[:,0] + q*X[:,1] + r*X[:,2] + s)  # Weighted hyperplanes
+    return y_pred
+\end{lstlisting}
+
+\end{document}

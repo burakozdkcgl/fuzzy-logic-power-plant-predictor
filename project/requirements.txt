@@ -1,0 +1,11 @@
+# BİM466 Fuzzy Logic Course Project Dependencies
+# Combined Cycle Power Plant (CCPP) Mamdani & Sugeno FIS Suite
+
+numpy>=1.26.0
+scipy>=1.12.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+streamlit>=1.30.0
+ucimlrepo>=0.0.6
