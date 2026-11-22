@@ -481,23 +481,39 @@ def run_pipeline():
     print("--- Training Sugeno FIS (First-Order Affine Consequents) ---")
     sugeno_fis = SugenoFIS().fit(X_train, y_train)
 
-    t0 = time.perf_counter()
-    y_pred_mamdani = mamdani_fis.predict(X_test)
-    mamdani_total_time = time.perf_counter() - t0
-    mamdani_time_per_sample = (mamdani_total_time / len(X_test)) * 1000
+    # Benchmark inference execution times using 5 repeated runs with warm-up
+    _ = mamdani_fis.predict(X_test[:10])  # Warm-up
+    _ = sugeno_fis.predict(X_test[:10])   # Warm-up
 
-    t0 = time.perf_counter()
-    y_pred_sugeno = sugeno_fis.predict(X_test)
-    sugeno_total_time = time.perf_counter() - t0
-    sugeno_time_per_sample = (sugeno_total_time / len(X_test)) * 1000
+    n_runs = 5
+    m_times, s_times = [], []
+    for _ in range(n_runs):
+        t0 = time.perf_counter()
+        y_pred_mamdani = mamdani_fis.predict(X_test)
+        m_times.append(time.perf_counter() - t0)
 
-    mae_m, rmse_m, r2_m = mean_absolute_error(y_test, y_pred_mamdani), np.sqrt(mean_squared_error(y_test, y_pred_mamdani)), r2_score(y_test, y_pred_mamdani)
-    mae_s, rmse_s, r2_s = mean_absolute_error(y_test, y_pred_sugeno), np.sqrt(mean_squared_error(y_test, y_pred_sugeno)), r2_score(y_test, y_pred_sugeno)
+        t0 = time.perf_counter()
+        y_pred_sugeno = sugeno_fis.predict(X_test)
+        s_times.append(time.perf_counter() - t0)
+
+    mamdani_total_time = float(np.mean(m_times))
+    mamdani_time_per_sample = (mamdani_total_time / len(X_test)) * 1000.0
+
+    sugeno_total_time = float(np.mean(s_times))
+    sugeno_time_per_sample = (sugeno_total_time / len(X_test)) * 1000.0
+
+    mae_m = mean_absolute_error(y_test, y_pred_mamdani)
+    rmse_m = np.sqrt(mean_squared_error(y_test, y_pred_mamdani))
+    r2_m = r2_score(y_test, y_pred_mamdani)
+
+    mae_s = mean_absolute_error(y_test, y_pred_sugeno)
+    rmse_s = np.sqrt(mean_squared_error(y_test, y_pred_sugeno))
+    r2_s = r2_score(y_test, y_pred_sugeno)
 
     summary_df = pd.DataFrame({
-        'Evaluation Metric': ['MAE (MW)', 'RMSE (MW)', 'R squared (R2)', 'Average Execution Time (ms/sample)', 'Total Test Execution Time (s)'],
-        'Mamdani': [f"{mae_m:.4f}", f"{rmse_m:.4f}", f"{r2_m:.4f}", f"{mamdani_time_per_sample:.4f}", f"{mamdani_total_time:.4f}"],
-        'Sugeno': [f"{mae_s:.4f}", f"{rmse_s:.4f}", f"{r2_s:.4f}", f"{sugeno_time_per_sample:.4f}", f"{sugeno_total_time:.4f}"]
+        'Evaluation Metric': ['MAE', 'RMSE', 'R squared', 'Average Execution Time'],
+        'Mamdani': [f"{mae_m:.4f} MW", f"{rmse_m:.4f} MW", f"{r2_m:.4f}", f"{mamdani_time_per_sample:.4f} ms/sample"],
+        'Sugeno': [f"{mae_s:.4f} MW", f"{rmse_s:.4f} MW", f"{r2_s:.4f}", f"{sugeno_time_per_sample:.4f} ms/sample"]
     })
     summary_df.to_csv(os.path.join(DATA_DIR, 'evaluation_summary.csv'), index=False)
 
