@@ -5,7 +5,7 @@ Topic: Combined Cycle Power Plant (CCPP) Electrical Energy Output Prediction
 Inputs: Ambient Temperature (AT), Ambient Pressure (AP), Relative Humidity (RH)
 Target: Net Hourly Electrical Energy Output (PE)
 
-Enhanced Publication-Grade Implementation with Interactive Streamlit Dashboard
+Implementation of Mamdani and Sugeno Fuzzy Inference Systems
 """
 
 import os
@@ -876,243 +876,6 @@ def run_pipeline():
     return mamdani_fis, sugeno_fis, summary_metrics_df, samples_df, rules_df
 
 # ---------------------------------------------------------------------------
-# Interactive Web Simulation Interface (Streamlit)
-# ---------------------------------------------------------------------------
-def run_streamlit_app():
-    """Launch Streamlit Web Simulation Interface."""
-    import streamlit as st
-
-    st.set_page_config(
-        page_title="CCPP Fuzzy Intelligence | Mamdani vs. Sugeno",
-        page_icon="⚡",
-        layout="wide",
-        initial_sidebar_state="expanded"
-    )
-
-    # Custom CSS Styling
-    st.markdown("""
-    <style>
-    .main-header {
-        background: linear-gradient(135deg, #14325a 0%, #2b5c8f 100%);
-        padding: 24px;
-        border-radius: 12px;
-        color: white;
-        margin-bottom: 25px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    }
-    .metric-card {
-        background-color: #f8f9fa;
-        border: 1px solid #e9ecef;
-        padding: 18px;
-        border-radius: 10px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-        text-align: center;
-    }
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 8px;
-    }
-    .stTabs [data-baseweb="tab"] {
-        height: 48px;
-        white-space: pre-wrap;
-        background-color: #f1f3f5;
-        border-radius: 8px 8px 0px 0px;
-        padding-top: 10px;
-        padding-bottom: 10px;
-    }
-    .stTabs [aria-selected="true"] {
-        background-color: #14325a !important;
-        color: white !important;
-    }
-    </style>
-    """, unsafe_allow_html=True)
-
-    st.markdown("""
-    <div class="main-header">
-        <h1 style="margin:0; font-size: 2.2rem;">⚡ Combined Cycle Power Plant (CCPP) Energy Simulator</h1>
-        <p style="margin: 6px 0 0 0; opacity: 0.9; font-size: 1.05rem;">
-            BİM466 Fuzzy Logic Course Project — Comparative Evaluation of <strong>Mamdani</strong> and <strong>Sugeno (TSK)</strong> Fuzzy Inference Systems
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    @st.cache_resource
-    def get_models():
-        eval_path = os.path.join(DATA_DIR, 'evaluation_summary.csv')
-        metric_img = os.path.join(FIG_DIR, 'metrics_comparison.png')
-        if not os.path.exists(eval_path) or not os.path.exists(metric_img):
-            with st.spinner("First run detected: downloading dataset, training models, and generating figures..."):
-                m_fis, s_fis, _, _, _ = run_pipeline()
-                _, train_df, test_df = load_and_preprocess_dataset(DATA_DIR)
-                return train_df, test_df, m_fis, s_fis
-        else:
-            raw_df, train_df, test_df = load_and_preprocess_dataset(DATA_DIR)
-            X_train = train_df[['AT', 'AP', 'RH']].values
-            y_train = train_df['PE'].values
-            m_fis = MamdaniFIS().fit(X_train, y_train)
-            s_fis = SugenoFIS().fit(X_train, y_train)
-            return train_df, test_df, m_fis, s_fis
-
-    train_df, test_df, mamdani_fis, sugeno_fis = get_models()
-
-    # Preset Scenarios
-    st.sidebar.header("🎯 Operating Scenario Presets")
-    preset = st.sidebar.selectbox(
-        "Choose an Industrial Scenario:",
-        ["Custom Manual Control", 
-         "❄️ Cold Winter Morning (Peak Output)", 
-         "☀️ Hot Summer Afternoon (Minimum Output)", 
-         "🌧️ Humid Rainy Spring (Base Load)", 
-         "⚡ Standard ISO Rating (15°C, 1013 hPa, 60%)"]
-    )
-
-    defaults = {
-        "Custom Manual Control": (float(train_df['AT'].median()), float(train_df['AP'].median()), float(train_df['RH'].median())),
-        "❄️ Cold Winter Morning (Peak Output)": (4.5, 1024.0, 85.0),
-        "☀️ Hot Summer Afternoon (Minimum Output)": (32.0, 1005.0, 45.0),
-        "🌧️ Humid Rainy Spring (Base Load)": (16.5, 1014.0, 92.0),
-        "⚡ Standard ISO Rating (15°C, 1013 hPa, 60%)": (15.0, 1013.25, 60.0)
-    }
-
-    init_at, init_ap, init_rh = defaults[preset]
-
-    st.sidebar.header("🔧 Ambient Environmental Controls")
-    at_val = st.sidebar.slider("Ambient Temperature (AT)", 0.0, 40.0, float(init_at), 0.1, help="Air temp in °C")
-    ap_val = st.sidebar.slider("Ambient Pressure (AP)", 990.0, 1035.0, float(init_ap), 0.1, help="Pressure in hPa")
-    rh_val = st.sidebar.slider("Relative Humidity (RH)", 25.0, 102.0, float(init_rh), 0.1, help="Humidity in %")
-
-    input_sample = np.array([at_val, ap_val, rh_val])
-    pred_m = mamdani_fis.predict(input_sample)
-    pred_s = sugeno_fis.predict(input_sample)
-    diff = abs(pred_m - pred_s)
-
-    tab1, tab2, tab3, tab4, tab5 = st.tabs([
-        "🚀 Real-Time Simulator", 
-        "📊 Quantitative Metrics", 
-        "📜 27-Rule Activation", 
-        "📈 3D Control Surfaces", 
-        "🏛️ System Architecture"
-    ])
-
-    with tab1:
-        st.subheader("⚡ Live Power Output Predictions")
-        c1, c2, c3 = st.columns(3)
-        with c1:
-            st.metric(label="Mamdani FIS Prediction", value=f"{pred_m:.2f} MW")
-            st.caption("Min Implication, Max Aggregation, Centroid Defuzzification")
-        with c2:
-            st.metric(label="Sugeno FIS Prediction", value=f"{pred_s:.2f} MW")
-            st.caption("First-Order Linear Hyperplanes, Weighted Average Defuzzification")
-        with c3:
-            st.metric(label="Model Discrepancy (|Δ|)", value=f"{diff:.2f} MW")
-            st.caption("Difference between linguistic quantization and affine approximation")
-
-        st.markdown("---")
-
-        # Interactive Visual Gauge Bar
-        fig_bar, ax_b = plt.subplots(figsize=(10, 2.6))
-        models = ['Mamdani FIS', 'Sugeno FIS']
-        preds = [pred_m, pred_s]
-        bar_colors = ['#2b5c8f', '#d95f02']
-        bars = ax_b.barh(models, preds, color=bar_colors, height=0.5)
-        ax_b.set_xlim(410, 505)
-        ax_b.set_xlabel('Predicted Net Electrical Energy Output PE (MW)', fontweight='bold')
-        for bar in bars:
-            w = bar.get_width()
-            ax_b.text(w - 6, bar.get_y() + bar.get_height()/2, f'{w:.2f} MW',
-                      ha='right', va='center', color='white', fontweight='bold', fontsize=11)
-        ax_b.axvline(train_df['PE'].mean(), color='gray', linestyle=':', label=f"Train Mean ({train_df['PE'].mean():.1f} MW)")
-        ax_b.legend(loc='lower left')
-        st.pyplot(fig_bar)
-        plt.close(fig_bar)
-
-        st.info(f"💡 **Thermodynamic Analysis:** At $AT = {at_val:.1f}^\\circ\\text{{C}}$, $AP = {ap_val:.1f}\\text{{ hPa}}$, and $RH = {rh_val:.1f}\\%$, air density is approximately $\\rho \\approx {ap_val*100 / (287.05 * (at_val + 273.15)):.3f}\\text{{ kg/m}}^3$. Elevated density increases compressor air intake mass flow, driving turbine electrical output.")
-
-    with tab2:
-        st.subheader("📊 Rigorous Test Dataset Evaluation (2,871 Samples)")
-        eval_path = os.path.join(DATA_DIR, 'evaluation_summary.csv')
-        if os.path.exists(eval_path):
-            eval_df = pd.read_csv(eval_path)
-            st.table(eval_df)
-
-        metric_img = os.path.join(FIG_DIR, 'metrics_comparison.png')
-        if os.path.exists(metric_img):
-            st.image(metric_img, use_container_width=True)
-
-        st.markdown("---")
-        st.subheader("Representative 10 Test Samples Comparison")
-        samples_path = os.path.join(DATA_DIR, 'sample_comparison_10.csv')
-        if os.path.exists(samples_path):
-            samples_df = pd.read_csv(samples_path)
-            st.dataframe(samples_df, use_container_width=True)
-
-        act_pred_img = os.path.join(FIG_DIR, 'actual_vs_predicted.png')
-        res_img = os.path.join(FIG_DIR, 'residual_plots.png')
-        if os.path.exists(act_pred_img):
-            st.image(act_pred_img, use_container_width=True)
-        if os.path.exists(res_img):
-            st.image(res_img, use_container_width=True)
-
-    with tab3:
-        st.subheader("📜 27-Rule Active Firing Inspector")
-        st.write("Inspect which rules in the 27-rule knowledge base are activated by the current ambient operating state:")
-        
-        mam_firings = mamdani_fis.get_firing_strengths(input_sample)
-        sug_firings = sugeno_fis.get_firing_and_consequents(input_sample)
-
-        active_list = []
-        for i in range(len(mam_firings)):
-            antecedent, m_out, m_w = mam_firings[i]
-            _, s_w, s_wn, s_z, params = sug_firings[i]
-            if m_w > 0.001 or s_w > 0.001:
-                active_list.append({
-                    'Rule #': i + 1,
-                    'AT Term': antecedent[0],
-                    'AP Term': antecedent[1],
-                    'RH Term': antecedent[2],
-                    'Mamdani Firing (w_i)': round(m_w, 3),
-                    'Mamdani Term': m_out,
-                    'Sugeno Firing (w_i)': round(s_w, 3),
-                    'Normalized Weight (w_norm)': round(s_wn, 3),
-                    'Sugeno Hyperplane Output (z_i)': round(s_z, 2)
-                })
-
-        active_df = pd.DataFrame(active_list)
-        st.write(f"**Currently Active Rules:** {len(active_df)} of 27 rules")
-        st.dataframe(active_df, use_container_width=True)
-
-    with tab4:
-        st.subheader("📈 Three-Dimensional Control Surfaces")
-        col_s1, col_s2 = st.columns(2)
-        s1 = os.path.join(FIG_DIR, 'surface_mamdani_at_ap.png')
-        s2 = os.path.join(FIG_DIR, 'surface_mamdani_at_rh.png')
-        s3 = os.path.join(FIG_DIR, 'surface_sugeno_at_ap.png')
-        s4 = os.path.join(FIG_DIR, 'surface_sugeno_at_rh.png')
-        with col_s1:
-            if os.path.exists(s1):
-                st.image(s1, caption="Mamdani: AT & AP vs PE")
-            if os.path.exists(s2):
-                st.image(s2, caption="Mamdani: AT & RH vs PE")
-        with col_s2:
-            if os.path.exists(s3):
-                st.image(s3, caption="Sugeno: AT & AP vs PE")
-            if os.path.exists(s4):
-                st.image(s4, caption="Sugeno: AT & RH vs PE")
-
-    with tab5:
-        st.subheader("🏛️ Complete Fuzzy Inference System Architecture")
-        arch_img_path = os.path.join(FIG_DIR, 'system_architecture.png')
-        if os.path.exists(arch_img_path):
-            st.image(arch_img_path, caption="Combined Cycle Power Plant Fuzzy Inference Pipeline Architecture", use_container_width=True)
-        st.markdown("""
-        **Pipeline Architectural Stages:**
-        1. **Crisp Meteorological Sensing:** Ambient air temperature ($AT$), barometric pressure ($AP$), and relative humidity ($RH$).
-        2. **Fuzzification:** Partitioning into Low, Medium, and High linguistic terms using boundary-preserving trapezoids and center triangles.
-        3. **Rule Base:** Complete 27 IF-THEN rules capturing Brayton and Rankine cycle thermodynamics.
-        4. **Mamdani Pipeline:** Minimum T-norm $\\to$ Min Clipping Implication $\\to$ Max Aggregation $\\to$ Centroid Defuzzification.
-        5. **Sugeno Pipeline:** Product T-norm $\\to$ Linear Affine Consequent Evaluation $\\to$ Weighted Average Defuzzification.
-        """)
-
-# ---------------------------------------------------------------------------
 # CLI Commands and Entry Point
 # ---------------------------------------------------------------------------
 def run_single_prediction(at_val, ap_val, rh_val):
@@ -1134,31 +897,17 @@ def run_single_prediction(at_val, ap_val, rh_val):
 
 def main():
     """Main CLI router and argument handler."""
-    # If invoked directly via `streamlit run`
-    try:
-        from streamlit.runtime import exists as streamlit_runtime_exists
-        if streamlit_runtime_exists():
-            run_streamlit_app()
-            return
-    except ImportError:
-        pass
-
-    import subprocess
     parser = argparse.ArgumentParser(
         description="CCPP Mamdani and Sugeno Fuzzy Logic Inference Suite (BİM466)"
     )
-    parser.add_argument('--web', action='store_true', help="Launch interactive Streamlit web dashboard")
     parser.add_argument('--predict', action='store_true', help="Run single-point CLI prediction")
     parser.add_argument('--at', type=float, default=15.0, help="Ambient Temperature in °C (default: 15.0)")
     parser.add_argument('--ap', type=float, default=1013.25, help="Ambient Pressure in hPa (default: 1013.25)")
-    parser.add_argument('--rh', type=float, default=60.0, help="Relative Humidity in % (default: 60.0)")
+    parser.add_argument('--rh', type=float, default=60.0, help="Relative Humidity in %% (default: 60.0)")
 
-    args, unknown = parser.parse_known_args()
+    args = parser.parse_args()
 
-    if args.web:
-        cmd = [sys.executable, "-m", "streamlit", "run", os.path.abspath(__file__)] + unknown
-        subprocess.run(cmd)
-    elif args.predict:
+    if args.predict:
         run_single_prediction(args.at, args.ap, args.rh)
     else:
         run_pipeline()

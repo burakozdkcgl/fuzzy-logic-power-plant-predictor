@@ -7,7 +7,7 @@ How to Run Guide & Architecture Reference
    Install all dependencies via requirements.txt:
    pip install -r project/requirements.txt
 
-   (Direct library list: numpy scipy pandas scikit-learn matplotlib seaborn streamlit ucimlrepo)
+   (Direct library list: numpy scipy pandas scikit-learn matplotlib seaborn ucimlrepo)
 
 2. RUNNING THE MAIN PIPELINE (TRAINING & FIGURE GENERATION)
    Executes full data auditing, train/test partition (70/30), outlier inspection,
@@ -16,13 +16,7 @@ How to Run Guide & Architecture Reference
 
    python project/app.py
 
-3. LAUNCHING THE INTERACTIVE WEB SIMULATION DASHBOARD
-   Launches the browser-based Streamlit simulation dashboard:
-
-   python project/app.py --web
-   (or alternatively: streamlit run project/app.py)
-
-4. REAL-TIME COMMAND LINE PREDICTION
+3. REAL-TIME COMMAND LINE PREDICTION
    Run instant inference query for specific ambient conditions:
 
    python project/app.py --predict --at 20.0 --ap 1013.25 --rh 60.0
@@ -32,7 +26,7 @@ How to Run Guide & Architecture Reference
      --ap  : Ambient Pressure in hPa (default: 1013.25)
      --rh  : Relative Humidity in % (default: 60.0)
 
-5. COMPILING LATEX DOCUMENTS (REPORT & PRESENTATION)
+4. COMPILING LATEX DOCUMENTS (REPORT & PRESENTATION)
    Compile PDF deliverables from the docs directory:
 
    cd project/docs
