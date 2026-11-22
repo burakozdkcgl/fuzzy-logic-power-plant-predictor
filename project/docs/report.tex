@@ -310,7 +310,11 @@ This study presents a rigorous comparative evaluation between Mamdani and first-
   \tableofcontents
 }
 
-\vspace{0.3cm}
+
+
+
+\newpage
+
 
 % =========================================================================
 % 1 INTRODUCTION
@@ -355,6 +359,11 @@ To ensure strict adherence to course requirements:
   \item No test samples or out-of-sample data are used in membership parameter determination or rule consequent fitting (strict data leakage prevention).
   \item ANFIS is not employed; both FIS architectures are manually designed from first principles.
 \end{itemize}
+
+
+
+\newpage
+
 
 % =========================================================================
 % 2 DATASET DESCRIPTION
@@ -488,7 +497,7 @@ The Pearson correlation analysis in Figure~\ref{fig:corr} reflects clear physica
   \textbf{Outlier Retention Decision:} The 72 detected statistical outliers (63 in $AP$, 9 in $RH$, totalling 1.07\% of training data) correspond to genuine meteorological extremes---severe barometric highs/lows and dry continental air masses---rather than sensor errors. Retaining these valid operating states ensures the fuzzy membership functions and Sugeno regression hyperplanes generalise robustly across rare but physically real plant conditions.
 \end{tcolorbox}
 
-\newpage
+\vspace{0.3cm}
 
 % =========================================================================
 % 3 INPUT SELECTION AND FUZZIFICATION
@@ -874,7 +883,7 @@ Sugeno achieves a lower absolute prediction error on 8 out of the 10 representat
 % =========================================================================
 \section{Discussion}
 
-\subsection{Interpretability vs.\ Numerical Precision Trade-off}
+\subsection{Accuracy and Interpretability Trade-off}
 
 \begin{itemize}[noitemsep, topsep=3pt, leftmargin=18pt]
   \item \textbf{Mamdani --- White-Box Interpretability:} Mamdani outputs are natural language propositions (e.g., \textit{``IF Ambient Temperature is High AND Pressure is Low THEN Output is Low''}). Plant operators can inspect and validate individual rules without mathematical background. Expanding to seven output fuzzy sets improved $R^2$ to $0.8181$, but continuous regression remains constrained by fuzzy discretisation.
@@ -904,7 +913,7 @@ The complete 27-rule base ($3 \times 3 \times 3$) ensures \textbf{universal cove
 \end{itemize}
 In the Sugeno system, rules with similar antecedent firing regions but different consequent hyperplane slopes allow piecewise-linear approximation of the non-linear $PE(AT,AP,RH)$ function, with $R^2 = 0.9271$ on the test partition.
 
-\subsection{Computational Efficiency}
+\subsection{Computational Cost and Efficiency}
 
 Evaluating inference latency across multiple benchmark runs reveals that the Sugeno engine achieves an average latency of $0.0025\ \text{ms/sample}$, operating approximately $9.4\times$ faster than Mamdani ($0.0236\ \text{ms/sample}$). This performance divergence stems from defuzzification complexity: Mamdani centroid defuzzification requires continuous numerical integration over the output universe across a discretised 500-point grid, whereas Sugeno defuzzification requires only an inner dot-product and scalar division---a constant-time $\mathcal{O}(27)$ arithmetic evaluation.
 
@@ -992,19 +1001,19 @@ This empirical concordance confirms that the regularised weighted least-squares 
 
 % 10 CONCLUSION
 % =========================================================================
-\section{Conclusion and Recommendations}
+\section{Conclusion}
 
 This investigation conducted a rigorous comparative evaluation of Mamdani and Takagi--Sugeno--Kang (TSK) fuzzy inference systems for predicting combined cycle power plant (CCPP) electrical energy output ($PE$). Grounded in gas turbine thermodynamic principles and benchmarked on 9{,}568 operational records, both architectures were evaluated on an untouched test partition ($N_{\text{test}} = 2{,}871$) with strict zero data leakage.
 
-\subsection{Key Empirical Findings}
+\subsection{Main Findings}
 
 \begin{itemize}[noitemsep, topsep=2pt, leftmargin=16pt]
   \item \textbf{Predictive Superiority of Sugeno FIS:} First-order Sugeno achieved $R^2 = 0.9271$ and $\text{RMSE} = 4.6234\ \text{MW}$, reducing root-mean-squared error by \textbf{36.7\%} relative to Mamdani ($R^2 = 0.8181$, $\text{RMSE} = 7.3032\ \text{MW}$). Linear consequent hyperplanes seamlessly approximate non-linear thermodynamic curvature without artificial plateauing.
-  \item \textbf{Computational Throughput:} Sugeno inference executed in $0.0025\ \text{ms/sample}$ ($9.4\times$ faster than Mamdani's $0.0236\ \text{ms/sample}$ rendering it ideally suited for high-frequency embedded automation.
+  \item \textbf{Computational Throughput:} Sugeno inference executed in $0.0025\ \text{ms/sample}$ ($9.4\times$ faster than Mamdani's $0.0236\ \text{ms/sample}$), rendering it ideally suited for high-frequency embedded automation.
   \item \textbf{Linguistic Transparency:} Mamdani retained complete white-box semantics, allowing plant operators to audit every linguistic rule without mathematical transformation.
 \end{itemize}
 
-\subsection{Industrial Deployment Recommendations}
+\subsection{System Suitability Statement}
 
 \begin{itemize}[noitemsep, topsep=2pt, leftmargin=16pt]
   \item \textbf{Automated Real-Time Dispatch and Closed-Loop Control:} The Sugeno FIS is emphatically recommended for SCADA-integrated automated dispatch, load-following control, and digital-twin simulations where numerical precision, surface differentiability, and sub-millisecond latencies are critical.
@@ -1019,6 +1028,8 @@ Future investigations should explore: (i) Adaptive-Network-based Fuzzy Inference
 For real-time SCADA turbine governor control and load dispatch, deploy the \textbf{Sugeno FIS} for its $9.4\times$ latency advantage, continuous surface differentiability, and sub-$4.7\ \text{MW}$ predictive precision. For human supervisory consoles and shift-operator alarm explanation, retain the \textbf{Mamdani FIS} linguistic rule base to provide immediate transparent insight into ambient thermodynamic degradation mechanisms.
 \end{tcolorbox}
 
+\phantomsection
+\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}
 \small
 \setlength{\itemsep}{2pt}
@@ -1053,6 +1064,11 @@ H.~I.~H.~Saravanamuttoo, G.~F.~C.~Rogers, H.~Cohen, and P.~V.~Straznicky, \texti
 % =========================================================================
 % APPENDICES
 % =========================================================================
+\phantomsection
+\section*{Appendices}
+\addcontentsline{toc}{section}{Appendices}
+\vspace{-4pt}
+
 \appendix
 \section{Complete 27-Rule Table with Sugeno Consequents}
 \label{app:rules}
