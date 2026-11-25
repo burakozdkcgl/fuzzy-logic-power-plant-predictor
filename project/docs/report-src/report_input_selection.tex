@@ -1,0 +1,65 @@
+% =========================================================================
+% 3 INPUT SELECTION AND FUZZIFICATION
+% =========================================================================
+\section{Input Selection and Fuzzification}
+
+\subsection{Physical Rationale for Fuzzification}
+
+In gas turbine thermodynamics, the mechanical compressor power is governed by:
+\begin{equation}
+  W_{\text{compressor}} = \dot{m} \cdot c_p \cdot T_{\text{inlet}} \cdot \left( r_p^{(\gamma-1)/\gamma} - 1 \right)
+\end{equation}
+where $\dot{m} = \rho A v$ is the mass flow rate and $\rho = P_{\text{ambient}} / (R\, T_{\text{ambient}})$~\cite{saravanamuttoo2009gas}. Ambient temperature and pressure dictate density $\rho$, while relative humidity modifies the gas constant $R$ and specific heat ratio $\gamma$. Fuzzifying $\{AT, AP, RH\}$ enables the inference engines to capture these non-linear thermodynamic interactions across operating domains.
+
+\subsection{Universes of Discourse and Membership Functions}
+
+Each input variable is partitioned into three linguistic terms: \textbf{Low}, \textbf{Medium}, and \textbf{High}. To avoid boundary dead zones and ensure smooth coverage across the operating envelope, shoulder trapezoids are assigned to domain extrema, combined with a central triangular membership function (with $RH$ capped at its physical limit of $100.0\%$ despite minor sensor readings up to $100.16\%$):
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabular}{L{2.2cm} C{2.6cm} C{1.8cm} C{2.0cm} C{4.4cm}}
+    \toprule
+    \rowcolor{headerbg}
+    \textcolor{white}{\textbf{Variable}} &
+    \textcolor{white}{\textbf{Universe}} &
+    \textcolor{white}{\textbf{Term}} &
+    \textcolor{white}{\textbf{Shape}} &
+    \textcolor{white}{\textbf{Parameters}} \\
+    \midrule
+    \multirow{3}{*}{$AT$ ($^\circ\text{C}$)}
+      & \multirow{3}{*}{$[1.0,\ 38.0]$}
+      & Low    & Trapezoidal & $[1.0,\ 1.0,\ 13.67,\ 20.52]$ \\
+      & & Medium & Triangular  & $[13.67,\ 20.52,\ 25.61]$ \\
+      & & High   & Trapezoidal & $[20.52,\ 25.61,\ 38.0,\ 38.0]$ \\
+    \midrule
+    \rowcolor{rowalt}
+      & & Low    & Trapezoidal & $[992.0,\ 992.0,\ 1009.12,\ 1012.90]$ \\
+    \rowcolor{rowalt}
+      \multirow{-2}{*}{$AP$ (hPa)}
+      & \multirow{-2}{*}{$[992.0,\ 1034.0]$}
+      & Medium & Triangular  & $[1009.12,\ 1012.90,\ 1017.17]$ \\
+    \rowcolor{rowalt}
+      & & High   & Trapezoidal & $[1012.90,\ 1017.17,\ 1034.0,\ 1034.0]$ \\
+    \midrule
+    \multirow{3}{*}{$RH$ (\%)}
+      & \multirow{3}{*}{$[26.0,\ 100.0]$}
+      & Low    & Trapezoidal & $[26.0,\ 26.0,\ 63.31,\ 74.90]$ \\
+      & & Medium & Triangular  & $[63.31,\ 74.90,\ 84.84]$ \\
+      & & High   & Trapezoidal & $[74.90,\ 84.84,\ 100.0,\ 100.0]$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Mathematical specification of antecedent fuzzy sets informed by training data distributions.}
+  \label{tab:mf_definitions}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[height=9.0cm,keepaspectratio]{mf_inputs.png}
+  \caption{Input variable membership functions for $AT$, $AP$, and $RH$ with shaded membership regions.}
+  \label{fig:mf_inputs}
+\end{figure}
+
+\newpage
+

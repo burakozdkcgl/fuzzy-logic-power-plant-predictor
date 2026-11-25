@@ -1,0 +1,79 @@
+% =========================================================================
+% 8 DISCUSSION
+% =========================================================================
+\section{Discussion}
+
+\subsection{Accuracy and Interpretability Trade-off}
+
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=16pt]
+  \item \textbf{Mamdani --- White-Box Interpretability:} Mamdani outputs are natural language propositions (e.g., \textit{``IF Ambient Temperature is High AND Pressure is Low THEN Output is Very Low''}). Plant operators can inspect and validate individual rules without mathematical background. Using five active output fuzzy sets achieves $R^2 = 0.7537$ with zero unused terms, though continuous regression remains constrained by fuzzy discretisation.
+
+  \item \textbf{Sugeno --- Functional Precision:} Sugeno fits local affine hyperplanes to each fuzzy subspace. Its weighted average defuzzification acts as a smooth interpolation mechanism between linear models, achieving excellent fidelity ($R^2 = 0.9295$, $\text{RMSE} = 4.57\ \text{MW}$). The trade-off is reduced linguistic transparency, as consequents are multi-variable algebraic equations.
+\end{itemize}
+
+\subsection{Surface Smoothness and Continuity}
+
+Comparing Figures~\ref{fig:mamdani_surfaces} and~\ref{fig:sugeno_surfaces} highlights structural differences:
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=16pt]
+  \item Mamdani surfaces display plateau-like regions and stepped transitions caused by clipping implication over discrete output sets. These discontinuities can induce actuator oscillation in closed-loop control applications.
+  \item Sugeno surfaces are smooth, continuously differentiable, and free of step discontinuities, which is essential for automated dispatch controllers where derivative smoothness prevents oscillation.
+\end{itemize}
+
+\subsection{Membership Function Parameter Effects}
+
+Trapezoidal shoulder functions at domain extrema ensure that \textbf{extreme operating conditions} receive full membership (1.0), preventing underestimation of their rule firing influence. Central triangular functions for ``Medium'' terms provide sharp transitions around training medians, maximising sensitivity in frequent operating regimes. Gaussian functions were not selected because their non-zero tails outside the universe of discourse can cause spurious boundary activations.
+
+\subsection{Rule Base Effects and Coverage Analysis}
+
+The complete 27-rule base ($3 \times 3 \times 3$) ensures \textbf{universal coverage}: at least one rule fires with non-zero strength across all operating points. Key thermodynamic patterns are:
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=16pt]
+  \item \textbf{Rules 1--9} (Low $AT$): Yield High or Very High $PE$, capturing high compressor intake density. Five quantile-derived output terms span $[420, 496]\ \text{MW}$, and dominant-rule weighted target projection actively utilises all five linguistic sets (Very Low through Very High) with zero unused terms.
+  \item \textbf{Rules 19--27} (High $AT$): Yield Very Low or Low $PE$, reflecting reduced mass flow at high temperatures.
+  \item \textbf{Rules 7--9} (Low $AT$, High $AP$): Combined high pressure and low temperature yield peak power ($\rho \propto P/T$).
+\end{itemize}
+In Sugeno, rules with adjacent antecedent regions but differing hyperplane slopes provide smooth piecewise-linear approximation of the non-linear $PE(AT,AP,RH)$ manifold ($R^2 = 0.9295$).
+
+\newpage
+
+\subsection{Computational Cost and Efficiency}
+
+Evaluating inference latency across 20 complete benchmark passes reveals that the Sugeno engine achieves an average latency of $0.0007\ \text{ms/sample}$, operating approximately $17.3\times$ faster than Mamdani ($0.0121\ \text{ms/sample}$). This performance divergence stems from defuzzification complexity: Mamdani centroid defuzzification requires continuous numerical integration over the output universe across a discretised 500-point grid, whereas Sugeno defuzzification requires only an inner dot-product and scalar division---a constant-time $\mathcal{O}(27)$ arithmetic evaluation.
+
+\subsection{Physical Validation of Consequent Hyperplane Parameters}
+
+A critical validation of data-driven Sugeno systems is whether learned consequent parameters reflect governing physical laws rather than mathematical artefacts. Across all 27 rules in Table~\ref{tab:full_rules}:
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=18pt]
+  \item The temperature coefficient $p_i$ is consistently \textbf{negative} across all rules (ranging from $-3.04$ to $-0.99$), rigorously obeying the Brayton cycle thermodynamic principle that higher compressor inlet temperatures degrade net work output.
+  \item Because inputs are z-score standardised and $PE$ is mean-centered prior to \texttt{RidgeCV} ($\alpha^* = 0.1$) and then mapped back to raw units, the baseline output level is absorbed into the intercepts $s_i$ ($-1450.86$ to $+3115.31$), allowing the pressure slopes $q_i$ ($-2.59$ to $+1.95$) to capture local pressure sensitivity within each fuzzy subspace.
+  \item The relative humidity coefficient $r_i$ exhibits subtle non-linear modulation ($-0.91$ to $+0.21$), reflecting competing effects between moist air density reduction and enhanced condenser cooling heat capacity.
+\end{itemize}
+This empirical concordance confirms that the standardised cross-validated Ridge formulation successfully captures true thermodynamic phenomenology without overfitting.
+
+\subsection{Advantages and Limitations}
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.20}
+  \begin{tabularx}{\textwidth}{L{2.5cm} X X}
+    \toprule
+    \rowcolor{headerbg}
+    \textcolor{white}{\textbf{Dimension}} &
+    \textcolor{white}{\textbf{Mamdani FIS}} &
+    \textcolor{white}{\textbf{Sugeno FIS}} \\
+    \midrule
+    Accuracy     & $R^2 = 0.7537$; acceptable for supervisory advisory & $R^2 = 0.9295$; highly suitable for closed-loop control \\
+    \rowcolor{rowalt}
+    Interpretability & Full linguistic transparency; human-readable rules & Algebraic consequents; reduced operator transparency \\
+    Speed        & $0.0121\ \text{ms/sample}$; suitable for offline logging & $0.0007\ \text{ms/sample}$; microsecond real-time capability \\
+    \rowcolor{rowalt}
+    Surface      & Stepped plateaus from discrete Min-clipping & Smooth, continuously differentiable manifold \\
+    Scalability  & Higher granularity requires denser output discretization & Consequent parameter count scales linearly with rules \\
+    \rowcolor{rowalt}
+    Design Effort & Requires rule-to-output linguistic set mapping & Consequent parameters solved analytically from training data \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Comparative advantages and limitations of both fuzzy inference architectures.}
+  \label{tab:comparison_dimensions}
+\end{table}
+

@@ -1,0 +1,101 @@
+% =========================================================================
+% APPENDICES  
+% =========================================================================
+\phantomsection
+\section*{Appendices}
+\addcontentsline{toc}{section}{Appendices}
+\vspace{-4pt}
+
+\appendix
+\section{Complete 27-Rule Table with Sugeno Consequents}
+\label{app:rules}
+
+Table~\ref{tab:full_rules} details the complete 27-rule base. Antecedents are identical for both models; Mamdani specifies linguistic fuzzy sets, whereas Sugeno specifies linear hyperplane equations $z_i = p_i \cdot AT + q_i \cdot AP + r_i \cdot RH + s_i$ derived via rule-weighted Ridge regression (\texttt{RidgeCV}).
+
+\begin{table}[H]
+  \centering
+  \tiny
+  \setlength{\tabcolsep}{1.8pt}
+  \renewcommand{\arraystretch}{1.05}
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \begin{tabular}{rlllrrrrr}
+      \toprule
+      \rowcolor{headerbg}
+      \textcolor{white}{\textbf{\#}} &
+      \textcolor{white}{\textbf{AT}} &
+      \textcolor{white}{\textbf{AP}} &
+      \textcolor{white}{\textbf{RH}} &
+      \textcolor{white}{\textbf{Mam}} &
+      \textcolor{white}{\textbf{p}} &
+      \textcolor{white}{\textbf{q}} &
+      \textcolor{white}{\textbf{r}} &
+      \textcolor{white}{\textbf{s}} \\
+      \midrule
+      1  & Low & Low & Low & High & $-2.02$ & $-0.62$ & $-0.04$ & $1123.89$ \\
+      \rowcolor{rowalt}
+      2  & Low & Low & Med & High & $-2.01$ & $-0.66$ & $-0.16$ & $1178.97$ \\
+      3  & Low & Low & High & High & $-2.24$ & $-0.07$ & $-0.16$ & $580.16$ \\
+      \rowcolor{rowalt}
+      4  & Low & Med & Low & VHigh & $-2.62$ & $-2.59$ & $+0.21$ & $3115.31$ \\
+      5  & Low & Med & Med & High & $-2.06$ & $+0.80$ & $-0.26$ & $-295.10$ \\
+      \rowcolor{rowalt}
+      6  & Low & Med & High & VHigh & $-2.15$ & $-0.29$ & $-0.17$ & $805.06$ \\
+      7  & Low & High & Low & High & $-2.78$ & $-0.02$ & $-0.11$ & $528.65$ \\
+      \rowcolor{rowalt}
+      8  & Low & High & Med & VHigh & $-2.35$ & $-0.13$ & $-0.21$ & $652.80$ \\
+      9  & Low & High & High & VHigh & $-2.38$ & $-0.15$ & $-0.34$ & $685.36$ \\
+      \rowcolor{rowalt}
+      10 & Med & Low & Low & Med & $-1.93$ & $+0.21$ & $-0.36$ & $303.37$ \\
+      11 & Med & Low & Med & Med & $-1.75$ & $+0.16$ & $-0.47$ & $362.02$ \\
+      \rowcolor{rowalt}
+      12 & Med & Low & High & Low & $-2.46$ & $+0.28$ & $-0.27$ & $239.08$ \\
+      13 & Med & Med & Low & Med & $-3.04$ & $+1.24$ & $-0.26$ & $-726.45$ \\
+      \rowcolor{rowalt}
+      14 & Med & Med & Med & Med & $-2.25$ & $+1.12$ & $+0.01$ & $-637.17$ \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \begin{tabular}{rlllrrrrr}
+      \toprule
+      \rowcolor{headerbg}
+      \textcolor{white}{\textbf{\#}} &
+      \textcolor{white}{\textbf{AT}} &
+      \textcolor{white}{\textbf{AP}} &
+      \textcolor{white}{\textbf{RH}} &
+      \textcolor{white}{\textbf{Mam}} &
+      \textcolor{white}{\textbf{p}} &
+      \textcolor{white}{\textbf{q}} &
+      \textcolor{white}{\textbf{r}} &
+      \textcolor{white}{\textbf{s}} \\
+      \midrule
+      15 & Med & Med & High & Med & $-1.82$ & $+1.67$ & $-0.08$ & $-1199.72$ \\
+      \rowcolor{rowalt}
+      16 & Med & High & Low & Med & $-2.77$ & $+0.18$ & $-0.36$ & $347.18$ \\
+      17 & Med & High & Med & Med & $-0.99$ & $+0.02$ & $-0.08$ & $462.60$ \\
+      \rowcolor{rowalt}
+      18 & Med & High & High & Med & $-1.13$ & $+1.13$ & $-0.16$ & $-669.62$ \\
+      19 & High & Low & Low & VLow & $-1.20$ & $+0.26$ & $-0.10$ & $209.29$ \\
+      \rowcolor{rowalt}
+      20 & High & Low & Med & VLow & $-1.13$ & $+0.25$ & $+0.04$ & $208.90$ \\
+      21 & High & Low & High & VLow & $-1.15$ & $+0.44$ & $+0.02$ & $22.61$ \\
+      \rowcolor{rowalt}
+      22 & High & Med & Low & Low & $-1.56$ & $-0.61$ & $-0.04$ & $1101.56$ \\
+      23 & High & Med & Med & Low & $-2.23$ & $+1.95$ & $-0.32$ & $-1450.86$ \\
+      \rowcolor{rowalt}
+      24 & High & Med & High & Low & $-1.83$ & $-0.66$ & $-0.46$ & $1189.76$ \\
+      25 & High & High & Low & Low & $-1.94$ & $-0.79$ & $+0.03$ & $1294.51$ \\
+      \rowcolor{rowalt}
+      26 & High & High & Med & Low & $-2.36$ & $-0.69$ & $-0.91$ & $1267.66$ \\
+      27 & High & High & High & VLow & $-2.16$ & $-2.33$ & $+0.03$ & $2852.43$ \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}
+  \caption{Complete 27-Rule Structure: Antecedents, Mamdani Outputs, and Sugeno Consequent Hyperplane Parameters ($z_i = p_i \cdot AT + q_i \cdot AP + r_i \cdot RH + s_i$).}
+  \label{tab:full_rules}
+\end{table}
+
+

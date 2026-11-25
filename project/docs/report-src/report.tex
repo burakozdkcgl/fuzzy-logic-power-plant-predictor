@@ -1,0 +1,360 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper, left=1.75cm, right=1.75cm, top=1.80cm, bottom=1.80cm, headheight=13pt]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usepackage{cite}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{mathtools}
+\usepackage{lmodern}
+\usepackage{multicol}
+
+\tcbuselibrary{skins,breakable}
+
+% Paths for figures
+\graphicspath{{../../figures/}{../figures/}{figures/}}
+
+% Compact float parameters
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.88}
+\setlength{\floatsep}{4pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{5pt plus 1pt minus 1pt}
+\setlength{\intextsep}{4pt plus 1pt minus 1pt}
+
+% =========================================================================
+% COLOR PALETTE — Modern Engineering Charcoal & Slate Theme
+% =========================================================================
+\definecolor{primary}{RGB}{35, 39, 47}        % Dark Charcoal / Graphite
+\definecolor{secondary}{RGB}{75, 85, 99}       % Muted Slate Gray
+\definecolor{accent}{RGB}{185, 85, 25}         % Burnt Amber / Rust Accent
+\definecolor{accentlight}{RGB}{215, 115, 55}   % Light Amber
+\definecolor{success}{RGB}{20, 85, 50}         % Deep Forest / Dark Green
+\definecolor{lightbg}{RGB}{247, 248, 250}      % Clean Minimal Light Gray
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{rowalt}{RGB}{242, 244, 247}       % Table row alt color
+\definecolor{headerbg}{RGB}{35, 39, 47}        % Table header (Dark Charcoal)
+\definecolor{warnbg}{RGB}{254, 249, 242}       % Warm light amber
+\definecolor{infobg}{RGB}{245, 246, 249}       % Cool light slate
+\definecolor{greenbg}{RGB}{236, 247, 241}      % Soft elegant deep green tint
+
+% =========================================================================
+% HYPERREF
+% =========================================================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    citecolor=success,
+    urlcolor=accent,
+    pdftitle={BIM466 Fuzzy Logic Course Project Report},
+    pdfauthor={Group 6},
+    pdfsubject={Mamdani vs Sugeno FIS Comparison}
+}
+
+% =========================================================================
+% CODE LISTINGS
+% =========================================================================
+\lstset{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    frameround=ffff,
+    rulecolor=\color{primary!35},
+    numbers=left,
+    numberstyle=\tiny\color{black!40},
+    keywordstyle=\color{primary}\bfseries,
+    commentstyle=\color{success}\itshape,
+    stringstyle=\color{accent},
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b,
+    xleftmargin=12pt,
+    xrightmargin=4pt,
+    aboveskip=10pt,
+    belowskip=6pt
+}
+
+% =========================================================================
+% HEADER & FOOTER
+% =========================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyhead[L]{\small\sffamily\color{secondary}BİM466 Fuzzy Logic \textbf{---} Course Project Report}
+\fancyhead[R]{\small\sffamily\color{secondary}Combined Cycle Power Plant Energy Prediction}
+\fancyfoot[L]{\footnotesize\sffamily\color{black!55}Mamdani vs.\ Takagi--Sugeno--Kang Fuzzy Inference Systems}
+\fancyfoot[R]{\footnotesize\sffamily\color{black!55}Page \thepage\ of \pageref{LastPage}}
+
+% Dedicated pagestyle for cover page (Page 1)
+\fancypagestyle{cover}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.3pt}
+  \fancyfoot[L]{\footnotesize\sffamily\color{black!55}BİM466 Fuzzy Logic Course Project \quad\textbullet\quad Eskişehir Technical University}
+  \fancyfoot[R]{\footnotesize\sffamily\color{black!55}Page \thepage\ of \pageref{LastPage}}
+}
+
+% =========================================================================
+% SECTION FORMATTING
+% =========================================================================
+\titleformat{\section}
+  {\large\bfseries\sffamily\color{primary}}
+  {\colorbox{primary}{\textcolor{white}{\,\thesection\,}}}
+  {0.8em}{}
+  [\vspace{2pt}{\color{primary!40}\hrule height 0.8pt}\vspace{2pt}]
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\sffamily\color{secondary}}
+  {\thesubsection}{0.8em}{}
+  [\vspace{1pt}{\color{secondary!30}\hrule height 0.4pt}]
+
+\titleformat{\subsubsection}
+  {\small\bfseries\sffamily\color{black!75}}
+  {\thesubsubsection}{0.6em}{}
+
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+\titlespacing*{\subsection}{0pt}{3pt}{1pt}
+\titlespacing*{\subsubsection}{0pt}{2pt}{1pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.6pt}
+
+% =========================================================================
+% CUSTOM TCOLORBOX STYLES (Modern Sharp Angular Boxes)
+% =========================================================================
+\tcbset{
+  infobox/.style={
+    enhanced, breakable,
+    colback=infobg, colframe=primary!80,
+    arc=0pt, boxrule=0.9pt,
+    left=6pt, right=6pt, top=3pt, bottom=3pt,
+    fonttitle=\sffamily\bfseries\small\color{white},
+    coltitle=white,
+    attach boxed title to top left={yshift=-2mm,xshift=6mm},
+    boxed title style={colback=primary, colframe=primary, arc=0pt, boxrule=0pt},
+    top=4pt, bottom=3pt
+  },
+  warnbox/.style={
+    enhanced, colback=warnbg, colframe=accent!85,
+    arc=0pt, boxrule=0.9pt,
+    left=6pt, right=6pt, top=3pt, bottom=3pt,
+    fonttitle=\sffamily\bfseries\small\color{white},
+    coltitle=white
+  },
+  greenbox/.style={
+    enhanced, colback=greenbg, colframe=success!85,
+    arc=0pt, boxrule=0.9pt,
+    left=6pt, right=6pt, top=3pt, bottom=3pt,
+    fonttitle=\sffamily\bfseries\small\color{white},
+    coltitle=white
+  }
+}
+
+% =========================================================================
+% CAPTION STYLING
+% =========================================================================
+\captionsetup{
+  font={footnotesize,sf},
+  labelfont={bf,color=primary},
+  labelsep=period,
+  skip=3pt,
+  hypcap=false
+}
+\captionsetup[table]{position=bottom, hypcap=false}
+\captionsetup[figure]{hypcap=false}
+
+% =========================================================================
+% TABLE HELPERS
+% =========================================================================
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\begin{document}
+\pagenumbering{arabic}
+
+% =========================================================================
+% COVER PAGE (Page 1)
+% =========================================================================
+\thispagestyle{cover}
+\begin{center}
+  \vspace*{0.2cm}
+
+  % ---- University Top Bar ----
+  \begin{tcolorbox}[
+    enhanced, colback=primary, colframe=primary,
+    arc=0pt, boxrule=0pt,
+    width=\textwidth, left=14pt, right=14pt, top=13pt, bottom=13pt
+  ]
+    \centering
+    {\large\sffamily\bfseries\color{white} ESKİŞEHİR TECHNICAL UNIVERSITY}\\[5pt]
+    {\small\sffamily\color{white!85} FACULTY OF ENGINEERING \quad\textbullet\quad DEPARTMENT OF COMPUTER ENGINEERING}
+  \end{tcolorbox}
+
+  \vspace{1.0cm}
+
+  % ---- Title Box ----
+  \begin{tcolorbox}[
+    enhanced,
+    colback=lightbg, colframe=primary,
+    arc=0pt, boxrule=1.2pt,
+    width=0.94\textwidth, center,
+    top=14pt, bottom=14pt, left=14pt, right=14pt
+  ]
+    \centering
+    {\small\sffamily\bfseries\color{secondary}\MakeUppercase{BİM466 Fuzzy Logic \quad\textbullet\quad Course Project Report \quad\textbullet\quad Fall 2026}}\par
+    \vspace{12pt}
+    {\fontsize{17.28pt}{24pt}\selectfont\bfseries\sffamily\color{primary}%
+      Dataset-Based Comparison of\par
+      \vspace{5pt}
+      Mamdani and Takagi--Sugeno--Kang\par
+      \vspace{5pt}
+      Fuzzy Inference Systems\par}
+    \vspace{12pt}
+    {\fontsize{11pt}{15pt}\selectfont\sffamily\color{secondary}%
+      for Combined Cycle Power Plant\par
+      \vspace{4pt}
+      \textbf{\color{primary}Electrical Energy Output Prediction}\par}
+    \vspace{8pt}
+    {\color{primary!30}\rule{0.5\linewidth}{0.8pt}}\par
+    \vspace{8pt}
+    {\small\sffamily\bfseries\color{accent} Group 6 \quad\textbullet\quad UCI CCPP Dataset (ID: 294, 9{,}568 samples)}\par
+  \end{tcolorbox}
+
+  \vfill
+
+  % ---- Team Table ----
+  \begin{tcolorbox}[
+    enhanced, colback=white, colframe=primary!50,
+    arc=0pt, boxrule=0.8pt,
+    width=0.72\textwidth, center,
+    top=0pt, bottom=0pt, left=0pt, right=0pt,
+    boxsep=0pt
+  ]
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash\hspace{14pt}}X >{\centering\arraybackslash}p{4.0cm}}
+      \rowcolor{headerbg}
+      \textcolor{white}{\textbf{Student Name}} &
+      \textcolor{white}{\textbf{Student ID}\hspace*{14pt}} \\
+      Student One   & 152120211001\hspace*{14pt} \\
+      \rowcolor{rowalt}
+      Student Two   & 152120211002\hspace*{14pt} \\
+      Student Three & 152120211003\hspace*{14pt} \\
+    \end{tabularx}
+  \end{tcolorbox}
+
+  \vspace{0.4cm}
+
+  % ---- Course Metadata & Instructor Box ----
+  \begin{tcolorbox}[
+    enhanced, colback=white, colframe=primary!35,
+    arc=0pt, boxrule=0.7pt,
+    width=0.72\textwidth, center,
+    top=5pt, bottom=5pt, left=10pt, right=10pt
+  ]
+    \centering\footnotesize\sffamily
+    \textbf{Course Instructor:} Prof. Dr. [Instructor Name] \\[2pt]
+    \textbf{Submission Date:} November 25, 2026 \quad\textbullet\quad \textbf{Group Number:} 6
+  \end{tcolorbox}
+
+  \vfill
+
+  % ---- Bottom Bar ----
+  \begin{tcolorbox}[
+    enhanced, colback=primary!8, colframe=primary!25,
+    arc=0pt, boxrule=0.6pt,
+    width=\textwidth, left=10pt, right=10pt, top=8pt, bottom=8pt
+  ]
+    \centering
+    {\footnotesize\color{black!60}
+      An empirical research and benchmark study on combined cycle power plant performance prediction.}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\vspace{0.2cm}
+
+% =========================================================================
+% ABSTRACT & TABLE OF CONTENTS & INTRODUCTION (Page 2)
+% =========================================================================
+\section*{Abstract}
+{\small
+This study presents a comparative evaluation between Mamdani and first-order Takagi--Sugeno--Kang (TSK) fuzzy inference systems for predicting the net hourly electrical energy output ($PE$) of a combined cycle power plant. Using 9{,}568 hourly observations from the UCI Machine Learning Repository (Dataset ID: 294)---deduplicated to 9{,}527 records---three thermodynamic inputs---Ambient Temperature ($AT$), Ambient Pressure ($AP$), and Relative Humidity ($RH$)---are fuzzified into Low, Medium, and High terms using quantile-derived trapezoidal-triangular membership functions across a 27-rule base. Strict data isolation is maintained with a 70\% training set ($N_{\text{train}} = 6{,}668$) and an untouched 30\% test set ($N_{\text{test}} = 2{,}859$) under a fixed random seed. The first-order Sugeno system, whose linear consequent parameters are fitted via standardised cross-validated Ridge regression (\texttt{RidgeCV}, $\alpha^* = 0.1$) on training data alone, achieves superior accuracy ($R^2 = 0.9295$, $\text{RMSE} = 4.5740\text{ MW}$, $\text{MAE} = 3.5090\text{ MW}$) and faster inference ($0.0007\text{ ms/sample}$) than Mamdani ($R^2 = 0.7537$, $\text{RMSE} = 8.5510\text{ MW}$, $\text{MAE} = 6.7102\text{ MW}$, $0.0121\text{ ms/sample}$). Conversely, the 5-term Mamdani model provides full linguistic transparency for supervisory operator dashboards, whereas Sugeno is recommended for real-time automated control.
+
+\smallskip
+\noindent{\footnotesize\textbf{Keywords:} Mamdani FIS, Takagi--Sugeno--Kang, CCPP, Centroid Defuzzification, Ridge Regression.}
+}
+
+\vspace{1.8cm}
+{
+  \hypersetup{linkcolor=primary}
+  \setcounter{tocdepth}{2}
+  \makeatletter
+  \renewcommand{\tableofcontents}{%
+    \section*{\contentsname}%
+    \vspace{-2pt}%
+    \begin{multicols}{2}
+      \setlength{\columnsep}{12pt}%
+      \hyphenpenalty=10000
+      \exhyphenpenalty=10000
+      \@starttoc{toc}%
+    \end{multicols}%
+  }
+  \renewcommand*\l@section[2]{%
+    \ifnum \c@tocdepth >\z@
+      \setlength\@tempdima{1.6em}%
+      \vspace{2.5pt}%
+      \noindent{\small\bfseries\sffamily\color{primary}#1}\par\vspace{1pt}%
+    \fi
+  }
+  \renewcommand*\l@subsection[2]{%
+    \ifnum \c@tocdepth >1
+      \setlength\@tempdima{2.0em}%
+      \noindent\hspace*{5pt}{\footnotesize\sffamily\color{secondary!90}#1}\par\vspace{0.8pt}%
+    \fi
+  }
+  \makeatother
+  \tableofcontents
+}
+
+
+
+
+\newpage
+
+
+\input{report_introduction.tex}
+\input{report_dataset_description.tex}
+\input{report_input_selection.tex}
+\input{report_mamdani_fis.tex}
+\input{report_sugeno_fis.tex}
+\input{report_experimental_design.tex}
+\input{report_experimental_results.tex}
+\input{report_discussion.tex}
+\input{report_team_contributions.tex}
+\input{report_conclusion.tex}
+\input{report_references.tex}
+\input{report_appendix_rules.tex}
+\input{report_appendix_code.tex}
+
+\end{document}

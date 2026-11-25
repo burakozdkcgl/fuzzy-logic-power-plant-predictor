@@ -1,0 +1,134 @@
+% =========================================================================
+% 2 DATASET DESCRIPTION
+% =========================================================================
+\section{Dataset Description}
+
+\subsection{Official Source and License}
+
+The experimental data is sourced from the benchmark \textit{Combined Cycle Power Plant Dataset} published by Kaya, Tüfekci, and Gürgen~\cite{kaya2012ccpp}, hosted officially in the UCI Machine Learning Repository (Dataset ID: 294)~\cite{uciccpp}. The dataset comprises 9{,}568 hourly average operating measurements collected from an operational CCPP over a six-year period (2006--2011) under full base load. It is distributed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence.
+
+\subsection{Variable Selection and Physical Meaning}
+
+The raw dataset contains five hourly average numerical features:
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{C{1.5cm} X C{1.8cm} C{3.2cm} C{4.8cm}}
+    \toprule
+    \rowcolor{headerbg}
+    \textcolor{white}{\textbf{Symbol}} &
+    \textcolor{white}{\textbf{Physical Meaning}} &
+    \textcolor{white}{\textbf{Unit}} &
+    \textcolor{white}{\textbf{Range}} &
+    \textcolor{white}{\textbf{Decision}} \\
+    \midrule
+    $AT$ & Ambient Temperature    & $^\circ\text{C}$ & $[1.81,\ 37.11]$   & \textcolor{success}{\textbf{Selected}} \\
+    \rowcolor{rowalt}
+    $V$  & Exhaust Vacuum         & cm Hg            & $[25.36,\ 81.56]$  & \textcolor{accent}{\textbf{Omitted (3-input rule)}} \\
+    $AP$ & Ambient Pressure       & hPa              & $[992.89,\ 1033.30]$ & \textcolor{success}{\textbf{Selected}} \\
+    \rowcolor{rowalt}
+    $RH$ & Relative Humidity      & \%               & $[25.56,\ 100.16]$ & \textcolor{success}{\textbf{Selected}} \\
+    $PE$ & Net Hourly Output (Target) & MW          & $[420.26,\ 495.76]$ & \textcolor{success}{\textbf{Target}} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Raw dataset variables, physical interpretations, and selection decisions.}
+  \label{tab:variables}
+\end{table}
+
+\subsection{Train--Test Partition and Exploratory Data Analysis}
+
+After auditing the 9{,}568 raw records and removing 41 exact duplicate rows, the remaining 9{,}527 unique records were partitioned into 70\% training ($N_{\text{train}} = 6{,}668$) and 30\% test ($N_{\text{test}} = 2{,}859$) sets using \texttt{random\_state = 42}. Descriptive statistics computed strictly on the training partition are presented in Table~\ref{tab:train_stats}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{lrrrrrrrr}
+    \toprule
+    \rowcolor{headerbg}
+    \textcolor{white}{\textbf{Variable}} &
+    \textcolor{white}{\textbf{Count}} &
+    \textcolor{white}{\textbf{Mean}} &
+    \textcolor{white}{\textbf{Std}} &
+    \textcolor{white}{\textbf{Min}} &
+    \textcolor{white}{\textbf{25\%}} &
+    \textcolor{white}{\textbf{Median}} &
+    \textcolor{white}{\textbf{75\%}} &
+    \textcolor{white}{\textbf{Max}} \\
+    \midrule
+    $AT$ ($^\circ\text{C}$) & 6{,}668 & 19.69 & 7.39 & 1.81  & 13.67   & 20.52   & 25.61   & 37.11   \\
+    \rowcolor{rowalt}
+    $AP$ (hPa)              & 6{,}668 & 1013.23 & 5.93 & 992.89 & 1009.12 & 1012.90 & 1017.17 & 1033.30 \\
+    $RH$ (\%)               & 6{,}668 & 73.27 & 14.67 & 26.30 & 63.31   & 74.90   & 84.84   & 100.16  \\
+    \rowcolor{rowalt}
+    $PE$ (MW)               & 6{,}668 & 454.26 & 16.96 & 420.26 & 439.91  & 451.38  & 468.09  & 495.76  \\
+    \bottomrule
+  \end{tabular}
+  \caption{Descriptive statistics derived exclusively from the 70\% training partition ($N = 6{,}668$).}
+  \label{tab:train_stats}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.42\textwidth}
+    \centering
+    \includegraphics[height=3.4cm,keepaspectratio]{feature_distributions.png}
+    \caption{Density distributions (Histograms).}
+    \label{fig:distrib}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.33\textwidth}
+    \centering
+    \includegraphics[height=3.4cm,keepaspectratio]{correlation_heatmap.png}
+    \caption{Pearson correlation matrix (Training).}
+    \label{fig:corr}
+  \end{subfigure}
+  \caption{Exploratory data analysis of training features and target electrical energy output ($N = 6{,}668$).}
+\end{figure}
+
+The Pearson correlation analysis in Figure~\ref{fig:corr} reflects clear physical thermodynamic laws:
+\begin{itemize}[noitemsep, topsep=3pt, leftmargin=18pt]
+  \item $AT$ exhibits a \textbf{dominant negative correlation} with $PE$ ($r = -0.948$). Warmer ambient air reduces intake mass flow rate through the gas turbine compressor, decreasing turbine work.
+  \item $AP$ exhibits a \textbf{positive correlation} with $PE$ ($r = +0.516$). Higher barometric pressure increases air density, increasing mass flow.
+  \item $RH$ exhibits a \textbf{moderate positive correlation} ($r = +0.387$). Increased humidity improves moist air heat capacity and enhances condenser cooling.
+\end{itemize}
+
+\subsection{Data Quality, Missing Values, and Outlier Analysis}
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{lccrrrrrc}
+    \toprule
+    \rowcolor{headerbg}
+    \textcolor{white}{\textbf{Variable}} &
+    \textcolor{white}{\textbf{Type}} &
+    \textcolor{white}{\textbf{Missing}} &
+    \textcolor{white}{\textbf{IQR}} &
+    \textcolor{white}{\textbf{Lower Fence}} &
+    \textcolor{white}{\textbf{Upper Fence}} &
+    \textcolor{white}{\textbf{Outliers}} &
+    \textcolor{white}{\textbf{Pct}} &
+    \textcolor{white}{\textbf{Action}} \\
+    \midrule
+    $AT$ & \texttt{float64} & 0 & 12.21 & $-4.80$ & $44.03$ & 0 & 0.00\% & Retained \\
+    \rowcolor{rowalt}
+    $AP$ & \texttt{float64} & 0 & 8.16  & $996.86$ & $1029.50$ & 88 & 0.92\% & Retained \\
+    $RH$ & \texttt{float64} & 0 & 21.50 & $31.07$ & $117.08$ & 12  & 0.13\% & Retained \\
+    \rowcolor{rowalt}
+    $PE$ & \texttt{float64} & 0 & 28.68 & $396.73$ & $511.45$ & 0  & 0.00\% & Retained \\
+    \bottomrule
+  \end{tabular}
+  \caption{Data quality and outlier examination on the selected raw columns based on the $1.5 \times \text{IQR}$ rule ($N_{\text{raw}} = 9{,}568$, 41 duplicate rows removed prior to splitting).}
+  \label{tab:outliers}
+\end{table}
+
+\begin{tcolorbox}[warnbox, top=1pt, bottom=1pt, left=4pt, right=4pt]
+  \textbf{Outlier Retention Decision:} The 100 detected statistical outliers (88 in $AP$, 12 in $RH$, totalling 1.05\% of raw data) correspond to genuine meteorological extremes---severe barometric highs/lows and dry continental air masses---rather than sensor errors. Retaining these valid operating states (while removing only the 41 exact duplicate rows) ensures the fuzzy membership functions and Sugeno regression hyperplanes generalise robustly across rare but physically real plant conditions.
+\end{tcolorbox}
+
+\vspace{0.3cm}
+

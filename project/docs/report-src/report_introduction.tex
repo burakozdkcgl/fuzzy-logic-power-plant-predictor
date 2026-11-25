@@ -1,0 +1,49 @@
+% =========================================================================
+% 1 INTRODUCTION
+% =========================================================================
+\section{Introduction}
+
+\subsection{Problem Definition}
+
+A Combined Cycle Power Plant (CCPP) is a high-efficiency electrical generation system comprising gas turbines (Brayton cycle) and steam turbines (Rankine cycle). Atmospheric air enters the gas turbine compressor, where it is pressurised and injected into a combustion chamber. The resulting high-temperature combustion gas expands through the gas turbine to generate electrical work. Exhaust gases at approximately $500^\circ$--$600^\circ\text{C}$ pass into a Heat Recovery Steam Generator (HRSG), generating superheated steam that powers a secondary steam turbine, driving thermal cycle efficiencies beyond 60\%.
+
+Because atmospheric air is drawn directly into the compressor, the net electrical power output ($PE$) is directly dependent on environmental state variables. Specifically, Ambient Temperature ($AT$), Ambient Pressure ($AP$), and Relative Humidity ($RH$) dictate intake air density
+\[
+  \rho = \frac{P}{R_{\text{specific}}\, T},
+\]
+mass flow rate $\dot{m} = \rho A v$, compressor work $W_c$, and cooling tower condenser heat rejection. Non-linear thermodynamic variations make closed-form deterministic dispatch modelling challenging under fluctuating weather patterns.
+
+\subsection{Project Objectives}
+
+The objective of this research is to design, implement, and rigorously compare two primary paradigms of Fuzzy Inference Systems (FIS) for numerical regression of power output:
+\begin{enumerate}[noitemsep, topsep=3pt, leftmargin=20pt]
+  \item \textbf{Mamdani FIS:} A linguistically transparent fuzzy model utilising fuzzy input and output sets, Min--Max inference operators, and Centroid (Center of Gravity) defuzzification.
+  \item \textbf{Takagi--Sugeno--Kang (TSK) FIS:} A first-order functional model sharing identical antecedent partitions with Mamdani, but utilising linear hyperplanes as rule consequents, defuzzified via weighted average aggregation.
+\end{enumerate}
+
+\subsection{System Architecture Overview}
+
+Figure~\ref{fig:arch} presents the complete block diagram of the comparative fuzzy inference pipeline implemented in this study.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[height=7cm,keepaspectratio]{system_architecture.png}
+  \caption{End-to-end comparative fuzzy inference system architecture for CCPP power output prediction.}
+  \label{fig:arch}
+\end{figure}
+
+\subsection{Scope and Limitations}
+
+To ensure strict adherence to course requirements:
+\begin{itemize}[noitemsep, topsep=3pt, leftmargin=18pt]
+  \item Exactly three numerical inputs ($AT$, $AP$, $RH$) and one numerical target ($PE$) are employed. The Exhaust Vacuum variable ($V$) was omitted despite its strong physical influence on condenser efficiency, solely to satisfy the three-input specification.
+  \item A 70\% training partition ($6{,}668$ samples) and an untouched 30\% test partition ($2{,}859$ samples) are established from the 9{,}527 deduplicated records under a fixed seed (\texttt{random\_state = 42}).
+  \item No test samples or out-of-sample data are used in membership parameter determination or rule consequent fitting (strict data leakage prevention).
+  \item ANFIS is not employed; both FIS architectures are manually designed from first principles.
+\end{itemize}
+
+
+
+\newpage
+
+

@@ -1,0 +1,29 @@
+% 10 CONCLUSION
+% =========================================================================
+\section{Conclusion}
+
+This investigation conducted a rigorous comparative evaluation of Mamdani and Takagi--Sugeno--Kang (TSK) fuzzy inference systems for predicting combined cycle power plant (CCPP) electrical energy output ($PE$). Grounded in gas turbine thermodynamic principles and benchmarked on 9{,}527 deduplicated operational records (from 9{,}568 raw observations), both architectures were evaluated on an untouched test partition ($N_{\text{test}} = 2{,}859$) with strict zero data leakage.
+
+\subsection{Main Findings}
+
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=16pt]
+  \item \textbf{Predictive Superiority of Sugeno FIS:} First-order Sugeno achieved $R^2 = 0.9295$ and $\text{RMSE} = 4.5740\ \text{MW}$, reducing root-mean-squared error by \textbf{46.5\%} relative to Mamdani ($R^2 = 0.7537$, $\text{RMSE} = 8.5510\ \text{MW}$). Linear consequent hyperplanes seamlessly approximate non-linear thermodynamic curvature without artificial plateauing.
+  \item \textbf{Computational Throughput:} Sugeno inference executed in $0.0007\ \text{ms/sample}$ ($17.3\times$ faster than Mamdani's $0.0121\ \text{ms/sample}$), rendering it ideally suited for high-frequency embedded automation.
+  \item \textbf{Linguistic Transparency:} Mamdani retained complete white-box semantics, allowing plant operators to audit every linguistic rule without mathematical transformation.
+\end{itemize}
+
+\subsection{System Suitability Statement}
+
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=16pt]
+  \item \textbf{Automated Real-Time Dispatch and Closed-Loop Control:} The Sugeno FIS is emphatically recommended for SCADA-integrated automated dispatch, load-following control, and digital-twin simulations where numerical precision, surface differentiability, and sub-millisecond latencies are critical.
+  \item \textbf{Operator Advisory and Diagnostic Support:} The Mamdani FIS is recommended for human-in-the-loop supervisory dashboards where explanations such as \textit{``High temperature and low pressure degrade output to Low''} provide essential operational clarity during abnormal transient events.
+\end{itemize}
+
+\subsection{Future Research Directions}
+
+Future investigations should explore: (i) Adaptive-Network-based Fuzzy Inference Systems (ANFIS)~\cite{jang1993anfis} to jointly optimise antecedent membership parameters and consequent hyperplanes, (ii) Multi-objective genetic tuning to strike Pareto-optimal balances between rule simplicity and numerical accuracy, and (iii) Online recursive least-squares adaptation to track seasonal turbine fouling and ambient degradation over multi-year operating lifecycles.
+
+\begin{tcolorbox}[infobox, title={Executive Synthesis: Dual-Engine Deployment Strategy}]
+For real-time SCADA turbine governor control and load dispatch, deploy the \textbf{Sugeno FIS} for its $17.3\times$ latency advantage, continuous surface differentiability, and sub-$4.6\ \text{MW}$ predictive precision. For human supervisory consoles and shift-operator alarm explanation, retain the \textbf{Mamdani FIS} linguistic rule base to provide immediate transparent insight into ambient thermodynamic degradation mechanisms.
+\end{tcolorbox}
+

@@ -1,0 +1,43 @@
+% =========================================================================
+% 6 EXPERIMENTAL DESIGN
+% =========================================================================
+\section{Experimental Design}
+
+\subsection{Software and Hardware Environment}
+
+Experiments were executed on Windows 11 with Python 3.12.10 on standard consumer hardware (3.20 GHz CPU, 16 GB RAM), using a fixed random seed (\texttt{random\_state = 42}) for reproducibility. Latencies are benchmarked over 20 complete passes using \texttt{time.perf\_counter()} hardware timers after a warm-up pass.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.02}
+  \begin{tabular}{llL{6.5cm}}
+    \toprule
+    \rowcolor{headerbg}
+    \textcolor{white}{\textbf{Library}} &
+    \textcolor{white}{\textbf{Version}} &
+    \textcolor{white}{\textbf{Purpose}} \\
+    \midrule
+    \texttt{NumPy}~\cite{harris2020numpy}       & 2.5.3  & Vectorised array processing, linear algebra \\
+    \texttt{Pandas}~\cite{mckinney2010pandas}     & 3.0.6  & Data structures and summary statistics \\
+    \rowcolor{rowalt}
+    \texttt{Scikit-Learn}~\cite{pedregosa2011scikit} & 1.9.1 & Data splitting, \texttt{RidgeCV} regression, metrics \\
+    \texttt{Matplotlib}~\cite{hunter2007matplotlib}  & 3.11.2 & Publication-quality visualisation \\
+    \rowcolor{rowalt}
+    \texttt{ucimlrepo}~\cite{uciccpp}   & 0.0.7  & Official UCI ML Repository dataset retrieval \\
+    \bottomrule
+  \end{tabular}
+  \caption{Software libraries and versions used in the experimental pipeline.}
+  \label{tab:software_env}
+\end{table}
+
+\vspace{-4pt}
+\subsection{Evaluation Metrics}
+
+Both models were evaluated on the untouched 2{,}859 test samples using:
+\begin{equation}
+  \text{MAE} = \frac{1}{N} \sum_{k=1}^N |y_k - \hat{y}_k|, \qquad
+  \text{RMSE} = \sqrt{\frac{1}{N} \sum_{k=1}^N (y_k - \hat{y}_k)^2}, \qquad
+  R^2 = 1 - \frac{\sum_{k=1}^N (y_k - \hat{y}_k)^2}{\sum_{k=1}^N (y_k - \bar{y})^2}
+\end{equation}
+

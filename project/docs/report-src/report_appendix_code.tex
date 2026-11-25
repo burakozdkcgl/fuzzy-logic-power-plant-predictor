@@ -1,0 +1,73 @@
+\section{Core Source Code Implementation}
+\label{app:code}
+
+\vspace{-2pt}
+The authentic object-oriented inference engines from \texttt{app.py}, implementing 27-rule Mamdani and first-order Takagi--Sugeno--Kang systems:
+
+\begin{lstlisting}[language=Python, basicstyle=\ttfamily\fontsize{5.0}{5.8}\selectfont, aboveskip=1pt, belowskip=0pt, numbers=left, numberstyle=\tiny\color{gray}, stepnumber=1, numbersep=4pt]
+class MamdaniFIS:
+    """27-rule Mamdani FIS: Min T-Norm, Min Implication, Max Aggregation, Centroid Defuzzification."""
+    def __init__(self, mf_config):
+        self.mf_config = mf_config
+        self.output_terms = list(mf_config[TARGET_COL]['terms'].keys())
+        self.y_grid = np.linspace(*mf_config[TARGET_COL]['universe'], 500)
+        self.out_mf_grid = np.array([eval_mf(self.y_grid, *mf_config[TARGET_COL]['terms'][t]) for t in self.output_terms])
+        self.rule_consequents = []
+
+    def fit(self, X_train, y_train):
+        W = compute_antecedents(X_train, self.mf_config)
+        dominant = np.argmax(W, axis=1)
+        centers = {t: float(np.sum(self.y_grid * mf) / np.sum(mf)) for t, mf in zip(self.output_terms, self.out_mf_grid)}
+        self.rule_consequents = []
+        for r_idx in range(len(RULE_GRID)):
+            mask = (dominant == r_idx) & (W[:, r_idx] > 0)
+            w_pe = (np.average(y_train[mask], weights=W[mask, r_idx]) if np.any(mask)
+                    else np.average(y_train, weights=W[:, r_idx]) if np.sum(W[:, r_idx]) > 0
+                    else np.mean(y_train))
+            self.rule_consequents.append(min(centers, key=lambda t: abs(centers[t] - w_pe)))
+        return self
+
+    def predict(self, X):
+        W = compute_antecedents(X, self.mf_config)
+        t2idx = {t: i for i, t in enumerate(self.output_terms)}
+        alpha = np.zeros((len(X), len(self.output_terms)))
+        for r_idx, out_t in enumerate(self.rule_consequents):
+            d_idx = t2idx[out_t]
+            alpha[:, d_idx] = np.maximum(alpha[:, d_idx], W[:, r_idx])
+        agg = np.max(np.minimum(alpha[:, :, None], self.out_mf_grid[None, :, :]), axis=1)
+        den = np.sum(agg, axis=1)
+        return np.where(den > 1e-9, np.sum(agg * self.y_grid, axis=1) / den, np.mean(self.mf_config[TARGET_COL]['universe']))
+
+
+class SugenoFIS:
+    """First-order TSK FIS: Min T-Norm, RidgeCV Linear Consequents, Weighted Average."""
+    def __init__(self, mf_config):
+        self.mf_config = mf_config
+        self.consequent_params = np.zeros((len(RULE_GRID), 4))
+        self.alpha_ = None
+
+    def _weights(self, X):
+        W = compute_antecedents(X, self.mf_config)
+        sum_w = np.sum(W, axis=1, keepdims=True)
+        return np.divide(W, sum_w, out=np.zeros_like(W), where=sum_w > 1e-9), (sum_w[:, 0] > 1e-9)
+
+    def fit(self, X_train, y_train):
+        mu, std = X_train.mean(axis=0), X_train.std(axis=0)
+        sigma = np.where(std > 1e-9, std, 1.0)
+        y_mean = float(y_train.mean())
+        W_norm, _ = self._weights(X_train)
+        X_aug = np.column_stack([(X_train - mu) / sigma, np.ones(len(X_train))])
+        Phi = np.hstack([W_norm[:, r:r + 1] * X_aug for r in range(len(RULE_GRID))])
+        model = RidgeCV(alphas=np.logspace(-3, 3, 13), fit_intercept=False).fit(Phi, y_train - y_mean)
+        self.alpha_ = float(model.alpha_)
+        p_scaled = model.coef_.reshape((len(RULE_GRID), 4))
+        coefs = p_scaled[:, :3] / sigma
+        self.consequent_params = np.column_stack([coefs, y_mean + p_scaled[:, 3] - coefs @ mu])
+        return self
+
+    def predict(self, X):
+        W_norm, fired = self._weights(X)
+        rule_out = X @ self.consequent_params[:, :3].T + self.consequent_params[:, 3]
+        return np.where(fired, np.sum(W_norm * rule_out, axis=1), np.mean(self.mf_config[TARGET_COL]['universe']))
+\end{lstlisting}
+

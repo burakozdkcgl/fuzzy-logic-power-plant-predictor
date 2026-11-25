@@ -1,0 +1,121 @@
+% =========================================================================
+% 7 EXPERIMENTAL RESULTS
+% =========================================================================
+\addtocontents{toc}{\protect\columnbreak}
+\section{Experimental Results}
+
+\subsection{Summary Metric Comparison}
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabular}{lcc}
+    \toprule
+    \rowcolor{headerbg}
+    \textcolor{white}{\textbf{Evaluation Metric}} &
+    \textcolor{white}{\textbf{Mamdani}} &
+    \textcolor{white}{\textbf{Sugeno}} \\
+    \midrule
+    \textbf{MAE}                    & $6.7102\ \text{MW}$  & $\mathbf{3.5090\ \text{MW}}$ \\
+    \rowcolor{rowalt}
+    \textbf{RMSE}                   & $8.5510\ \text{MW}$  & $\mathbf{4.5740\ \text{MW}}$ \\
+    \textbf{R\textsuperscript{2}}   & $0.7537$             & $\mathbf{0.9295}$            \\
+    \rowcolor{rowalt}
+    \textbf{Average Execution Time} & $0.0121\ \text{ms/sample}$ & $\mathbf{0.0007\ \text{ms/sample}}$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Performance summary on the untouched test partition ($N_{\text{test}} = 2{,}859$). Bold entries indicate the superior result per metric.}
+  \label{tab:results_summary}
+\end{table}
+
+\begin{tcolorbox}[greenbox, top=1pt, bottom=1pt, left=4pt, right=4pt]
+  \textbf{Key Findings:} Sugeno achieved a \textbf{46.5\% RMSE reduction} (4.57 vs.\ 8.55 MW) and explained \textbf{92.95\% of variance} ($R^2 = 0.9295$). Sugeno inference was \textbf{17.3$\times$ faster} ($0.0007\ \text{ms/sample}$ vs.\ $0.0121\ \text{ms/sample}$).
+\end{tcolorbox}
+
+\vspace{6pt}
+
+% --- 7.2 Actual vs. Predicted ---
+\subsection{Actual vs.\ Predicted Output Analysis}
+
+\noindent
+\begin{minipage}[c]{0.38\textwidth}
+  \raggedright
+  \footnotesize
+  Sugeno predictions closely track the $y = x$ diagonal ($420$--$496\ \text{MW}$), reflecting first-order hyperplane fidelity. Mamdani exhibits horizontal stratification bands from centroid defuzzification clipping: the COG collapses to fixed centroid positions when few output sets fire, producing discrete prediction plateaus.
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.59\textwidth}
+  \centering
+  \captionsetup{justification=centering}
+  \includegraphics[width=\linewidth,height=3.6cm,keepaspectratio]{actual_vs_predicted.png}
+  \captionof{figure}{Actual vs.\ Predicted electrical output ($PE$) for Mamdani\\and Sugeno against the $y=x$ ideal line.}
+  \label{fig:actual_vs_pred}
+\end{minipage}
+
+\vspace{4pt}
+
+% --- 7.3 Residual Error Distribution ---
+\subsection{Residual Error Distribution}
+
+\noindent
+\begin{minipage}[c]{0.38\textwidth}
+  \raggedright
+  \footnotesize
+  Sugeno residuals form a compact zero-mean Gaussian ($\mu = {-0.05}\ \text{MW}$, $\sigma = 4.57\ \text{MW}$) with no heteroscedasticity. Mamdani residuals show discrete quantization clusters from stepped centroid transitions; the broader spread ($\mu = {-0.96}\ \text{MW}$, $\sigma = 8.50\ \text{MW}$) reflects linguistic discretisation of the output domain.
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.59\textwidth}
+  \centering
+  \captionsetup{justification=centering}
+  \includegraphics[width=\linewidth,height=3.6cm,keepaspectratio]{residual_plots.png}
+  \captionof{figure}{Residual scatter ($y - \hat{y}$) and error frequency\\histograms for Mamdani and Sugeno FIS.}
+  \label{fig:residuals}
+\end{minipage}
+
+\newpage
+
+\subsection{Representative Test Samples Comparison}
+
+To examine localized prediction fidelity at the instance level, Table~\ref{tab:samples_10} presents 10 representative test samples extracted via quantile-stratified index sampling (5th to 95th percentile of actual $PE$) across the untouched test partition ($N_{\text{test}} = 2{,}859$). This sampling covers diverse operating conditions across hot peak-load and cold base-load regimes.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.03}
+  \begin{tabular}{crrrrrrrc}
+    \toprule
+    \rowcolor{headerbg}
+    \textcolor{white}{\textbf{\#}} &
+    \textcolor{white}{\textbf{AT ($^\circ$C)}} &
+    \textcolor{white}{\textbf{AP (hPa)}} &
+    \textcolor{white}{\textbf{RH (\%)}} &
+    \textcolor{white}{\textbf{Actual (MW)}} &
+    \textcolor{white}{\textbf{Mam Pred}} &
+    \textcolor{white}{\textbf{Mam Err}} &
+    \textcolor{white}{\textbf{Sug Pred}} &
+    \textcolor{white}{\textbf{Sug Err}} \\
+    \midrule
+    1  & 27.54 & 1007.44 & 75.91 & 430.72 & 430.20 & $\mathbf{+0.52}$  & 435.33 & $-4.61$ \\
+    \rowcolor{rowalt}
+    2  & 30.39 & 1007.55 & 72.76 & 435.48 & 430.35 & $+5.13$ & 432.40 & $\mathbf{+3.08}$ \\
+    3  & 27.14 & 1011.47 & 63.14 & 439.33 & 436.22 & $+3.11$  & 440.33 & $\mathbf{-1.00}$ \\
+    \rowcolor{rowalt}
+    4  & 23.75 & 1007.73 & 88.82 & 443.54 & 433.31 & $+10.23$  & 438.01 & $\mathbf{+5.53}$ \\
+    5  & 20.25 & 1013.25 & 68.92 & 448.93 & 456.96 & $-8.03$  & 454.02 & $\mathbf{-5.09}$ \\
+    \rowcolor{rowalt}
+    6  & 18.23 & 1016.74 & 78.85 & 455.53 & 468.51 & $-12.98$  & 456.10 & $\mathbf{-0.57}$ \\
+    7  & 14.81 & 1017.83 & 75.09 & 463.06 & 478.63 & $-15.57$ & 464.35 & $\mathbf{-1.29}$ \\
+    \rowcolor{rowalt}
+    8  & 12.19 & 1018.96 & 80.91 & 468.91 & 481.07 & $-12.16$ & 472.36 & $\mathbf{-3.45}$ \\
+    9  & 12.60 & 1011.89 & 80.88 & 475.42 & 476.68 & $\mathbf{-1.26}$ & 470.84 & $+4.58$ \\
+    \rowcolor{rowalt}
+    10 &  7.52 & 1015.20 & 78.41 & 483.28 & 475.71 & $+7.57$  & 483.49 & $\mathbf{-0.21}$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Comparison of Mamdani and Sugeno point predictions on 10 representative test samples. Units: $AT$ ($^\circ\text{C}$), $AP$ (hPa), $RH$ (\%), and all power values/errors ($y - \hat{y}$) in MW.}
+  \label{tab:samples_10}
+\end{table}
+
+Sugeno achieves lower absolute prediction error on 8 of 10 test samples. For instance, on Sample 7 ($AT = 14.81^\circ\text{C}$, $AP = 1017.83\ \text{hPa}$, $RH = 75.09\%$), Mamdani yields $-15.57\ \text{MW}$ error from fuzzy discretisation quantization, whereas Sugeno's local linear plane limits error to $-1.29\ \text{MW}$.
+
