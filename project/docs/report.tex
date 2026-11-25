@@ -281,32 +281,48 @@
 \end{center}
 \newpage
 
+\vspace{0.2cm}
+
 % =========================================================================
 % ABSTRACT & TABLE OF CONTENTS & INTRODUCTION (Page 2)
 % =========================================================================
-\begin{tcolorbox}[
-  enhanced, breakable,
-  colback=lightbg, colframe=primary,
-  arc=0pt, boxrule=0.8pt,
-  title={\sffamily\bfseries Abstract},
-  fonttitle=\small\bfseries\color{white},
-  attach boxed title to top left={yshift=-2mm, xshift=5mm},
-  boxed title style={colback=primary, arc=0pt, boxrule=0pt},
-  top=4pt, bottom=4pt, left=6pt, right=6pt
-]
-\small
+\section*{Abstract}
+{\small
 This study presents a rigorous comparative evaluation between Mamdani and first-order Takagi--Sugeno--Kang (TSK) fuzzy inference systems for predicting the net hourly electrical energy output ($PE$) of a combined cycle power plant under varying ambient weather conditions. Using 9{,}568 full-load hourly observations from the benchmark UCI Machine Learning Repository (Dataset ID: 294), three critical thermodynamic inputs---Ambient Temperature ($AT$), Ambient Pressure ($AP$), and Relative Humidity ($RH$)---are fuzzified into Low, Medium, and High linguistic terms using hybrid trapezoidal-triangular membership functions across a complete 27-rule base. Strict experimental isolation is maintained with a 70\% training partition ($N_{\text{train}} = 6{,}697$) and an untouched 30\% test partition ($N_{\text{test}} = 2{,}871$) under a fixed random seed. The first-order Sugeno system, whose affine linear consequent parameters are derived via regularised weighted least squares on training data alone, achieves decisive regression superiority ($R^2 = 0.9271$, $\text{RMSE} = 4.6234\text{ MW}$, $\text{MAE} = 3.5850\text{ MW}$) and high-speed execution ($0.0025\text{ ms/sample}$) compared to the Mamdani system ($R^2 = 0.8181$, $\text{RMSE} = 7.3032\text{ MW}$, $\text{MAE} = 5.7616\text{ MW}$, $0.0236\text{ ms/sample}$). Conversely, the 7-term Mamdani architecture offers complete semantic transparency and rule auditability, making it uniquely suited for supervisory operator dashboards, whereas the Sugeno model is recommended for real-time automated dispatch and turbine control loops.
 
 \smallskip
-{\scriptsize\textbf{Keywords:} Mamdani FIS, Takagi--Sugeno--Kang, CCPP, Centroid Defuzzification, Weighted Least Squares.}
-\end{tcolorbox}
+\noindent{\footnotesize\textbf{Keywords:} Mamdani FIS, Takagi--Sugeno--Kang, CCPP, Centroid Defuzzification, Weighted Least Squares.}
+}
 
-\vspace{0.05cm}
+\vspace{1.8cm}
 {
   \hypersetup{linkcolor=primary}
-  \setcounter{tocdepth}{1}
-  \footnotesize
-  \setlength{\parskip}{-1pt}
+  \setcounter{tocdepth}{2}
+  \makeatletter
+  \renewcommand{\tableofcontents}{%
+    \section*{\contentsname}%
+    \vspace{-2pt}%
+    \begin{multicols}{2}
+      \setlength{\columnsep}{12pt}%
+      \hyphenpenalty=10000
+      \exhyphenpenalty=10000
+      \@starttoc{toc}%
+    \end{multicols}%
+  }
+  \renewcommand*\l@section[2]{%
+    \ifnum \c@tocdepth >\z@
+      \setlength\@tempdima{1.6em}%
+      \vspace{2.5pt}%
+      \noindent{\small\bfseries\sffamily\color{primary}#1}\par\vspace{1pt}%
+    \fi
+  }
+  \renewcommand*\l@subsection[2]{%
+    \ifnum \c@tocdepth >1
+      \setlength\@tempdima{2.0em}%
+      \noindent\hspace*{5pt}{\footnotesize\sffamily\color{secondary!90}#1}\par\vspace{0.8pt}%
+    \fi
+  }
+  \makeatother
   \tableofcontents
 }
 
@@ -580,7 +596,7 @@ To enhance output granularity and surface smoothness while maintaining linguisti
   \label{fig:mf_output}
 \end{figure}
 
-\subsection{Inference Operators, Architecture, and Mathematical Formulation}
+\subsection{Inference Pipeline and Operators}
 
 The Mamdani dataflow corresponds to the middle processing path of the global architecture diagram in Figure~\ref{fig:arch}. Crisp inputs are fuzzified, evaluated across the 27-rule antecedent base, clipped using Min implication, aggregated with Max T-conorm, and resolved into a crisp output via Centroid defuzzification. The pipeline employs standard Zadeh operators~\cite{zadeh1965fuzzy, mamdani1975application}:
 
@@ -731,6 +747,7 @@ Both models were evaluated on the untouched 2{,}871 test samples using:
 % =========================================================================
 % 7 EXPERIMENTAL RESULTS
 % =========================================================================
+\addtocontents{toc}{\protect\columnbreak}
 \section{Experimental Results}
 
 \subsection{Summary Metric Comparison}
