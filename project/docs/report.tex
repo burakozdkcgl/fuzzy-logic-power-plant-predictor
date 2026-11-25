@@ -100,7 +100,7 @@
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.6pt}
 \renewcommand{\footrulewidth}{0.3pt}
-\fancyhead[L]{\small\sffamily\color{secondary}BİM466 Fuzzy Logic \textbf{---} Final Course Project Report}
+\fancyhead[L]{\small\sffamily\color{secondary}BİM466 Fuzzy Logic \textbf{---} Course Project Report}
 \fancyhead[R]{\small\sffamily\color{secondary}Combined Cycle Power Plant Energy Prediction}
 \fancyfoot[L]{\footnotesize\sffamily\color{black!55}Mamdani vs.\ Takagi--Sugeno--Kang Fuzzy Inference Systems}
 \fancyfoot[R]{\footnotesize\sffamily\color{black!55}Page \thepage\ of \pageref{LastPage}}
@@ -220,7 +220,7 @@
     top=14pt, bottom=14pt, left=14pt, right=14pt
   ]
     \centering
-    {\small\sffamily\bfseries\color{secondary}\MakeUppercase{BİM466 Fuzzy Logic \quad\textbullet\quad Course Project Report}}\par
+    {\small\sffamily\bfseries\color{secondary}\MakeUppercase{BİM466 Fuzzy Logic \quad\textbullet\quad Course Project Report \quad\textbullet\quad Fall 2026}}\par
     \vspace{12pt}
     {\fontsize{17.28pt}{24pt}\selectfont\bfseries\sffamily\color{primary}%
       Dataset-Based Comparison of\par
@@ -239,39 +239,27 @@
     {\small\sffamily\bfseries\color{accent} Topic 13 \quad\textbullet\quad UCI CCPP Dataset (ID: 294, 9{,}568 samples)}\par
   \end{tcolorbox}
 
-  \vspace{0.8cm}
+  \vfill
 
   % ---- Team Table ----
   \begin{tcolorbox}[
     enhanced, colback=white, colframe=primary!50,
     arc=0pt, boxrule=0.8pt,
-    width=0.80\textwidth, center,
-    top=6pt, bottom=6pt
+    width=0.65\textwidth, center,
+    top=0pt, bottom=0pt, left=0pt, right=0pt,
+    boxsep=0pt
   ]
-    \centering
     \renewcommand{\arraystretch}{1.5}
-    \begin{tabular}{lll}
+    \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash\hspace{14pt}}X >{\centering\arraybackslash}p{4.0cm}}
       \rowcolor{headerbg}
-      \textcolor{white}{\textbf{Team Role}} &
       \textcolor{white}{\textbf{Student Name}} &
-      \textcolor{white}{\textbf{Student ID}} \\
-      Data Preprocessing \& EDA      & Student One   & 152120211001 \\
+      \textcolor{white}{\textbf{Student ID}\hspace*{14pt}} \\
+      Student One   & 152120211001\hspace*{14pt} \\
       \rowcolor{rowalt}
-      Fuzzy System Architecture       & Student Two   & 152120211002 \\
-      Evaluation, Report \& Slides    & Student Three & 152120211003 \\
-    \end{tabular}
+      Student Two   & 152120211002\hspace*{14pt} \\
+      Student Three & 152120211003\hspace*{14pt} \\
+    \end{tabularx}
   \end{tcolorbox}
-
-  \vspace{0.8cm}
-
-  % ---- Info table ----
-  \renewcommand{\arraystretch}{1.55}
-  \begin{tabular}{r@{\hspace{10pt}}l}
-    {\color{secondary}\textbf{Course Instructor:}} & Assoc.\ Prof.\ Dr.\ Course Instructor \\
-    {\color{secondary}\textbf{Project Group:}}     & Group 13 \\
-    {\color{secondary}\textbf{Academic Term:}}     & Fall 2026 \\
-    {\color{secondary}\textbf{Submission Date:}}   & November 19, 2026 \\
-  \end{tabular}
 
   \vfill
 
@@ -283,7 +271,7 @@
   ]
     \centering
     {\footnotesize\color{black!60}
-      An independent experimental study submitted in partial fulfillment of the requirements for BİM466 Fuzzy Logic.}
+      An empirical research and benchmark study on combined cycle power plant performance prediction.}
   \end{tcolorbox}
 \end{center}
 \newpage
@@ -996,28 +984,22 @@ This empirical concordance confirms that the regularised weighted least-squares 
 \begin{table}[H]
   \centering
   \renewcommand{\arraystretch}{1.30}
-  \begin{tabularx}{\textwidth}{L{2.4cm} X C{2.4cm}}
+  \begin{tabularx}{\textwidth}{L{2.8cm} X}
     \toprule
     \rowcolor{headerbg}
     \textcolor{white}{\textbf{Team Member}} &
-    \textcolor{white}{\textbf{Responsibilities}} &
-    \textcolor{white}{\textbf{Contribution}} \\
+    \textcolor{white}{\textbf{Responsibilities}} \\
     \midrule
     \textbf{Student 1} &
-      Problem formulation, thermodynamic literature review, UCI CCPP dataset acquisition, exploratory data analysis, data preprocessing, train/test partitioning, and outlier analysis. &
-      33.3\% \\
+      Problem formulation, thermodynamic literature review, UCI CCPP dataset acquisition, exploratory data analysis, data preprocessing, train/test partitioning, and outlier analysis. \\
     \rowcolor{rowalt}
     \textbf{Student 2} &
-      Mathematical design of input/output membership functions, Mamdani FIS architecture, Sugeno weighted least-squares parameter derivation, and Python implementation (\texttt{app.py}). &
-      33.4\% \\
+      Mathematical design of input/output membership functions, Mamdani FIS architecture, Sugeno weighted least-squares parameter derivation, and Python implementation (\texttt{app.py}). \\
     \textbf{Student 3} &
-      Model validation, comparative performance evaluation, figure generation, 3D control surfaces, \LaTeX{} report synthesis, and Beamer presentation slides. &
-      33.3\% \\
-    \midrule
-    \textbf{Total} & & \textbf{100.0\%} \\
+      Model validation, comparative performance evaluation, figure generation, 3D control surfaces, \LaTeX{} report synthesis, and Beamer presentation slides. \\
     \bottomrule
   \end{tabularx}
-  \caption{Course-required team member contribution statement in exact compliance with Section~4.2.}
+  \caption{Team member responsibilities and contribution statement.}
   \label{tab:contributions}
 \end{table}
 
