@@ -324,13 +324,19 @@ def run_pipeline():
     quality_df, train_df, test_df = load_and_preprocess_dataset()
     mf_config = build_mf_config(train_df)
 
-    print("Source: UCI Combined Cycle Power Plant (ID 294) | https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant")
+    print("\nSource: UCI Combined Cycle Power Plant (ID 294) | https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant")
     print("\n=== DATA QUALITY & OUTLIER REPORT ===")
     print(quality_df[['Variable', 'Data Type', 'Missing Count', 'Missing Pct (%)', 'Duplicate Rows', 'Lower Bound', 'Upper Bound', 'Outlier Count', 'Outlier Pct (%)']].to_string(index=False))
 
     print("\n=== MEMBERSHIP FUNCTION CONFIG (TRAIN DATA) ===")
-    for var, info in mf_config.items():
-        print(f"{var} ({info['unit']}) Universe: {info['universe']} | Terms: {info['terms']}")
+    mf_rows = [{
+        'Variable': f"{var} ({info['unit']})",
+        'Universe': f"[{info['universe'][0]}, {info['universe'][1]}]",
+        'Term': term,
+        'Type': m_type,
+        'Parameters': params,
+    } for var, info in mf_config.items() for term, (m_type, params) in info['terms'].items()]
+    print(pd.DataFrame(mf_rows).to_string(index=False))
 
     X_train, y_train = train_df[INPUT_COLS].values, train_df[TARGET_COL].values
     X_test, y_test = test_df[INPUT_COLS].values, test_df[TARGET_COL].values
