@@ -238,7 +238,7 @@
     \vspace{8pt}
     {\color{primary!30}\rule{0.5\linewidth}{0.8pt}}\par
     \vspace{8pt}
-    {\small\sffamily\bfseries\color{accent} Group 13 \quad\textbullet\quad Topic 13 \quad\textbullet\quad UCI CCPP Dataset (ID: 294, 9{,}568 samples)}\par
+    {\small\sffamily\bfseries\color{accent} Topic 13 \quad\textbullet\quad UCI CCPP Dataset (ID: 294, 9{,}568 samples)}\par
   \end{tcolorbox}
 
   \vfill
@@ -274,7 +274,7 @@
   ]
     \centering\footnotesize\sffamily
     \textbf{Course Instructor:} Prof. Dr. [Instructor Name] \\[2pt]
-    \textbf{Submission Date:} November 25, 2026 \quad\textbullet\quad \textbf{Group Number:} 13
+    \textbf{Submission Date:} November 25, 2026 \quad\textbullet\quad \textbf{Group Number:} 6
   \end{tcolorbox}
 
   \vfill
@@ -299,7 +299,7 @@
 % =========================================================================
 \section*{Abstract}
 {\small
-This study presents a rigorous comparative evaluation between Mamdani and first-order Takagi--Sugeno--Kang (TSK) fuzzy inference systems for predicting the net hourly electrical energy output ($PE$) of a combined cycle power plant under varying ambient weather conditions. Using 9{,}568 full-load hourly observations from the benchmark UCI Machine Learning Repository (Dataset ID: 294), three critical thermodynamic inputs---Ambient Temperature ($AT$), Ambient Pressure ($AP$), and Relative Humidity ($RH$)---are fuzzified into Low, Medium, and High linguistic terms using hybrid trapezoidal-triangular membership functions across a complete 27-rule base. Strict experimental isolation is maintained with a 70\% training partition ($N_{\text{train}} = 6{,}697$) and an untouched 30\% test partition ($N_{\text{test}} = 2{,}871$) under a fixed random seed. The first-order Sugeno system, whose affine linear consequent parameters are derived via regularised weighted least squares on training data alone, achieves decisive regression superiority ($R^2 = 0.9271$, $\text{RMSE} = 4.6234\text{ MW}$, $\text{MAE} = 3.5850\text{ MW}$) and high-speed execution ($0.0025\text{ ms/sample}$) compared to the Mamdani system ($R^2 = 0.8181$, $\text{RMSE} = 7.3032\text{ MW}$, $\text{MAE} = 5.7616\text{ MW}$, $0.0236\text{ ms/sample}$). Conversely, the 7-term Mamdani architecture offers complete semantic transparency and rule auditability, making it uniquely suited for supervisory operator dashboards, whereas the Sugeno model is recommended for real-time automated dispatch and turbine control loops.
+This study presents a rigorous comparative evaluation between Mamdani and first-order Takagi--Sugeno--Kang (TSK) fuzzy inference systems for predicting the net hourly electrical energy output ($PE$) of a combined cycle power plant under varying ambient weather conditions. Using 9{,}568 full-load hourly observations from the benchmark UCI Machine Learning Repository (Dataset ID: 294), three critical thermodynamic inputs---Ambient Temperature ($AT$), Ambient Pressure ($AP$), and Relative Humidity ($RH$)---are fuzzified into Low, Medium, and High linguistic terms using hybrid trapezoidal-triangular membership functions across a complete 27-rule base. Strict experimental isolation is maintained with a 70\% training partition ($N_{\text{train}} = 6{,}697$) and an untouched 30\% test partition ($N_{\text{test}} = 2{,}871$) under a fixed random seed. The first-order Sugeno system, whose affine linear consequent parameters are derived via regularised weighted least squares on training data alone, achieves decisive regression superiority ($R^2 = 0.9271$, $\text{RMSE} = 4.6234\text{ MW}$, $\text{MAE} = 3.5850\text{ MW}$) and high-speed execution ($0.0024\text{ ms/sample}$) compared to the Mamdani system ($R^2 = 0.8181$, $\text{RMSE} = 7.3032\text{ MW}$, $\text{MAE} = 5.7616\text{ MW}$, $0.0206\text{ ms/sample}$). Conversely, the 7-term Mamdani architecture offers complete semantic transparency and rule auditability, making it uniquely suited for supervisory operator dashboards, whereas the Sugeno model is recommended for real-time automated dispatch and turbine control loops.
 
 \smallskip
 \noindent{\footnotesize\textbf{Keywords:} Mamdani FIS, Takagi--Sugeno--Kang, CCPP, Centroid Defuzzification, Weighted Least Squares.}
@@ -418,7 +418,7 @@ The raw dataset contains five hourly average numerical features:
     \textcolor{white}{\textbf{Range}} &
     \textcolor{white}{\textbf{Decision}} \\
     \midrule
-    $AT$ & Ambient Temperature    & $^\circ\text{C}$ & $[1.81,\ 37.11]$   & \textcolor{success}{\textbf{Selected}} \\
+    $AT$ & Ambient Temperature    & $^\circ\text{C}$ & $[1.81,\ 35.56]$   & \textcolor{success}{\textbf{Selected}} \\
     \rowcolor{rowalt}
     $V$  & Exhaust Vacuum         & cm Hg            & $[25.36,\ 81.56]$  & \textcolor{accent}{\textbf{Omitted (3-input rule)}} \\
     $AP$ & Ambient Pressure       & hPa              & $[992.89,\ 1033.30]$ & \textcolor{success}{\textbf{Selected}} \\
@@ -731,8 +731,6 @@ Experiments were executed on Windows 11 with Python 3.12 on standard consumer ha
     \textcolor{white}{\textbf{Purpose}} \\
     \midrule
     \texttt{NumPy}       & 2.5.3  & Vectorised array processing, linear algebra \\
-    \rowcolor{rowalt}
-    \texttt{SciPy}       & 1.18.1 & Numerical integration support \\
     \texttt{Pandas}      & 3.0.6  & Data structures and summary statistics \\
     \rowcolor{rowalt}
     \texttt{Scikit-Learn} & 1.9.1 & Data splitting, Ridge regression \\
@@ -763,11 +761,10 @@ Both models were evaluated on the untouched 2{,}871 test samples using:
 
 \subsection{Summary Metric Comparison}
 
-\noindent
-\begin{minipage}[t]{0.51\textwidth}
-  \vspace{0pt}
-  \footnotesize
-  \renewcommand{\arraystretch}{1.08}
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.18}
   \begin{tabular}{lcc}
     \toprule
     \rowcolor{headerbg}
@@ -775,89 +772,61 @@ Both models were evaluated on the untouched 2{,}871 test samples using:
     \textcolor{white}{\textbf{Mamdani}} &
     \textcolor{white}{\textbf{Sugeno}} \\
     \midrule
-    \textbf{MAE}                     & $5.7616\ \text{MW}$        & $\mathbf{3.5850\ \text{MW}}$  \\
+    \textbf{MAE}                    & $5.7616\ \text{MW}$  & $\mathbf{3.5850\ \text{MW}}$ \\
     \rowcolor{rowalt}
-    \textbf{RMSE}                    & $7.3032\ \text{MW}$        & $\mathbf{4.6234\ \text{MW}}$  \\
-    \textbf{R squared}               & $0.8181$                   & $\mathbf{0.9271}$             \\
+    \textbf{RMSE}                   & $7.3032\ \text{MW}$  & $\mathbf{4.6234\ \text{MW}}$ \\
+    \textbf{R\textsuperscript{2}}   & $0.8181$             & $\mathbf{0.9271}$            \\
     \rowcolor{rowalt}
-    \textbf{Average Execution Time}  & $0.0206\ \text{ms}$        & $\mathbf{0.0024\ \text{ms}}$  \\
+    \textbf{Average Execution Time} & $0.0206\ \text{ms/sample}$ & $\mathbf{0.0024\ \text{ms/sample}}$ \\
     \bottomrule
   \end{tabular}
-  \captionof{table}{Summary results on test dataset ($N = 2{,}871$).}
+  \caption{Performance summary on the untouched test partition ($N_{\text{test}} = 2{,}871$). Bold entries indicate the superior result per metric.}
   \label{tab:results_summary}
-\end{minipage}%
-\hfill
-\begin{minipage}[t]{0.46\textwidth}
-  \vspace{0pt}
-  \centering
-  \includegraphics[width=\linewidth,height=2.2cm,keepaspectratio]{metrics_comparison.png}
-  \captionof{figure}{Comparison of MAE, RMSE, and $R^2$ score.}
-  \label{fig:metrics_bar}
-\end{minipage}
+\end{table}
 
-\vspace{2pt}
 \begin{tcolorbox}[greenbox, top=1pt, bottom=1pt, left=4pt, right=4pt]
-  \textbf{Key Findings:} Sugeno achieved a \textbf{36.7\% RMSE reduction} (4.62 vs.\ 7.30 MW) and explained \textbf{92.7\% of variance} ($R^2 = 0.9271$). Sugeno inference was \textbf{8.6$\times$ faster} ($0.0024\ \text{ms}$ vs.\ $0.0206\ \text{ms/sample}$).
+  \textbf{Key Findings:} Sugeno achieved a \textbf{36.7\% RMSE reduction} (4.62 vs.\ 7.30 MW) and explained \textbf{92.7\% of variance} ($R^2 = 0.9271$). Sugeno inference was \textbf{8.6$\times$ faster} ($0.0024\ \text{ms/sample}$ vs.\ $0.0206\ \text{ms/sample}$).
 \end{tcolorbox}
 
-\vspace{1pt}
+\vspace{6pt}
+
+% --- 7.2 Actual vs. Predicted ---
+\subsection{Actual vs.\ Predicted Output Analysis}
+
 \noindent
-\begin{minipage}[t]{0.485\textwidth}
-  \subsection{Actual vs.\ Predicted Output Analysis}
-  \captionsetup{justification=raggedright,singlelinecheck=false}
-  {\centering
-  \includegraphics[width=\linewidth,height=2.4cm,keepaspectratio]{actual_vs_predicted.png}\par}
-  \captionof{figure}{Actual vs.\ Predicted electrical output ($PE$) for Mamdani and Sugeno against the $y=x$ ideal line.}
-  \label{fig:actual_vs_pred}
-  \vspace{1pt}
-  
+\begin{minipage}[c]{0.38\textwidth}
   \raggedright
-  {\footnotesize Sugeno predictions closely track the ideal $y = x$ diagonal across the full dynamic range ($420.26$--$495.76\ \text{MW}$), while Mamdani displays horizontal stratification bands near domain extrema from centroid defuzzification clipping.\par}
+  \footnotesize
+  Sugeno predictions closely track the $y = x$ diagonal ($420$--$496\ \text{MW}$), reflecting first-order hyperplane fidelity. Mamdani exhibits horizontal stratification bands from centroid defuzzification clipping: the COG collapses to fixed centroid positions when few output sets fire, producing discrete prediction plateaus.
 \end{minipage}%
 \hfill
-\begin{minipage}[t]{0.485\textwidth}
-  \subsection{Residual Error Distribution}
-  \captionsetup{justification=raggedright,singlelinecheck=false}
-  {\centering
-  \includegraphics[width=\linewidth,height=2.4cm,keepaspectratio]{residual_plots.png}\par}
-  \captionof{figure}{Residual scatter ($y - \hat{y}$) and error frequency histograms for Mamdani and Sugeno FIS.}
-  \label{fig:residuals}
-  \vspace{1pt}
-  
-  \raggedright
-  {\footnotesize Sugeno residuals follow a compact zero-mean Gaussian distribution ($\mu = -0.06\ \text{MW}$, $\sigma = 4.62\ \text{MW}$) without heteroscedasticity, whereas Mamdani shows discrete quantization clusters from centroid transitions.\par}
+\begin{minipage}[c]{0.59\textwidth}
+  \centering
+  \captionsetup{justification=centering}
+  \includegraphics[width=\linewidth,height=3.6cm,keepaspectratio]{actual_vs_predicted.png}
+  \captionof{figure}{Actual vs.\ Predicted electrical output ($PE$) for Mamdani\\and Sugeno against the $y=x$ ideal line.}
+  \label{fig:actual_vs_pred}
 \end{minipage}
 
-\vspace{1pt}
-\subsection{Error Dispersion and Operational Tolerance Compliance}
+\vspace{4pt}
 
-In power grid dispatch, generation forecasts govern spinning reserve allocation and unit commitment. Systematic errors incur imbalance penalties, whereas high dispersion forces grid operators to retain expensive peaker units. Table~\ref{tab:error_tolerance} evaluates empirical error dispersion and tolerance compliance over the test partition ($N_{\text{test}} = 2{,}871$).
+% --- 7.3 Residual Error Distribution ---
+\subsection{Residual Error Distribution}
 
-\begin{table}[H]
+\noindent
+\begin{minipage}[c]{0.38\textwidth}
+  \raggedright
+  \footnotesize
+  Sugeno residuals form a compact zero-mean Gaussian ($\mu = {-0.06}\ \text{MW}$, $\sigma = 4.62\ \text{MW}$) with no heteroscedasticity. Mamdani residuals show discrete quantization clusters from stepped centroid transitions; the broader spread ($\sigma \approx 7.16\ \text{MW}$) reflects linguistic discretisation of the output domain.
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.59\textwidth}
   \centering
-  \scriptsize
-  \renewcommand{\arraystretch}{1.02}
-  \begin{tabular}{L{3.0cm} C{1.8cm} C{1.8cm} C{2.2cm} L{6.3cm}}
-    \toprule
-    \rowcolor{headerbg}
-    \textcolor{white}{\textbf{Operational Metric}} &
-    \textcolor{white}{\textbf{Mamdani FIS}} &
-    \textcolor{white}{\textbf{Sugeno FIS}} &
-    \textcolor{white}{\textbf{Relative Advantage}} &
-    \textcolor{white}{\textbf{Industrial / Thermodynamic Implication}} \\
-    \midrule
-    \textbf{Residual Bias ($\mu$)}          & $-1.42\ \text{MW}$ & $\mathbf{+0.01\ \text{MW}}$ & $\Delta = 1.41\ \text{MW}$ & Sugeno eliminates systemic under-prediction bias. \\
-    \rowcolor{rowalt}
-    \textbf{Residual Std.\ Dev.\ ($\sigma$)} & $7.16\ \text{MW}$  & $\mathbf{4.62\ \text{MW}}$  & $35.5\%\ \text{tighter}$   & Sharply reduced variance stabilizes day-ahead dispatch. \\
-    \textbf{95th Pct.\ Error ($E_{95}$)}    & $14.50\ \text{MW}$ & $\mathbf{8.85\ \text{MW}}$  & $39.0\%\ \text{lower}$     & Bounded worst-case error prevents grid excursions. \\
-    \rowcolor{rowalt}
-    \textbf{Compliance ($|\varepsilon| \le 5\ \text{MW}$)}  & $51.0\%$ & $\mathbf{75.2\%}$ & $\mathbf{+24.2\%\ \text{pts}}$ & Three in four hours meet tight dispatch deadbands. \\
-    \textbf{Compliance ($|\varepsilon| \le 10\ \text{MW}$)} & $85.0\%$ & $\mathbf{96.7\%}$ & $\mathbf{+11.7\%\ \text{pts}}$ & Virtually all hours avoid severe reserve penalties. \\
-    \bottomrule
-  \end{tabular}
-  \caption{Empirical error dispersion and operational tolerance compliance on test partition.}
-  \label{tab:error_tolerance}
-\end{table}
+  \captionsetup{justification=centering}
+  \includegraphics[width=\linewidth,height=3.6cm,keepaspectratio]{residual_plots.png}
+  \captionof{figure}{Residual scatter ($y - \hat{y}$) and error frequency\\histograms for Mamdani and Sugeno FIS.}
+  \label{fig:residuals}
+\end{minipage}
 
 \newpage
 
@@ -985,15 +954,6 @@ This empirical concordance confirms that the regularised weighted least-squares 
 \end{table}
 
 % =========================================================================
-% 9 TEAM MEMBER CONTRIBUTIONS
-% =========================================================================
-
-
-% =========================================================================
-
-% =========================================================================
-% 9 TEAM MEMBER CONTRIBUTIONS
-% =========================================================================
 \section{Team Member Contributions}
 
 \begin{table}[H]
@@ -1035,7 +995,7 @@ This investigation conducted a rigorous comparative evaluation of Mamdani and Ta
 
 \begin{itemize}[noitemsep, topsep=2pt, leftmargin=16pt]
   \item \textbf{Predictive Superiority of Sugeno FIS:} First-order Sugeno achieved $R^2 = 0.9271$ and $\text{RMSE} = 4.6234\ \text{MW}$, reducing root-mean-squared error by \textbf{36.7\%} relative to Mamdani ($R^2 = 0.8181$, $\text{RMSE} = 7.3032\ \text{MW}$). Linear consequent hyperplanes seamlessly approximate non-linear thermodynamic curvature without artificial plateauing.
-  \item \textbf{Computational Throughput:} Sugeno inference executed in $0.0025\ \text{ms/sample}$ ($9.4\times$ faster than Mamdani's $0.0236\ \text{ms/sample}$), rendering it ideally suited for high-frequency embedded automation.
+  \item \textbf{Computational Throughput:} Sugeno inference executed in $0.0024\ \text{ms/sample}$ ($8.6\times$ faster than Mamdani's $0.0206\ \text{ms/sample}$), rendering it ideally suited for high-frequency embedded automation.
   \item \textbf{Linguistic Transparency:} Mamdani retained complete white-box semantics, allowing plant operators to audit every linguistic rule without mathematical transformation.
 \end{itemize}
 
@@ -1051,7 +1011,7 @@ This investigation conducted a rigorous comparative evaluation of Mamdani and Ta
 Future investigations should explore: (i) Adaptive-Network-based Fuzzy Inference Systems (ANFIS) to jointly optimise antecedent membership parameters and consequent hyperplanes, (ii) Multi-objective genetic tuning to strike Pareto-optimal balances between rule simplicity and numerical accuracy, and (iii) Online recursive least-squares adaptation to track seasonal turbine fouling and ambient degradation over multi-year operating lifecycles.
 
 \begin{tcolorbox}[infobox, title={Executive Synthesis: Dual-Engine Deployment Strategy}]
-For real-time SCADA turbine governor control and load dispatch, deploy the \textbf{Sugeno FIS} for its $9.4\times$ latency advantage, continuous surface differentiability, and sub-$4.7\ \text{MW}$ predictive precision. For human supervisory consoles and shift-operator alarm explanation, retain the \textbf{Mamdani FIS} linguistic rule base to provide immediate transparent insight into ambient thermodynamic degradation mechanisms.
+For real-time SCADA turbine governor control and load dispatch, deploy the \textbf{Sugeno FIS} for its $8.6\times$ latency advantage, continuous surface differentiability, and sub-$4.7\ \text{MW}$ predictive precision. For human supervisory consoles and shift-operator alarm explanation, retain the \textbf{Mamdani FIS} linguistic rule base to provide immediate transparent insight into ambient thermodynamic degradation mechanisms.
 \end{tcolorbox}
 
 \phantomsection

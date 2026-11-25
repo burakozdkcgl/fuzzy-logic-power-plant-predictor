@@ -443,25 +443,6 @@ def generate_all_figures(train_df, test_df, mamdani_fis, sugeno_fis, y_test, y_p
     fig.tight_layout()
     fig.savefig(os.path.join(fig_dir, 'residual_plots.png'))
     plt.close(fig)
-
-    # 8. Metrics Comparison Bar Chart
-    fig, (ax_b1, ax_b2) = plt.subplots(1, 2, figsize=(11.5, 4.8))
-    m_names = ['MAE (MW)', 'RMSE (MW)']
-    x_idx, width = np.arange(len(m_names)), 0.35
-    b1 = ax_b1.bar(x_idx - width/2, [mae_m, rmse_m], width, label='Mamdani FIS', color=c_mam)
-    b2 = ax_b1.bar(x_idx + width/2, [mae_s, rmse_s], width, label='Sugeno FIS', color=c_sug)
-    ax_b1.set(title='Error Metrics Comparison (MAE & RMSE)', ylabel='Error (MW) - Lower is Better', xticks=x_idx)
-    ax_b1.set_xticklabels(m_names, fontweight='bold'); ax_b1.legend()
-    ax_b1.bar_label(b1, fmt='%.2f', padding=3); ax_b1.bar_label(b2, fmt='%.2f', padding=3)
-
-    br1 = ax_b2.bar([-width/2], [r2_m], width, label='Mamdani FIS', color=c_mam)
-    br2 = ax_b2.bar([+width/2], [r2_s], width, label='Sugeno FIS', color=c_sug)
-    ax_b2.set(title='Coefficient of Determination (R² Score)', ylabel='R² Score - Higher is Better', xticks=[0], ylim=(0, 1.05))
-    ax_b2.set_xticklabels(['R² Score'], fontweight='bold'); ax_b2.legend()
-    ax_b2.bar_label(br1, fmt='%.4f', padding=3); ax_b2.bar_label(br2, fmt='%.4f', padding=3)
-    fig.tight_layout()
-    fig.savefig(os.path.join(fig_dir, 'metrics_comparison.png'))
-    plt.close(fig)
     print("Enhanced figures successfully created in", fig_dir)
 
 # ---------------------------------------------------------------------------
