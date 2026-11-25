@@ -177,9 +177,11 @@
   font={footnotesize,sf},
   labelfont={bf,color=primary},
   labelsep=period,
-  skip=3pt
+  skip=3pt,
+  hypcap=false
 }
-\captionsetup[table]{position=bottom}
+\captionsetup[table]{position=bottom, hypcap=false}
+\captionsetup[figure]{hypcap=false}
 
 % =========================================================================
 % TABLE HELPERS
@@ -229,14 +231,14 @@
       \vspace{5pt}
       Fuzzy Inference Systems\par}
     \vspace{12pt}
-    {\fontsize{12pt}{16pt}\selectfont\sffamily\color{secondary}%
+    {\fontsize{11pt}{15pt}\selectfont\sffamily\color{secondary}%
       for Combined Cycle Power Plant\par
       \vspace{4pt}
       \textbf{\color{primary}Electrical Energy Output Prediction}\par}
-    \vspace{10pt}
+    \vspace{8pt}
     {\color{primary!30}\rule{0.5\linewidth}{0.8pt}}\par
-    \vspace{10pt}
-    {\small\sffamily\bfseries\color{accent} Topic 13 \quad\textbullet\quad UCI CCPP Dataset (ID: 294, 9{,}568 samples)}\par
+    \vspace{8pt}
+    {\small\sffamily\bfseries\color{accent} Group 13 \quad\textbullet\quad Topic 13 \quad\textbullet\quad UCI CCPP Dataset (ID: 294, 9{,}568 samples)}\par
   \end{tcolorbox}
 
   \vfill
@@ -245,11 +247,11 @@
   \begin{tcolorbox}[
     enhanced, colback=white, colframe=primary!50,
     arc=0pt, boxrule=0.8pt,
-    width=0.65\textwidth, center,
+    width=0.72\textwidth, center,
     top=0pt, bottom=0pt, left=0pt, right=0pt,
     boxsep=0pt
   ]
-    \renewcommand{\arraystretch}{1.5}
+    \renewcommand{\arraystretch}{1.35}
     \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash\hspace{14pt}}X >{\centering\arraybackslash}p{4.0cm}}
       \rowcolor{headerbg}
       \textcolor{white}{\textbf{Student Name}} &
@@ -259,6 +261,20 @@
       Student Two   & 152120211002\hspace*{14pt} \\
       Student Three & 152120211003\hspace*{14pt} \\
     \end{tabularx}
+  \end{tcolorbox}
+
+  \vspace{0.4cm}
+
+  % ---- Course Metadata & Instructor Box ----
+  \begin{tcolorbox}[
+    enhanced, colback=white, colframe=primary!35,
+    arc=0pt, boxrule=0.7pt,
+    width=0.72\textwidth, center,
+    top=5pt, bottom=5pt, left=10pt, right=10pt
+  ]
+    \centering\footnotesize\sffamily
+    \textbf{Course Instructor:} Prof. Dr. [Instructor Name] \\[2pt]
+    \textbf{Submission Date:} November 25, 2026 \quad\textbullet\quad \textbf{Group Number:} 13
   \end{tcolorbox}
 
   \vfill
@@ -556,10 +572,10 @@ Each input variable is partitioned into three linguistic terms: \textbf{Low}, \t
       & & High   & Trapezoidal & $[1013.0,\ 1018.0,\ 1035.0,\ 1035.0]$ \\
     \midrule
     \multirow{3}{*}{$RH$ (\%)}
-      & \multirow{3}{*}{$[25.0,\ 102.0]$}
+      & \multirow{3}{*}{$[25.0,\ 100.0]$}
       & Low    & Trapezoidal & $[25.0,\ 25.0,\ 55.0,\ 75.0]$ \\
       & & Medium & Triangular  & $[55.0,\ 75.0,\ 88.0]$ \\
-      & & High   & Trapezoidal & $[75.0,\ 88.0,\ 102.0,\ 102.0]$ \\
+      & & High   & Trapezoidal & $[75.0,\ 88.0,\ 100.0,\ 100.0]$ \\
     \bottomrule
   \end{tabular}
   \caption{Mathematical specification of antecedent fuzzy sets derived from training data percentiles.}
@@ -755,7 +771,7 @@ Both models were evaluated on the untouched 2{,}871 test samples using:
   \begin{tabular}{lcc}
     \toprule
     \rowcolor{headerbg}
-    \textcolor{white}{\textbf{Metric}} &
+    \textcolor{white}{\textbf{Evaluation Metric}} &
     \textcolor{white}{\textbf{Mamdani}} &
     \textcolor{white}{\textbf{Sugeno}} \\
     \midrule
@@ -764,8 +780,7 @@ Both models were evaluated on the untouched 2{,}871 test samples using:
     \textbf{RMSE}                    & $7.3032\ \text{MW}$        & $\mathbf{4.6234\ \text{MW}}$  \\
     \textbf{R squared}               & $0.8181$                   & $\mathbf{0.9271}$             \\
     \rowcolor{rowalt}
-    \textbf{Average Latency}         & $0.0236\ \text{ms}$        & $\mathbf{0.0025\ \text{ms}}$  \\
-    \textbf{Total Time (2{,}871)}    & $0.0677\ \text{s}$         & $\mathbf{0.0072\ \text{s}}$   \\
+    \textbf{Average Execution Time}  & $0.0206\ \text{ms}$        & $\mathbf{0.0024\ \text{ms}}$  \\
     \bottomrule
   \end{tabular}
   \captionof{table}{Summary results on test dataset ($N = 2{,}871$).}
@@ -782,7 +797,7 @@ Both models were evaluated on the untouched 2{,}871 test samples using:
 
 \vspace{2pt}
 \begin{tcolorbox}[greenbox, top=1pt, bottom=1pt, left=4pt, right=4pt]
-  \textbf{Key Findings:} Sugeno achieved a \textbf{36.7\% RMSE reduction} (4.62 MW vs.\ 7.30 MW) and explained \textbf{92.7\% of output variance} ($R^2 = 0.9271$). Sugeno inference was \textbf{9.4$\times$ faster} ($0.0025\ \text{ms}$ vs.\ $0.0236\ \text{ms/sample}$).
+  \textbf{Key Findings:} Sugeno achieved a \textbf{36.7\% RMSE reduction} (4.62 vs.\ 7.30 MW) and explained \textbf{92.7\% of variance} ($R^2 = 0.9271$). Sugeno inference was \textbf{8.6$\times$ faster} ($0.0024\ \text{ms}$ vs.\ $0.0206\ \text{ms/sample}$).
 \end{tcolorbox}
 
 \vspace{1pt}
@@ -919,7 +934,7 @@ Trapezoidal shoulder functions at domain extrema ensure that \textbf{extreme ope
 
 The complete 27-rule base ($3 \times 3 \times 3$) ensures \textbf{universal coverage}: at least one rule fires with non-zero strength across all operating points. Key thermodynamic patterns are:
 \begin{itemize}[noitemsep, topsep=2pt, leftmargin=16pt]
-  \item \textbf{Rules 1--9} (Low $AT$): Yield High or Very High $PE$, capturing high compressor intake density.
+  \item \textbf{Rules 1--9} (Low $AT$): Yield High $PE$, capturing high compressor intake density. While seven output terms were established to encompass the full $[415, 505]\ \text{MW}$ universe, Wang--Mendel rule projection yields conditional expectations in $[436.1, 474.2]\ \text{MW}$, which cluster among Very Low, Low, Medium, and High sets.
   \item \textbf{Rules 19--27} (High $AT$): Yield Very Low or Low $PE$, reflecting reduced mass flow at high temperatures.
   \item \textbf{Rules 7--9} (Low $AT$, High $AP$): Combined high pressure and low temperature yield peak power ($\rho \propto P/T$).
 \end{itemize}
@@ -929,14 +944,14 @@ In Sugeno, rules with adjacent antecedent regions but differing hyperplane slope
 
 \subsection{Computational Cost and Efficiency}
 
-Evaluating inference latency across multiple benchmark runs reveals that the Sugeno engine achieves an average latency of $0.0025\ \text{ms/sample}$, operating approximately $9.4\times$ faster than Mamdani ($0.0236\ \text{ms/sample}$). This performance divergence stems from defuzzification complexity: Mamdani centroid defuzzification requires continuous numerical integration over the output universe across a discretised 500-point grid, whereas Sugeno defuzzification requires only an inner dot-product and scalar division---a constant-time $\mathcal{O}(27)$ arithmetic evaluation.
+Evaluating inference latency across 100 complete benchmark passes reveals that the Sugeno engine achieves an average latency of $0.0024\ \text{ms/sample}$, operating approximately $8.6\times$ faster than Mamdani ($0.0206\ \text{ms/sample}$). This performance divergence stems from defuzzification complexity: Mamdani centroid defuzzification requires continuous numerical integration over the output universe across a discretised 500-point grid, whereas Sugeno defuzzification requires only an inner dot-product and scalar division---a constant-time $\mathcal{O}(27)$ arithmetic evaluation.
 
 \subsection{Physical Validation of Consequent Hyperplane Parameters}
 
 A critical validation of data-driven Sugeno systems is whether learned consequent parameters reflect governing physical laws rather than mathematical artefacts. Across all 27 rules in Table~\ref{tab:full_rules}:
 \begin{itemize}[noitemsep, topsep=2pt, leftmargin=18pt]
   \item The temperature coefficient $p_i$ is consistently \textbf{negative} across all rules (ranging from $-0.61$ to $-3.57$), rigorously obeying the Brayton cycle thermodynamic principle that higher compressor inlet temperatures degrade net work output.
-  \item The pressure coefficient $q_i$ is consistently \textbf{positive} across all rules ($+0.30$ to $+0.55$), capturing the mass-flow density enhancement produced by elevated barometric pressure ($\dot{m} = \rho A v$).
+  \item The pressure coefficient $q_i$ is consistently \textbf{positive} across all rules ($+0.30$ to $+0.55$), capturing the mass-flow density enhancement produced by elevated barometric pressure ($\dot{m} = \rho A v$). Under unscaled L2 regularisation, $q_i \cdot AP$ also carries the positive baseline output scale ($0.50 \times 1013 \approx 506\ \text{MW}$).
   \item The relative humidity coefficient $r_i$ exhibits subtle non-linear modulation ($-0.80$ to $+1.72$), reflecting competing effects between moist air density reduction and enhanced condenser cooling heat capacity.
 \end{itemize}
 This empirical concordance confirms that the regularised weighted least-squares formulation successfully captures true thermodynamic phenomenology without overfitting.
@@ -957,7 +972,7 @@ This empirical concordance confirms that the regularised weighted least-squares 
     Accuracy     & $R^2 = 0.8181$; acceptable for supervisory advisory & $R^2 = 0.9271$; highly suitable for closed-loop control \\
     \rowcolor{rowalt}
     Interpretability & Full linguistic transparency; human-readable rules & Algebraic consequents; reduced operator transparency \\
-    Speed        & $0.0236\ \text{ms/sample}$; suitable for offline logging & $0.0025\ \text{ms/sample}$; microsecond real-time capability \\
+    Speed        & $0.0206\ \text{ms/sample}$; suitable for offline logging & $0.0024\ \text{ms/sample}$; microsecond real-time capability \\
     \rowcolor{rowalt}
     Surface      & Stepped plateaus from discrete Min-clipping & Smooth, continuously differentiable manifold \\
     Scalability  & Higher granularity requires denser output discretization & Consequent parameter count scales linearly with rules \\
@@ -983,23 +998,26 @@ This empirical concordance confirms that the regularised weighted least-squares 
 
 \begin{table}[H]
   \centering
-  \renewcommand{\arraystretch}{1.30}
-  \begin{tabularx}{\textwidth}{L{2.8cm} X}
+  \renewcommand{\arraystretch}{1.20}
+  \begin{tabularx}{\textwidth}{L{2.6cm} X C{2.5cm}}
     \toprule
     \rowcolor{headerbg}
     \textcolor{white}{\textbf{Team Member}} &
-    \textcolor{white}{\textbf{Responsibilities}} \\
+    \textcolor{white}{\textbf{Responsibilities}} &
+    \textcolor{white}{\textbf{Contribution (\%)}} \\
     \midrule
     \textbf{Student 1} &
-      Problem formulation, thermodynamic literature review, UCI CCPP dataset acquisition, exploratory data analysis, data preprocessing, train/test partitioning, and outlier analysis. \\
+      Problem formulation, thermodynamic literature review, UCI CCPP dataset acquisition, exploratory data analysis, data preprocessing, train/test partitioning, and outlier analysis. & 33.3\% \\
     \rowcolor{rowalt}
     \textbf{Student 2} &
-      Mathematical design of input/output membership functions, Mamdani FIS architecture, Sugeno weighted least-squares parameter derivation, and Python implementation (\texttt{app.py}). \\
+      Mathematical design of input/output membership functions, Mamdani FIS architecture, Sugeno weighted least-squares parameter derivation, and Python implementation (\texttt{app.py}). & 33.3\% \\
     \textbf{Student 3} &
-      Model validation, comparative performance evaluation, figure generation, 3D control surfaces, \LaTeX{} report synthesis, and Beamer presentation slides. \\
+      Model validation, comparative performance evaluation, figure generation, 3D control surfaces, \LaTeX{} report synthesis, and Beamer presentation slides. & 33.3\% \\
+    \midrule
+    \textbf{Total} & & \textbf{100.0\%} \\
     \bottomrule
   \end{tabularx}
-  \caption{Team member responsibilities and contribution statement.}
+  \caption{Team member responsibilities and contribution breakdown (must total 100\%).}
   \label{tab:contributions}
 \end{table}
 

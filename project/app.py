@@ -90,10 +90,10 @@ MF_CONFIG = {
                   'High': ('trap', [1013.0, 1018.0, 1035.0, 1035.0])}
     },
     'RH': {
-        'universe': (25.0, 102.0), 'unit': '%',
+        'universe': (25.0, 100.0), 'unit': '%',
         'terms': {'Low': ('trap', [25.0, 25.0, 55.0, 75.0]),
                   'Medium': ('tri', [55.0, 75.0, 88.0]),
-                  'High': ('trap', [75.0, 88.0, 102.0, 102.0])}
+                  'High': ('trap', [75.0, 88.0, 100.0, 100.0])}
     },
     'PE': {
         'universe': (415.0, 505.0), 'unit': 'MW',
@@ -257,9 +257,12 @@ class SugenoFIS:
         X = np.asarray(X)
         single = (X.ndim == 1)
         if single: X = X.reshape(1, -1)
-        _, W_norm = self._compute_normalized_weights(X)
+        W, W_norm = self._compute_normalized_weights(X)
         Phi = self._build_feature_matrix(X, W_norm)
-        preds = self.linear_model.predict(Phi)
+        raw_preds = self.linear_model.predict(Phi)
+        w_sums = np.sum(W, axis=1)
+        fallback = np.mean(self.mf_config['PE']['universe'])
+        preds = np.where(w_sums > 1e-9, raw_preds, fallback)
         return float(preds[0]) if single else preds
 
 # ---------------------------------------------------------------------------
@@ -481,11 +484,11 @@ def run_pipeline():
     print("--- Training Sugeno FIS (First-Order Affine Consequents) ---")
     sugeno_fis = SugenoFIS().fit(X_train, y_train)
 
-    # Benchmark inference execution times using 5 repeated runs with warm-up
+    # Benchmark inference execution times using 100 repeated runs with warm-up
     _ = mamdani_fis.predict(X_test[:10])  # Warm-up
     _ = sugeno_fis.predict(X_test[:10])   # Warm-up
 
-    n_runs = 5
+    n_runs = 100
     m_times, s_times = [], []
     for _ in range(n_runs):
         t0 = time.perf_counter()
