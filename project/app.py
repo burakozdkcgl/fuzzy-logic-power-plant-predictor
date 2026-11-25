@@ -90,25 +90,23 @@ MF_CONFIG = {
                   'High': ('trap', [1013.0, 1018.0, 1035.0, 1035.0])}
     },
     'RH': {
-        'universe': (25.0, 100.0), 'unit': '%',
+        'universe': (25.0, 101.0), 'unit': '%',
         'terms': {'Low': ('trap', [25.0, 25.0, 55.0, 75.0]),
                   'Medium': ('tri', [55.0, 75.0, 88.0]),
-                  'High': ('trap', [75.0, 88.0, 100.0, 100.0])}
+                  'High': ('trap', [75.0, 88.0, 101.0, 101.0])}
     },
     'PE': {
-        'universe': (415.0, 505.0), 'unit': 'MW',
+        'universe': (420.0, 496.0), 'unit': 'MW',
         'terms': {
-            'Extremely Low': ('trap', [415.0, 415.0, 426.0, 437.0]),
-            'Very Low':      ('tri',  [426.0, 437.0, 448.0]),
-            'Low':           ('tri',  [437.0, 448.0, 459.0]),
-            'Medium':        ('tri',  [448.0, 459.0, 470.0]),
-            'High':          ('tri',  [459.0, 470.0, 481.0]),
-            'Very High':     ('tri',  [470.0, 481.0, 492.0]),
-            'Extremely High':('trap', [481.0, 492.0, 505.0, 505.0])
+            'Very Low':  ('trap', [420.0, 420.0, 435.0, 445.0]),
+            'Low':       ('tri',  [435.0, 445.0, 455.0]),
+            'Medium':    ('tri',  [445.0, 455.0, 465.0]),
+            'High':      ('tri',  [455.0, 465.0, 475.0]),
+            'Very High': ('trap', [465.0, 475.0, 496.0, 496.0])
         },
         'centers': {
-            'Extremely Low': 424.0, 'Very Low': 437.0, 'Low': 448.0, 'Medium': 459.0,
-            'High': 470.0, 'Very High': 481.0, 'Extremely High': 494.0
+            'Very Low': 432.0, 'Low': 445.0, 'Medium': 455.0,
+            'High': 465.0, 'Very High': 480.0
         }
     }
 }
@@ -274,10 +272,10 @@ def generate_architecture_diagram(fig_dir=FIG_DIR):
     ax.set_xlim(0, 12); ax.set_ylim(0, 7); ax.axis('off')
 
     boxes = [
-        (0.5, 2.6, 1.8, 1.5, "Input Sensors", "AT (0-40°C)\nAP (990-1035 hPa)\nRH (25-102%)", '#1f77b4'),
+        (0.5, 2.6, 1.8, 1.5, "Input Sensors", "AT (0-40°C)\nAP (990-1035 hPa)\nRH (25-101%)", '#1f77b4'),
         (2.8, 2.6, 1.8, 1.5, "Fuzzifier", "3 Linguistic Terms\nLow, Medium, High\nTrap/Tri MFs", '#ff7f0e'),
         (5.1, 4.8, 2.0, 1.3, "Rule Base", "27 Rules (3x3x3)\nThermodynamic\nDomain Logic", '#2ca02c'),
-        (5.1, 2.8, 2.4, 1.4, "Mamdani Engine", "Min Implication (Clip)\nMax Aggregation\n7 Linguistic Output Sets", '#9467bd'),
+        (5.1, 2.8, 2.4, 1.4, "Mamdani Engine", "Min Implication (Clip)\nMax Aggregation\n5 Linguistic Output Sets", '#9467bd'),
         (5.1, 0.7, 2.4, 1.5, "Sugeno (TSK) Engine", "Product T-Norm\n1st-Order Linear Hyperplanes\nz_i = p·AT + q·AP + r·RH + s", '#d62728'),
         (8.0, 2.8, 1.8, 1.4, "Centroid Defuzz", "Center of Gravity (COG)\n∫ y·μ(y) dy / ∫ μ(y) dy", '#9467bd'),
         (8.0, 0.7, 1.8, 1.5, "Weighted Average", "Normalized Aggregation\nΣ (w_i · z_i) / Σ w_i", '#d62728'),
@@ -330,7 +328,7 @@ def generate_all_figures(train_df, test_df, mamdani_fis, sugeno_fis, y_test, y_p
     fig, ax = plt.subplots(figsize=(7, 5.5))
     sns.heatmap(train_df[['AT', 'AP', 'RH', 'PE']].corr(), annot=True, cmap='vlag', fmt='.3f', ax=ax,
                 linewidths=1.2, vmin=-1.0, vmax=1.0, annot_kws={"size": 11, "weight": "bold"})
-    ax.set_title('Pearson Correlation Matrix (Training Set: N = 6,697)')
+    ax.set_title(f'Pearson Correlation Matrix (Training Set: N = {len(train_df):,})')
     fig.tight_layout()
     fig.savefig(os.path.join(fig_dir, 'correlation_heatmap.png'))
     plt.close(fig)
@@ -354,17 +352,17 @@ def generate_all_figures(train_df, test_df, mamdani_fis, sugeno_fis, y_test, y_p
     fig.savefig(os.path.join(fig_dir, 'mf_inputs.png'))
     plt.close(fig)
 
-    # 4. Output Membership Functions (Mamdani - 7 Terms)
+    # 4. Output Membership Functions (Mamdani - 5 Terms)
     fig, ax = plt.subplots(figsize=(10.5, 4.5))
-    out_colors = {'Extremely Low': '#49006a', 'Very Low': '#7a0177', 'Low': '#ae017e', 'Medium': '#dd3497',
-                  'High': '#f768a1', 'Very High': '#fa9fb5', 'Extremely High': '#2ca02c'}
+    out_colors = {'Very Low': '#7a0177', 'Low': '#ae017e', 'Medium': '#dd3497',
+                  'High': '#2b5c8f', 'Very High': '#2ca02c'}
     u_min, u_max = MF_CONFIG['PE']['universe']
     xs = np.linspace(u_min, u_max, 600)
     for term, (m_type, params) in MF_CONFIG['PE']['terms'].items():
         ys = eval_mf(xs, m_type, params)
         ax.plot(xs, ys, label=term, color=out_colors[term], linewidth=2.4)
         ax.fill_between(xs, 0, ys, color=out_colors[term], alpha=0.10)
-    ax.set(title='Mamdani Output Electrical Energy (PE) 7-Term Membership Functions', xlabel='PE (MW)', ylabel='Grade μ', ylim=(-0.02, 1.05))
+    ax.set(title='Mamdani Output Electrical Energy (PE) 5-Term Membership Functions', xlabel='PE (MW)', ylabel='Grade μ', ylim=(-0.02, 1.05))
     ax.grid(True, linestyle='--', alpha=0.5); ax.legend(loc='upper right', frameon=True, ncol=2)
     fig.tight_layout()
     fig.savefig(os.path.join(fig_dir, 'mf_output_mamdani.png'))
@@ -452,14 +450,14 @@ def run_pipeline():
     """Execute complete end-to-end training and evaluation pipeline."""
     _, train_df, test_df = load_and_preprocess_dataset(DATA_DIR)
 
-    print("\n" + "="*65 + "\nDATA QUALITY & OUTLIER INSPECTION (TRAINING SET: N = 6,697)\n" + "="*65)
+    print("\n" + "="*65 + f"\nDATA QUALITY & OUTLIER INSPECTION (TRAINING SET: N = {len(train_df):,})\n" + "="*65)
     quality_df = pd.read_csv(os.path.join(DATA_DIR, 'outlier_analysis.csv'))
     print(quality_df[['Variable', 'Data Type', 'Missing Count', 'Lower Bound', 'Upper Bound', 'Outlier Count', 'Outlier Pct (%)']].to_string(index=False))
 
     X_train, y_train = train_df[['AT', 'AP', 'RH']].values, train_df['PE'].values
     X_test, y_test = test_df[['AT', 'AP', 'RH']].values, test_df['PE'].values
 
-    print("\n--- Training Mamdani FIS (7 Output Linguistic Sets) ---")
+    print("\n--- Training Mamdani FIS (5 Output Linguistic Sets) ---")
     mamdani_fis = MamdaniFIS().fit(X_train, y_train)
 
     print("--- Training Sugeno FIS (First-Order Affine Consequents) ---")

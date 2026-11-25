@@ -65,7 +65,7 @@
     citecolor=success,
     urlcolor=accent,
     pdftitle={BIM466 Fuzzy Logic Course Project Report},
-    pdfauthor={Group 13},
+    pdfauthor={Group 6},
     pdfsubject={Mamdani vs Sugeno FIS Comparison}
 }
 
@@ -238,7 +238,7 @@
     \vspace{8pt}
     {\color{primary!30}\rule{0.5\linewidth}{0.8pt}}\par
     \vspace{8pt}
-    {\small\sffamily\bfseries\color{accent} Topic 13 \quad\textbullet\quad UCI CCPP Dataset (ID: 294, 9{,}568 samples)}\par
+    {\small\sffamily\bfseries\color{accent} Group 6 \quad\textbullet\quad UCI CCPP Dataset (ID: 294, 9{,}568 samples)}\par
   \end{tcolorbox}
 
   \vfill
@@ -299,7 +299,7 @@
 % =========================================================================
 \section*{Abstract}
 {\small
-This study presents a rigorous comparative evaluation between Mamdani and first-order Takagi--Sugeno--Kang (TSK) fuzzy inference systems for predicting the net hourly electrical energy output ($PE$) of a combined cycle power plant under varying ambient weather conditions. Using 9{,}568 full-load hourly observations from the benchmark UCI Machine Learning Repository (Dataset ID: 294), three critical thermodynamic inputs---Ambient Temperature ($AT$), Ambient Pressure ($AP$), and Relative Humidity ($RH$)---are fuzzified into Low, Medium, and High linguistic terms using hybrid trapezoidal-triangular membership functions across a complete 27-rule base. Strict experimental isolation is maintained with a 70\% training partition ($N_{\text{train}} = 6{,}697$) and an untouched 30\% test partition ($N_{\text{test}} = 2{,}871$) under a fixed random seed. The first-order Sugeno system, whose affine linear consequent parameters are derived via regularised weighted least squares on training data alone, achieves decisive regression superiority ($R^2 = 0.9271$, $\text{RMSE} = 4.6234\text{ MW}$, $\text{MAE} = 3.5850\text{ MW}$) and high-speed execution ($0.0024\text{ ms/sample}$) compared to the Mamdani system ($R^2 = 0.8181$, $\text{RMSE} = 7.3032\text{ MW}$, $\text{MAE} = 5.7616\text{ MW}$, $0.0206\text{ ms/sample}$). Conversely, the 7-term Mamdani architecture offers complete semantic transparency and rule auditability, making it uniquely suited for supervisory operator dashboards, whereas the Sugeno model is recommended for real-time automated dispatch and turbine control loops.
+This study presents a rigorous comparative evaluation between Mamdani and first-order Takagi--Sugeno--Kang (TSK) fuzzy inference systems for predicting the net hourly electrical energy output ($PE$) of a combined cycle power plant under varying ambient weather conditions. Using 9{,}568 full-load hourly observations from the benchmark UCI Machine Learning Repository (Dataset ID: 294), three critical thermodynamic inputs---Ambient Temperature ($AT$), Ambient Pressure ($AP$), and Relative Humidity ($RH$)---are fuzzified into Low, Medium, and High linguistic terms using hybrid trapezoidal-triangular membership functions across a complete 27-rule base. Strict experimental isolation is maintained with a 70\% training partition ($N_{\text{train}} = 6{,}697$) and an untouched 30\% test partition ($N_{\text{test}} = 2{,}871$) under a fixed random seed. The first-order Sugeno system, whose affine linear consequent parameters are derived via regularised weighted least squares on training data alone, achieves decisive regression superiority ($R^2 = 0.9271$, $\text{RMSE} = 4.6234\text{ MW}$, $\text{MAE} = 3.5850\text{ MW}$) and high-speed execution ($0.0022\text{ ms/sample}$) compared to the Mamdani system ($R^2 = 0.8159$, $\text{RMSE} = 7.3464\text{ MW}$, $\text{MAE} = 5.7412\text{ MW}$, $0.0143\text{ ms/sample}$). Conversely, the 5-term Mamdani architecture offers complete semantic transparency and rule auditability, making it uniquely suited for supervisory operator dashboards, whereas the Sugeno model is recommended for real-time automated dispatch and turbine control loops.
 
 \smallskip
 \noindent{\footnotesize\textbf{Keywords:} Mamdani FIS, Takagi--Sugeno--Kang, CCPP, Centroid Defuzzification, Weighted Least Squares.}
@@ -418,7 +418,7 @@ The raw dataset contains five hourly average numerical features:
     \textcolor{white}{\textbf{Range}} &
     \textcolor{white}{\textbf{Decision}} \\
     \midrule
-    $AT$ & Ambient Temperature    & $^\circ\text{C}$ & $[1.81,\ 35.56]$   & \textcolor{success}{\textbf{Selected}} \\
+    $AT$ & Ambient Temperature    & $^\circ\text{C}$ & $[1.81,\ 37.11]$   & \textcolor{success}{\textbf{Selected}} \\
     \rowcolor{rowalt}
     $V$  & Exhaust Vacuum         & cm Hg            & $[25.36,\ 81.56]$  & \textcolor{accent}{\textbf{Omitted (3-input rule)}} \\
     $AP$ & Ambient Pressure       & hPa              & $[992.89,\ 1033.30]$ & \textcolor{success}{\textbf{Selected}} \\
@@ -572,13 +572,13 @@ Each input variable is partitioned into three linguistic terms: \textbf{Low}, \t
       & & High   & Trapezoidal & $[1013.0,\ 1018.0,\ 1035.0,\ 1035.0]$ \\
     \midrule
     \multirow{3}{*}{$RH$ (\%)}
-      & \multirow{3}{*}{$[25.0,\ 100.0]$}
+      & \multirow{3}{*}{$[25.0,\ 101.0]$}
       & Low    & Trapezoidal & $[25.0,\ 25.0,\ 55.0,\ 75.0]$ \\
       & & Medium & Triangular  & $[55.0,\ 75.0,\ 88.0]$ \\
-      & & High   & Trapezoidal & $[75.0,\ 88.0,\ 100.0,\ 100.0]$ \\
+      & & High   & Trapezoidal & $[75.0,\ 88.0,\ 101.0,\ 101.0]$ \\
     \bottomrule
   \end{tabular}
-  \caption{Mathematical specification of antecedent fuzzy sets derived from training data percentiles.}
+  \caption{Mathematical specification of antecedent fuzzy sets informed by training data distributions.}
   \label{tab:mf_definitions}
 \end{table}
 
@@ -596,14 +596,14 @@ Each input variable is partitioned into three linguistic terms: \textbf{Low}, \t
 % =========================================================================
 \section{Mamdani Fuzzy Inference System}
 
-\subsection{Output Fuzzy Sets --- 7-Term High-Precision Partition}
+\subsection{Output Fuzzy Sets --- 5-Term High-Precision Partition}
 
-To enhance output granularity and surface smoothness while maintaining linguistic interpretability, the target variable $PE \in [415,\ 505]\ \text{MW}$ is partitioned into seven fuzzy sets as illustrated in Figure~\ref{fig:mf_output}.
+To balance output granularity and surface smoothness while ensuring every linguistic set is actively utilised, the target variable $PE \in [420,\ 496]\ \text{MW}$ is partitioned into five fuzzy sets as illustrated in Figure~\ref{fig:mf_output}.
 
 \begin{figure}[H]
   \centering
   \includegraphics[height=4.8cm,keepaspectratio]{mf_output_mamdani.png}
-  \caption{Mamdani 7-term output membership functions for electrical energy output ($PE$).}
+  \caption{Mamdani 5-term output membership functions for electrical energy output ($PE$).}
   \label{fig:mf_output}
 \end{figure}
 
@@ -628,7 +628,7 @@ The Mamdani dataflow corresponds to the middle processing path of the global arc
 
 \subsection{Complete 27-Rule Base Synthesis}
 
-The complete 27-rule base covers all permutations of the three inputs ($3 \times 3 \times 3 = 27$). Linguistic consequents for each rule are synthesized using Wang--Mendel weighted target projection strictly over the training partition: for each rule $i$, the weighted average target output $\bar{y}_i = (\sum_k w_i(\mathbf{x}_k) y_k) / \sum_k w_i(\mathbf{x}_k)$ is mapped to the closest linguistic term among the seven output sets. Table~\ref{tab:full_rules} in Appendix~\ref{app:rules} enumerates all 27 rules in full detail.
+The complete 27-rule base covers all permutations of the three inputs ($3 \times 3 \times 3 = 27$). Linguistic consequents for each rule are synthesized using Wang--Mendel weighted target projection strictly over the training partition: for each rule $i$, the weighted average target output $\bar{y}_i = (\sum_k w_i(\mathbf{x}_k) y_k) / \sum_k w_i(\mathbf{x}_k)$ is mapped to the closest linguistic term among the five output sets. Table~\ref{tab:full_rules} in Appendix~\ref{app:rules} enumerates all 27 rules in full detail.
 
 \subsection{Mamdani Control Surfaces}
 
@@ -737,6 +737,7 @@ Experiments were executed on Windows 11 with Python 3.12 on standard consumer ha
     \texttt{Matplotlib}  & 3.11.2 & Publication-quality visualisation \\
     \rowcolor{rowalt}
     \texttt{Seaborn}     & 0.13.2 & Statistical visualisation \\
+    \texttt{ucimlrepo}   & 0.0.7  & Official UCI ML Repository dataset retrieval \\
     \bottomrule
   \end{tabular}
   \caption{Software libraries and versions used in the experimental pipeline.}
@@ -772,12 +773,12 @@ Both models were evaluated on the untouched 2{,}871 test samples using:
     \textcolor{white}{\textbf{Mamdani}} &
     \textcolor{white}{\textbf{Sugeno}} \\
     \midrule
-    \textbf{MAE}                    & $5.7616\ \text{MW}$  & $\mathbf{3.5850\ \text{MW}}$ \\
+    \textbf{MAE}                    & $5.7412\ \text{MW}$  & $\mathbf{3.5850\ \text{MW}}$ \\
     \rowcolor{rowalt}
-    \textbf{RMSE}                   & $7.3032\ \text{MW}$  & $\mathbf{4.6234\ \text{MW}}$ \\
-    \textbf{R\textsuperscript{2}}   & $0.8181$             & $\mathbf{0.9271}$            \\
+    \textbf{RMSE}                   & $7.3464\ \text{MW}$  & $\mathbf{4.6234\ \text{MW}}$ \\
+    \textbf{R\textsuperscript{2}}   & $0.8159$             & $\mathbf{0.9271}$            \\
     \rowcolor{rowalt}
-    \textbf{Average Execution Time} & $0.0206\ \text{ms/sample}$ & $\mathbf{0.0024\ \text{ms/sample}}$ \\
+    \textbf{Average Execution Time} & $0.0143\ \text{ms/sample}$ & $\mathbf{0.0022\ \text{ms/sample}}$ \\
     \bottomrule
   \end{tabular}
   \caption{Performance summary on the untouched test partition ($N_{\text{test}} = 2{,}871$). Bold entries indicate the superior result per metric.}
@@ -785,7 +786,7 @@ Both models were evaluated on the untouched 2{,}871 test samples using:
 \end{table}
 
 \begin{tcolorbox}[greenbox, top=1pt, bottom=1pt, left=4pt, right=4pt]
-  \textbf{Key Findings:} Sugeno achieved a \textbf{36.7\% RMSE reduction} (4.62 vs.\ 7.30 MW) and explained \textbf{92.7\% of variance} ($R^2 = 0.9271$). Sugeno inference was \textbf{8.6$\times$ faster} ($0.0024\ \text{ms/sample}$ vs.\ $0.0206\ \text{ms/sample}$).
+  \textbf{Key Findings:} Sugeno achieved a \textbf{37.1\% RMSE reduction} (4.62 vs.\ 7.35 MW) and explained \textbf{92.7\% of variance} ($R^2 = 0.9271$). Sugeno inference was \textbf{6.5$\times$ faster} ($0.0022\ \text{ms/sample}$ vs.\ $0.0143\ \text{ms/sample}$).
 \end{tcolorbox}
 
 \vspace{6pt}
@@ -817,7 +818,7 @@ Both models were evaluated on the untouched 2{,}871 test samples using:
 \begin{minipage}[c]{0.38\textwidth}
   \raggedright
   \footnotesize
-  Sugeno residuals form a compact zero-mean Gaussian ($\mu = {-0.06}\ \text{MW}$, $\sigma = 4.62\ \text{MW}$) with no heteroscedasticity. Mamdani residuals show discrete quantization clusters from stepped centroid transitions; the broader spread ($\sigma \approx 7.16\ \text{MW}$) reflects linguistic discretisation of the output domain.
+  Sugeno residuals form a compact zero-mean Gaussian ($\mu = {-0.01}\ \text{MW}$, $\sigma = 4.62\ \text{MW}$) with no heteroscedasticity. Mamdani residuals show discrete quantization clusters from stepped centroid transitions; the broader spread ($\mu = {-1.57}\ \text{MW}$, $\sigma = 7.18\ \text{MW}$) reflects linguistic discretisation of the output domain.
 \end{minipage}%
 \hfill
 \begin{minipage}[c]{0.59\textwidth}
@@ -851,28 +852,28 @@ To examine localized prediction fidelity at the instance level, Table~\ref{tab:s
     \textcolor{white}{\textbf{Sug Pred}} &
     \textcolor{white}{\textbf{Sug Err}} \\
     \midrule
-    1  & 19.64 & 1014.81 & 74.96 & 455.27 & 452.27 & $-3.00$  & 454.31 & $\mathbf{-0.96}$ \\
+    1  & 19.64 & 1014.81 & 74.96 & 455.27 & 455.00 & $\mathbf{-0.27}$  & 454.31 & $-0.96$ \\
     \rowcolor{rowalt}
-    2  & 20.21 & 1018.50 & 82.73 & 447.73 & 459.00 & $+11.27$ & 450.39 & $\mathbf{+2.66}$ \\
-    3  & 24.33 & 1013.02 & 64.81 & 442.93 & 442.42 & $\mathbf{-0.51}$  & 445.80 & $+2.87$ \\
+    2  & 20.21 & 1018.50 & 82.73 & 447.73 & 455.00 & $+7.27$ & 450.39 & $\mathbf{+2.66}$ \\
+    3  & 24.33 & 1013.02 & 64.81 & 442.93 & 449.87 & $+6.94$  & 445.80 & $\mathbf{+2.87}$ \\
     \rowcolor{rowalt}
-    4  & 13.05 & 1018.31 & 64.99 & 472.69 & 467.72 & $-4.97$  & 467.92 & $\mathbf{-4.77}$ \\
-    5  & 26.82 & 1016.32 & 55.76 & 439.48 & 446.17 & $+6.69$  & 441.26 & $\mathbf{+1.78}$ \\
+    4  & 13.05 & 1018.31 & 64.99 & 472.69 & 475.15 & $\mathbf{+2.46}$  & 467.92 & $-4.77$ \\
+    5  & 26.82 & 1016.32 & 55.76 & 439.48 & 447.10 & $+7.62$  & 441.26 & $\mathbf{+1.78}$ \\
     \rowcolor{rowalt}
-    6  & 14.28 & 1024.84 & 79.09 & 474.57 & 466.36 & $-8.21$  & 467.80 & $\mathbf{-6.77}$ \\
-    7  & 15.34 & 1019.79 & 77.56 & 457.10 & 464.74 & $+7.64$  & 461.95 & $\mathbf{+4.85}$ \\
+    6  & 14.28 & 1024.84 & 79.09 & 474.57 & 476.23 & $\mathbf{+1.66}$  & 467.80 & $-6.77$ \\
+    7  & 15.34 & 1019.79 & 77.56 & 457.10 & 472.72 & $+15.62$ & 461.95 & $\mathbf{+4.85}$ \\
     \rowcolor{rowalt}
-    8  & 27.44 & 1010.99 & 56.42 & 452.00 & 438.28 & $-13.72$ & 439.88 & $\mathbf{-12.12}$ \\
-    9  & 28.74 & 1011.53 & 48.60 & 430.12 & 437.00 & $\mathbf{+6.88}$ & 438.40 & $+8.28$ \\
+    8  & 27.44 & 1010.99 & 56.42 & 452.00 & 438.58 & $-13.42$ & 439.88 & $\mathbf{-12.12}$ \\
+    9  & 28.74 & 1011.53 & 48.60 & 430.12 & 439.17 & $+9.05$ & 438.40 & $\mathbf{+8.28}$ \\
     \rowcolor{rowalt}
-    10 & 23.61 & 1012.90 & 87.06 & 441.57 & 443.12 & $+1.55$  & 440.81 & $\mathbf{-0.76}$ \\
+    10 & 23.61 & 1012.90 & 87.06 & 441.57 & 450.01 & $+8.44$  & 440.81 & $\mathbf{-0.76}$ \\
     \bottomrule
   \end{tabular}
   \caption{Comparison of Mamdani and Sugeno point predictions on 10 representative test samples. Units: $AT$ ($^\circ\text{C}$), $AP$ (hPa), $RH$ (\%), and all power values/errors in MW.}
   \label{tab:samples_10}
 \end{table}
 
-Sugeno achieves lower absolute prediction error on 8 of 10 test samples. For instance, on Sample 2 ($AT = 20.21^\circ\text{C}$, $AP = 1018.50\ \text{hPa}$, $RH = 82.73\%$), Mamdani yields $+11.27\ \text{MW}$ error from fuzzy discretisation quantization, whereas Sugeno's local linear plane limits error to $+2.66\ \text{MW}$.
+Sugeno achieves lower absolute prediction error on 7 of 10 test samples. For instance, on Sample 7 ($AT = 15.34^\circ\text{C}$, $AP = 1019.79\ \text{hPa}$, $RH = 77.56\%$), Mamdani yields $+15.62\ \text{MW}$ error from fuzzy discretisation quantization, whereas Sugeno's local linear plane limits error to $+4.85\ \text{MW}$.
 
 % =========================================================================
 % 8 DISCUSSION
@@ -882,7 +883,7 @@ Sugeno achieves lower absolute prediction error on 8 of 10 test samples. For ins
 \subsection{Accuracy and Interpretability Trade-off}
 
 \begin{itemize}[noitemsep, topsep=2pt, leftmargin=16pt]
-  \item \textbf{Mamdani --- White-Box Interpretability:} Mamdani outputs are natural language propositions (e.g., \textit{``IF Ambient Temperature is High AND Pressure is Low THEN Output is Low''}). Plant operators can inspect and validate individual rules without mathematical background. Expanding to seven output fuzzy sets improved $R^2$ to $0.8181$, but continuous regression remains constrained by fuzzy discretisation.
+  \item \textbf{Mamdani --- White-Box Interpretability:} Mamdani outputs are natural language propositions (e.g., \textit{``IF Ambient Temperature is High AND Pressure is Low THEN Output is Very Low''}). Plant operators can inspect and validate individual rules without mathematical background. Using five active output fuzzy sets achieves $R^2 = 0.8159$ with zero unused terms, though continuous regression remains constrained by fuzzy discretisation.
 
   \item \textbf{Sugeno --- Functional Precision:} Sugeno fits local affine hyperplanes to each fuzzy subspace. Its weighted average defuzzification acts as a smooth interpolation mechanism between linear models, achieving excellent fidelity ($R^2 = 0.9271$, $\text{RMSE} = 4.62\ \text{MW}$). The trade-off is reduced linguistic transparency, as consequents are multi-variable algebraic equations.
 \end{itemize}
@@ -903,7 +904,7 @@ Trapezoidal shoulder functions at domain extrema ensure that \textbf{extreme ope
 
 The complete 27-rule base ($3 \times 3 \times 3$) ensures \textbf{universal coverage}: at least one rule fires with non-zero strength across all operating points. Key thermodynamic patterns are:
 \begin{itemize}[noitemsep, topsep=2pt, leftmargin=16pt]
-  \item \textbf{Rules 1--9} (Low $AT$): Yield High $PE$, capturing high compressor intake density. While seven output terms were established to encompass the full $[415, 505]\ \text{MW}$ universe, Wang--Mendel rule projection yields conditional expectations in $[436.1, 474.2]\ \text{MW}$, which cluster among Very Low, Low, Medium, and High sets.
+  \item \textbf{Rules 1--9} (Low $AT$): Yield High or Very High $PE$, capturing high compressor intake density. Five output terms were established across the $[420, 496]\ \text{MW}$ universe, and Wang--Mendel rule projection yields conditional expectations in $[436.1, 474.2]\ \text{MW}$, actively utilising all five linguistic sets (Very Low through Very High) with zero unused terms.
   \item \textbf{Rules 19--27} (High $AT$): Yield Very Low or Low $PE$, reflecting reduced mass flow at high temperatures.
   \item \textbf{Rules 7--9} (Low $AT$, High $AP$): Combined high pressure and low temperature yield peak power ($\rho \propto P/T$).
 \end{itemize}
@@ -913,7 +914,7 @@ In Sugeno, rules with adjacent antecedent regions but differing hyperplane slope
 
 \subsection{Computational Cost and Efficiency}
 
-Evaluating inference latency across 100 complete benchmark passes reveals that the Sugeno engine achieves an average latency of $0.0024\ \text{ms/sample}$, operating approximately $8.6\times$ faster than Mamdani ($0.0206\ \text{ms/sample}$). This performance divergence stems from defuzzification complexity: Mamdani centroid defuzzification requires continuous numerical integration over the output universe across a discretised 500-point grid, whereas Sugeno defuzzification requires only an inner dot-product and scalar division---a constant-time $\mathcal{O}(27)$ arithmetic evaluation.
+Evaluating inference latency across 100 complete benchmark passes reveals that the Sugeno engine achieves an average latency of $0.0022\ \text{ms/sample}$, operating approximately $6.5\times$ faster than Mamdani ($0.0143\ \text{ms/sample}$). This performance divergence stems from defuzzification complexity: Mamdani centroid defuzzification requires continuous numerical integration over the output universe across a discretised 500-point grid, whereas Sugeno defuzzification requires only an inner dot-product and scalar division---a constant-time $\mathcal{O}(27)$ arithmetic evaluation.
 
 \subsection{Physical Validation of Consequent Hyperplane Parameters}
 
@@ -938,10 +939,10 @@ This empirical concordance confirms that the regularised weighted least-squares 
     \textcolor{white}{\textbf{Mamdani FIS}} &
     \textcolor{white}{\textbf{Sugeno FIS}} \\
     \midrule
-    Accuracy     & $R^2 = 0.8181$; acceptable for supervisory advisory & $R^2 = 0.9271$; highly suitable for closed-loop control \\
+    Accuracy     & $R^2 = 0.8159$; acceptable for supervisory advisory & $R^2 = 0.9271$; highly suitable for closed-loop control \\
     \rowcolor{rowalt}
     Interpretability & Full linguistic transparency; human-readable rules & Algebraic consequents; reduced operator transparency \\
-    Speed        & $0.0206\ \text{ms/sample}$; suitable for offline logging & $0.0024\ \text{ms/sample}$; microsecond real-time capability \\
+    Speed        & $0.0143\ \text{ms/sample}$; suitable for offline logging & $0.0022\ \text{ms/sample}$; microsecond real-time capability \\
     \rowcolor{rowalt}
     Surface      & Stepped plateaus from discrete Min-clipping & Smooth, continuously differentiable manifold \\
     Scalability  & Higher granularity requires denser output discretization & Consequent parameter count scales linearly with rules \\
@@ -967,7 +968,7 @@ This empirical concordance confirms that the regularised weighted least-squares 
     \textcolor{white}{\textbf{Contribution (\%)}} \\
     \midrule
     \textbf{Student 1} &
-      Problem formulation, thermodynamic literature review, UCI CCPP dataset acquisition, exploratory data analysis, data preprocessing, train/test partitioning, and outlier analysis. & 33.3\% \\
+      Problem formulation, thermodynamic literature review, UCI CCPP dataset acquisition, exploratory data analysis, data preprocessing, train/test partitioning, and outlier analysis. & 33.4\% \\
     \rowcolor{rowalt}
     \textbf{Student 2} &
       Mathematical design of input/output membership functions, Mamdani FIS architecture, Sugeno weighted least-squares parameter derivation, and Python implementation (\texttt{app.py}). & 33.3\% \\
@@ -994,8 +995,8 @@ This investigation conducted a rigorous comparative evaluation of Mamdani and Ta
 \subsection{Main Findings}
 
 \begin{itemize}[noitemsep, topsep=2pt, leftmargin=16pt]
-  \item \textbf{Predictive Superiority of Sugeno FIS:} First-order Sugeno achieved $R^2 = 0.9271$ and $\text{RMSE} = 4.6234\ \text{MW}$, reducing root-mean-squared error by \textbf{36.7\%} relative to Mamdani ($R^2 = 0.8181$, $\text{RMSE} = 7.3032\ \text{MW}$). Linear consequent hyperplanes seamlessly approximate non-linear thermodynamic curvature without artificial plateauing.
-  \item \textbf{Computational Throughput:} Sugeno inference executed in $0.0024\ \text{ms/sample}$ ($8.6\times$ faster than Mamdani's $0.0206\ \text{ms/sample}$), rendering it ideally suited for high-frequency embedded automation.
+  \item \textbf{Predictive Superiority of Sugeno FIS:} First-order Sugeno achieved $R^2 = 0.9271$ and $\text{RMSE} = 4.6234\ \text{MW}$, reducing root-mean-squared error by \textbf{37.1\%} relative to Mamdani ($R^2 = 0.8159$, $\text{RMSE} = 7.3464\ \text{MW}$). Linear consequent hyperplanes seamlessly approximate non-linear thermodynamic curvature without artificial plateauing.
+  \item \textbf{Computational Throughput:} Sugeno inference executed in $0.0022\ \text{ms/sample}$ ($6.5\times$ faster than Mamdani's $0.0143\ \text{ms/sample}$), rendering it ideally suited for high-frequency embedded automation.
   \item \textbf{Linguistic Transparency:} Mamdani retained complete white-box semantics, allowing plant operators to audit every linguistic rule without mathematical transformation.
 \end{itemize}
 
@@ -1011,7 +1012,7 @@ This investigation conducted a rigorous comparative evaluation of Mamdani and Ta
 Future investigations should explore: (i) Adaptive-Network-based Fuzzy Inference Systems (ANFIS) to jointly optimise antecedent membership parameters and consequent hyperplanes, (ii) Multi-objective genetic tuning to strike Pareto-optimal balances between rule simplicity and numerical accuracy, and (iii) Online recursive least-squares adaptation to track seasonal turbine fouling and ambient degradation over multi-year operating lifecycles.
 
 \begin{tcolorbox}[infobox, title={Executive Synthesis: Dual-Engine Deployment Strategy}]
-For real-time SCADA turbine governor control and load dispatch, deploy the \textbf{Sugeno FIS} for its $8.6\times$ latency advantage, continuous surface differentiability, and sub-$4.7\ \text{MW}$ predictive precision. For human supervisory consoles and shift-operator alarm explanation, retain the \textbf{Mamdani FIS} linguistic rule base to provide immediate transparent insight into ambient thermodynamic degradation mechanisms.
+For real-time SCADA turbine governor control and load dispatch, deploy the \textbf{Sugeno FIS} for its $6.5\times$ latency advantage, continuous surface differentiability, and sub-$4.7\ \text{MW}$ predictive precision. For human supervisory consoles and shift-operator alarm explanation, retain the \textbf{Mamdani FIS} linguistic rule base to provide immediate transparent insight into ambient thermodynamic degradation mechanisms.
 \end{tcolorbox}
 
 \phantomsection
@@ -1048,7 +1049,7 @@ H.~I.~H.~Saravanamuttoo, G.~F.~C.~Rogers, H.~Cohen, and P.~V.~Straznicky, \texti
 \newpage
 
 % =========================================================================
-% APPENDICES
+% APPENDICES 
 % =========================================================================
 \phantomsection
 \section*{Appendices}
@@ -1084,24 +1085,24 @@ Table~\ref{tab:full_rules} details the complete 27-rule base. Antecedents are id
       1  & Low & Low & Low & High & $-2.22$ & $0.50$ & $-0.15$ & $0.05$ \\
       \rowcolor{rowalt}
       2  & Low & Low & Med & High & $-2.23$ & $0.49$ & $+0.03$ & $0.44$ \\
-      3  & Low & Low & High & High & $-2.32$ & $0.49$ & $-0.01$ & $1.34$ \\
+      3  & Low & Low & High & VHigh & $-2.32$ & $0.49$ & $-0.01$ & $1.34$ \\
       \rowcolor{rowalt}
       4  & Low & Med & Low & High & $-2.76$ & $0.51$ & $-0.20$ & $0.05$ \\
       5  & Low & Med & Med & High & $-2.22$ & $0.55$ & $-0.80$ & $-0.28$ \\
       \rowcolor{rowalt}
-      6  & Low & Med & High & High & $-2.07$ & $0.54$ & $-0.53$ & $-0.42$ \\
+      6  & Low & Med & High & VHigh & $-2.07$ & $0.54$ & $-0.53$ & $-0.42$ \\
       7  & Low & High & Low & High & $-3.57$ & $0.49$ & $+0.19$ & $0.61$ \\
       \rowcolor{rowalt}
-      8  & Low & High & Med & High & $-2.12$ & $0.46$ & $+0.34$ & $4.34$ \\
-      9  & Low & High & High & High & $-2.08$ & $0.50$ & $-0.24$ & $4.68$ \\
+      8  & Low & High & Med & VHigh & $-2.12$ & $0.46$ & $+0.34$ & $4.34$ \\
+      9  & Low & High & High & VHigh & $-2.08$ & $0.50$ & $-0.24$ & $4.68$ \\
       \rowcolor{rowalt}
       10 & Med & Low & Low & Low & $-1.23$ & $0.50$ & $-0.44$ & $0.52$ \\
       11 & Med & Low & Med & Low & $-2.35$ & $0.53$ & $-0.42$ & $1.10$ \\
       \rowcolor{rowalt}
       12 & Med & Low & High & Low & $-3.47$ & $0.53$ & $-0.22$ & $0.70$ \\
-      13 & Med & Med & Low & Low & $-2.60$ & $0.52$ & $-0.34$ & $-0.22$ \\
+      13 & Med & Med & Low & Med & $-2.60$ & $0.52$ & $-0.34$ & $-0.22$ \\
       \rowcolor{rowalt}
-      14 & Med & Med & Med & Low & $-2.86$ & $0.53$ & $-0.38$ & $-0.46$ \\
+      14 & Med & Med & Med & Med & $-2.86$ & $0.53$ & $-0.38$ & $-0.46$ \\
       \bottomrule
     \end{tabular}
   \end{minipage}%
@@ -1121,7 +1122,7 @@ Table~\ref{tab:full_rules} details the complete 27-rule base. Antecedents are id
       \textcolor{white}{\textbf{r}} &
       \textcolor{white}{\textbf{s}} \\
       \midrule
-      15 & Med & Med & High & Low & $-1.87$ & $0.50$ & $-0.21$ & $-0.15$ \\
+      15 & Med & Med & High & Med & $-1.87$ & $0.50$ & $-0.21$ & $-0.15$ \\
       \rowcolor{rowalt}
       16 & Med & High & Low & Med & $-3.24$ & $0.52$ & $-0.07$ & $0.60$ \\
       17 & Med & High & Med & Med & $-0.80$ & $0.45$ & $+0.09$ & $0.95$ \\
@@ -1132,14 +1133,14 @@ Table~\ref{tab:full_rules} details the complete 27-rule base. Antecedents are id
       20 & High & Low & Med & VLow & $-0.61$ & $0.44$ & $+0.07$ & $0.53$ \\
       21 & High & Low & High & VLow & $-1.61$ & $0.46$ & $+0.14$ & $0.13$ \\
       \rowcolor{rowalt}
-      22 & High & Med & Low & VLow & $-1.33$ & $0.47$ & $+0.09$ & $-0.08$ \\
-      23 & High & Med & Med & VLow & $-3.33$ & $0.55$ & $-0.38$ & $-0.20$ \\
+      22 & High & Med & Low & Low & $-1.33$ & $0.47$ & $+0.09$ & $-0.08$ \\
+      23 & High & Med & Med & Low & $-3.33$ & $0.55$ & $-0.38$ & $-0.20$ \\
       \rowcolor{rowalt}
-      24 & High & Med & High & VLow & $-1.17$ & $0.51$ & $-0.62$ & $-0.02$ \\
+      24 & High & Med & High & Low & $-1.17$ & $0.51$ & $-0.62$ & $-0.02$ \\
       25 & High & High & Low & Low & $-2.30$ & $0.50$ & $-0.06$ & $0.14$ \\
       \rowcolor{rowalt}
       26 & High & High & Med & Low & $-1.36$ & $0.51$ & $-0.69$ & $0.11$ \\
-      27 & High & High & High & VLow & $-0.80$ & $0.30$ & $+1.72$ & $0.00$ \\
+      27 & High & High & High & Low & $-0.80$ & $0.30$ & $+1.72$ & $0.00$ \\
       \bottomrule
     \end{tabular}
   \end{minipage}
@@ -1147,13 +1148,14 @@ Table~\ref{tab:full_rules} details the complete 27-rule base. Antecedents are id
   \label{tab:full_rules}
 \end{table}
 
-\vspace{-6pt}
+
 \section{Core Source Code Implementation}
 \label{app:code}
 
+\vspace{-2pt}
 The authentic object-oriented inference engines from \texttt{app.py}, implementing 27-rule Mamdani and first-order Takagi--Sugeno--Kang systems:
 
-\begin{lstlisting}[language=Python, basicstyle=\ttfamily\tiny, aboveskip=3pt, belowskip=2pt, numbers=left, numberstyle=\tiny\color{gray}, stepnumber=1, numbersep=4pt]
+\begin{lstlisting}[language=Python, basicstyle=\ttfamily\fontsize{5.0}{5.8}\selectfont, aboveskip=1pt, belowskip=0pt, numbers=left, numberstyle=\tiny\color{gray}, stepnumber=1, numbersep=4pt]
 class MamdaniFIS:
     """27-rule Mamdani FIS: Min T-Norm, Min Implication, Max Aggregation, Centroid Defuzz."""
     def __init__(self, mf_config=MF_CONFIG):
@@ -1226,9 +1228,9 @@ class SugenoFIS:
 
     def predict(self, X):
         X = np.asarray(X); single = (X.ndim == 1); X = X.reshape(1, -1) if single else X
-        _, W_norm = self._compute_normalized_weights(X)
-        Phi = self._build_feature_matrix(X, W_norm)
-        preds = self.linear_model.predict(Phi)
+        W, W_norm = self._compute_normalized_weights(X)
+        raw_preds = self.linear_model.predict(self._build_feature_matrix(X, W_norm))
+        preds = np.where(np.sum(W, axis=1) > 1e-9, raw_preds, np.mean(self.mf_config['PE']['universe']))
         return float(preds[0]) if single else preds
 \end{lstlisting}
 
