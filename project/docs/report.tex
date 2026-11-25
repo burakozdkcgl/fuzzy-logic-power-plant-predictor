@@ -41,20 +41,20 @@
 \setlength{\intextsep}{4pt plus 1pt minus 1pt}
 
 % =========================================================================
-% COLOR PALETTE — Modern Academic Engineering
+% COLOR PALETTE — Modern Engineering Charcoal & Slate Theme
 % =========================================================================
-\definecolor{primary}{RGB}{15, 42, 80}        % Deep Navy
-\definecolor{secondary}{RGB}{58, 74, 95}       % Slate
-\definecolor{accent}{RGB}{204, 85, 0}          % Burnt Orange
-\definecolor{accentlight}{RGB}{255, 140, 60}   % Light Orange
-\definecolor{success}{RGB}{25, 105, 70}        % Forest Green
-\definecolor{lightbg}{RGB}{245, 247, 250}      % Off-White Blue
-\definecolor{codebg}{RGB}{248, 248, 248}
-\definecolor{rowalt}{RGB}{240, 244, 250}       % Table row alt color
-\definecolor{headerbg}{RGB}{15, 42, 80}        % Table header
-\definecolor{warnbg}{RGB}{255, 248, 230}
-\definecolor{infobg}{RGB}{230, 240, 255}
-\definecolor{greenbg}{RGB}{230, 248, 237}
+\definecolor{primary}{RGB}{35, 39, 47}        % Dark Charcoal / Graphite
+\definecolor{secondary}{RGB}{75, 85, 99}       % Muted Slate Gray
+\definecolor{accent}{RGB}{185, 85, 25}         % Burnt Amber / Rust Accent
+\definecolor{accentlight}{RGB}{215, 115, 55}   % Light Amber
+\definecolor{success}{RGB}{20, 85, 50}         % Deep Forest / Dark Green
+\definecolor{lightbg}{RGB}{247, 248, 250}      % Clean Minimal Light Gray
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{rowalt}{RGB}{242, 244, 247}       % Table row alt color
+\definecolor{headerbg}{RGB}{35, 39, 47}        % Table header (Dark Charcoal)
+\definecolor{warnbg}{RGB}{254, 249, 242}       % Warm light amber
+\definecolor{infobg}{RGB}{245, 246, 249}       % Cool light slate
+\definecolor{greenbg}{RGB}{236, 247, 241}      % Soft elegant deep green tint
 
 % =========================================================================
 % HYPERREF
@@ -62,7 +62,7 @@
 \hypersetup{
     colorlinks=true,
     linkcolor=primary,
-    citecolor=accent,
+    citecolor=success,
     urlcolor=accent,
     pdftitle={BIM466 Fuzzy Logic Course Project Report},
     pdfauthor={Group 13},
@@ -77,8 +77,8 @@
     basicstyle=\ttfamily\small,
     breaklines=true,
     frame=single,
-    frameround=tttt,
-    rulecolor=\color{primary!25},
+    frameround=ffff,
+    rulecolor=\color{primary!35},
     numbers=left,
     numberstyle=\tiny\color{black!40},
     keywordstyle=\color{primary}\bfseries,
@@ -140,30 +140,30 @@
 \setlength{\parskip}{1.6pt}
 
 % =========================================================================
-% CUSTOM TCOLORBOX STYLES
+% CUSTOM TCOLORBOX STYLES (Modern Sharp Angular Boxes)
 % =========================================================================
 \tcbset{
   infobox/.style={
     enhanced, breakable,
-    colback=infobg, colframe=primary!60,
-    arc=3pt, boxrule=0.8pt,
+    colback=infobg, colframe=primary!80,
+    arc=0pt, boxrule=0.9pt,
     left=6pt, right=6pt, top=3pt, bottom=3pt,
     fonttitle=\sffamily\bfseries\small\color{white},
     coltitle=white,
     attach boxed title to top left={yshift=-2mm,xshift=6mm},
-    boxed title style={colback=primary, colframe=primary, arc=2pt, boxrule=0pt},
+    boxed title style={colback=primary, colframe=primary, arc=0pt, boxrule=0pt},
     top=4pt, bottom=3pt
   },
   warnbox/.style={
-    enhanced, colback=warnbg, colframe=accent!80,
-    arc=3pt, boxrule=0.8pt,
+    enhanced, colback=warnbg, colframe=accent!85,
+    arc=0pt, boxrule=0.9pt,
     left=6pt, right=6pt, top=3pt, bottom=3pt,
     fonttitle=\sffamily\bfseries\small\color{white},
     coltitle=white
   },
   greenbox/.style={
-    enhanced, colback=greenbg, colframe=success!70,
-    arc=3pt, boxrule=0.8pt,
+    enhanced, colback=greenbg, colframe=success!85,
+    arc=0pt, boxrule=0.9pt,
     left=6pt, right=6pt, top=3pt, bottom=3pt,
     fonttitle=\sffamily\bfseries\small\color{white},
     coltitle=white
@@ -215,7 +215,7 @@
   \begin{tcolorbox}[
     enhanced,
     colback=lightbg, colframe=primary,
-    arc=4pt, boxrule=1.5pt,
+    arc=0pt, boxrule=1.5pt,
     width=0.94\textwidth, center,
     top=14pt, bottom=14pt, left=14pt, right=14pt
   ]
@@ -237,7 +237,7 @@
   % ---- Team table ----
   \begin{tcolorbox}[
     enhanced, colback=white, colframe=primary!50,
-    arc=3pt, boxrule=0.8pt,
+    arc=0pt, boxrule=0.8pt,
     width=0.80\textwidth, center,
     top=6pt, bottom=6pt
   ]
@@ -271,7 +271,7 @@
   % ---- Bottom bar ----
   \begin{tcolorbox}[
     enhanced, colback=primary!8, colframe=primary!30,
-    arc=3pt, boxrule=0.6pt,
+    arc=0pt, boxrule=0.6pt,
     width=\textwidth, left=10pt, right=10pt, top=6pt, bottom=6pt
   ]
     \centering
@@ -287,11 +287,11 @@
 \begin{tcolorbox}[
   enhanced, breakable,
   colback=lightbg, colframe=primary,
-  arc=3pt, boxrule=0.8pt,
+  arc=0pt, boxrule=0.8pt,
   title={\sffamily\bfseries Abstract},
   fonttitle=\small\bfseries\color{white},
   attach boxed title to top left={yshift=-2mm, xshift=5mm},
-  boxed title style={colback=primary, arc=2pt, boxrule=0pt},
+  boxed title style={colback=primary, arc=0pt, boxrule=0pt},
   top=4pt, bottom=4pt, left=6pt, right=6pt
 ]
 \small
@@ -867,7 +867,7 @@ To examine localized prediction fidelity at the instance level, Table~\ref{tab:s
     7  & 15.34 & 1019.79 & 77.56 & 457.10 & 464.74 & $+7.64$  & 461.95 & $\mathbf{+4.85}$ \\
     \rowcolor{rowalt}
     8  & 27.44 & 1010.99 & 56.42 & 452.00 & 438.28 & $-13.72$ & 439.88 & $\mathbf{-12.12}$ \\
-    9  & 28.74 & 1011.53 & 48.60 & 430.12 & 437.00 & $+6.88$  & 438.40 & $+8.28$ \\
+    9  & 28.74 & 1011.53 & 48.60 & 430.12 & 437.00 & $\mathbf{+6.88}$ & 438.40 & $+8.28$ \\
     \rowcolor{rowalt}
     10 & 23.61 & 1012.90 & 87.06 & 441.57 & 443.12 & $+1.55$  & 440.81 & $\mathbf{-0.76}$ \\
     \bottomrule
