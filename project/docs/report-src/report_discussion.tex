@@ -16,7 +16,7 @@
 Comparing Figures~\ref{fig:mamdani_surfaces} and~\ref{fig:sugeno_surfaces} highlights structural differences:
 \begin{itemize}[noitemsep, topsep=2pt, leftmargin=16pt]
   \item Mamdani surfaces display plateau-like regions and stepped transitions caused by clipping implication over discrete output sets. These discontinuities can induce actuator oscillation in closed-loop control applications.
-  \item Sugeno surfaces are smooth, continuously differentiable, and free of step discontinuities, which is essential for automated dispatch controllers where derivative smoothness prevents oscillation.
+  \item Sugeno surfaces are smooth, piecewise-linear, and free of step discontinuities, which is essential for automated dispatch controllers where smooth output transitions prevent oscillation.
 \end{itemize}
 
 \subsection{Membership Function Parameter Effects}
@@ -67,7 +67,7 @@ This empirical concordance confirms that the standardised cross-validated Ridge 
     Interpretability & Full linguistic transparency; human-readable rules & Algebraic consequents; reduced operator transparency \\
     Speed        & $0.0121\ \text{ms/sample}$; suitable for offline logging & $0.0007\ \text{ms/sample}$; microsecond real-time capability \\
     \rowcolor{rowalt}
-    Surface      & Stepped plateaus from discrete Min-clipping & Smooth, continuously differentiable manifold \\
+    Surface      & Stepped plateaus from discrete Min-clipping & Smooth, piecewise-linear manifold \\
     Scalability  & Higher granularity requires denser output discretization & Consequent parameter count scales linearly with rules \\
     \rowcolor{rowalt}
     Design Effort & Requires rule-to-output linguistic set mapping & Consequent parameters solved analytically from training data \\

@@ -15,7 +15,7 @@ This investigation conducted a rigorous comparative evaluation of Mamdani and Ta
 \subsection{System Suitability Statement}
 
 \begin{itemize}[noitemsep, topsep=2pt, leftmargin=16pt]
-  \item \textbf{Automated Real-Time Dispatch and Closed-Loop Control:} The Sugeno FIS is emphatically recommended for SCADA-integrated automated dispatch, load-following control, and digital-twin simulations where numerical precision, surface differentiability, and sub-millisecond latencies are critical.
+  \item \textbf{Automated Real-Time Dispatch and Closed-Loop Control:} The Sugeno FIS is emphatically recommended for SCADA-integrated automated dispatch, load-following control, and digital-twin simulations where numerical precision, smooth output transitions, and sub-millisecond latencies are critical.
   \item \textbf{Operator Advisory and Diagnostic Support:} The Mamdani FIS is recommended for human-in-the-loop supervisory dashboards where explanations such as \textit{``High temperature and low pressure degrade output to Low''} provide essential operational clarity during abnormal transient events.
 \end{itemize}
 
@@ -24,6 +24,6 @@ This investigation conducted a rigorous comparative evaluation of Mamdani and Ta
 Future investigations should explore: (i) Adaptive-Network-based Fuzzy Inference Systems (ANFIS)~\cite{jang1993anfis} to jointly optimise antecedent membership parameters and consequent hyperplanes, (ii) Multi-objective genetic tuning to strike Pareto-optimal balances between rule simplicity and numerical accuracy, and (iii) Online recursive least-squares adaptation to track seasonal turbine fouling and ambient degradation over multi-year operating lifecycles.
 
 \begin{tcolorbox}[infobox, title={Executive Synthesis: Dual-Engine Deployment Strategy}]
-For real-time SCADA turbine governor control and load dispatch, deploy the \textbf{Sugeno FIS} for its $17.3\times$ latency advantage, continuous surface differentiability, and sub-$4.6\ \text{MW}$ predictive precision. For human supervisory consoles and shift-operator alarm explanation, retain the \textbf{Mamdani FIS} linguistic rule base to provide immediate transparent insight into ambient thermodynamic degradation mechanisms.
+For real-time SCADA turbine governor control and load dispatch, deploy the \textbf{Sugeno FIS} for its $17.3\times$ latency advantage, smooth piecewise-linear output surface, and sub-$4.6\ \text{MW}$ predictive precision. For human supervisory consoles and shift-operator alarm explanation, retain the \textbf{Mamdani FIS} linguistic rule base to provide immediate transparent insight into ambient thermodynamic degradation mechanisms.
 \end{tcolorbox}
 

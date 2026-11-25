@@ -96,32 +96,41 @@ def load_and_preprocess_dataset():
         raw_df = pd.read_csv(raw_p)
 
     selected_df = raw_df[INPUT_COLS + [TARGET_COL]]
-    dup_count = int(selected_df.duplicated().sum())
-    records = []
-    for col in INPUT_COLS + [TARGET_COL]:
-        s = selected_df[col]
-        q1, q2, q3 = [float(s.quantile(q)) for q in (0.25, 0.50, 0.75)]
-        iqr = q3 - q1
-        lf, uf = q1 - 1.5 * iqr, q3 + 1.5 * iqr
-        n_out = int(((s < lf) | (s > uf)).sum())
-        records.append({
-            'Variable': col, 'Data Type': str(s.dtype),
-            'Missing Count': int(s.isnull().sum()), 'Missing Pct (%)': round(s.isnull().mean() * 100, 2),
-            'Duplicate Rows': dup_count, 'Min': round(float(s.min()), 2), 'Q1': round(q1, 2),
-            'Median': round(q2, 2), 'Q3': round(q3, 2), 'Max': round(float(s.max()), 2),
-            'IQR': round(iqr, 2), 'Lower Bound': round(lf, 2), 'Upper Bound': round(uf, 2),
-            'Outlier Count': n_out, 'Outlier Pct (%)': round(n_out / len(selected_df) * 100, 2)
-        })
-    quality_df = pd.DataFrame(records)
-    quality_df.to_csv(DATA_DIR / 'outlier_analysis.csv', index=False)
 
+    # duplicate count from raw (pre-clean)
+    dup_count = int(selected_df.duplicated().sum())
     prep_df = selected_df.dropna().drop_duplicates().reset_index(drop=True)
     prep_df.to_csv(DATA_DIR / 'ccpp_preprocessed.csv', index=False)
 
+    # Split first; MF parameters and statistics are derived strictly
+    # from train_df — test data is never used.
     train_df, test_df = train_test_split(prep_df, test_size=0.30, random_state=42)
+    train_df = train_df.reset_index(drop=True)
+    test_df  = test_df.reset_index(drop=True)
     train_df.to_csv(DATA_DIR / 'train.csv', index=False)
     test_df.to_csv(DATA_DIR / 'test.csv', index=False)
     train_df.describe().T[['count', 'mean', 'std', 'min', '25%', '50%', '75%', 'max']].to_csv(DATA_DIR / 'summary_stats.csv')
+
+    # Data quality report: missing/type info from raw selected_df;
+    # IQR fences and outlier counts from train_df only.
+    records = []
+    for col in INPUT_COLS + [TARGET_COL]:
+        s_raw   = selected_df[col]
+        s_train = train_df[col]
+        q1, q2, q3 = [float(s_train.quantile(q)) for q in (0.25, 0.50, 0.75)]
+        iqr = q3 - q1
+        lf, uf = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+        n_out = int(((s_train < lf) | (s_train > uf)).sum())
+        records.append({
+            'Variable': col, 'Data Type': str(s_raw.dtype),
+            'Missing Count': int(s_raw.isnull().sum()), 'Missing Pct (%)': round(s_raw.isnull().mean() * 100, 2),
+            'Duplicate Rows': dup_count, 'Min': round(float(s_train.min()), 2), 'Q1': round(q1, 2),
+            'Median': round(q2, 2), 'Q3': round(q3, 2), 'Max': round(float(s_train.max()), 2),
+            'IQR': round(iqr, 2), 'Lower Bound': round(lf, 2), 'Upper Bound': round(uf, 2),
+            'Outlier Count': n_out, 'Outlier Pct (%)': round(n_out / len(s_train) * 100, 2)
+        })
+    quality_df = pd.DataFrame(records)
+    quality_df.to_csv(DATA_DIR / 'outlier_analysis.csv', index=False)
     return quality_df, train_df, test_df
 
 
@@ -192,8 +201,13 @@ class SugenoFIS:
 
 
 def _save_fig(fig, name, tight_bbox=False):
-    fig.tight_layout()
-    fig.savefig(FIG_DIR / name, bbox_inches='tight' if tight_bbox else None)
+    # Do not combine tight_layout() with bbox_inches='tight';
+    # bbox_inches='tight' already recomputes layout, making tight_layout redundant.
+    if tight_bbox:
+        fig.savefig(FIG_DIR / name, bbox_inches='tight')
+    else:
+        fig.tight_layout()
+        fig.savefig(FIG_DIR / name)
     plt.close(fig)
 
 
@@ -349,7 +363,7 @@ def run_pipeline():
 
     preds, metrics = {}, {}
     for name, model in [('Mamdani', mamdani), ('Sugeno', sugeno)]:
-        _ = model.predict(X_test[:10])
+        model.predict(X_test)   # warm-up: full test set
         times = []
         for _ in range(20):
             t0 = time.perf_counter()

@@ -114,20 +114,20 @@ The Pearson correlation analysis in Figure~\ref{fig:corr} reflects clear physica
     \textcolor{white}{\textbf{Pct}} &
     \textcolor{white}{\textbf{Action}} \\
     \midrule
-    $AT$ & \texttt{float64} & 0 & 12.21 & $-4.80$ & $44.03$ & 0 & 0.00\% & Retained \\
+    $AT$ & \texttt{float64} & 0 & 11.94 & $-4.24$ & $43.52$ & 0 & 0.00\% & Retained \\
     \rowcolor{rowalt}
-    $AP$ & \texttt{float64} & 0 & 8.16  & $996.86$ & $1029.50$ & 88 & 0.92\% & Retained \\
-    $RH$ & \texttt{float64} & 0 & 21.50 & $31.07$ & $117.08$ & 12  & 0.13\% & Retained \\
+    $AP$ & \texttt{float64} & 0 & 8.05  & $997.04$ & $1029.25$ & 69 & 1.03\% & Retained \\
+    $RH$ & \texttt{float64} & 0 & 21.53 & $31.02$ & $117.14$ & 10  & 0.15\% & Retained \\
     \rowcolor{rowalt}
-    $PE$ & \texttt{float64} & 0 & 28.68 & $396.73$ & $511.45$ & 0  & 0.00\% & Retained \\
+    $PE$ & \texttt{float64} & 0 & 28.18 & $397.64$ & $510.36$ & 0  & 0.00\% & Retained \\
     \bottomrule
   \end{tabular}
-  \caption{Data quality and outlier examination on the selected raw columns based on the $1.5 \times \text{IQR}$ rule ($N_{\text{raw}} = 9{,}568$, 41 duplicate rows removed prior to splitting).}
+  \caption{Data quality and outlier examination on the selected columns based on the $1.5 \times \text{IQR}$ rule, computed strictly on the training partition ($N_{\text{train}} = 6{,}668$). Missing value and duplicate counts are reported from the full raw dataset ($N_{\text{raw}} = 9{,}568$, 41 duplicate rows removed prior to splitting).}
   \label{tab:outliers}
 \end{table}
 
 \begin{tcolorbox}[warnbox, top=1pt, bottom=1pt, left=4pt, right=4pt]
-  \textbf{Outlier Retention Decision:} The 100 detected statistical outliers (88 in $AP$, 12 in $RH$, totalling 1.05\% of raw data) correspond to genuine meteorological extremes---severe barometric highs/lows and dry continental air masses---rather than sensor errors. Retaining these valid operating states (while removing only the 41 exact duplicate rows) ensures the fuzzy membership functions and Sugeno regression hyperplanes generalise robustly across rare but physically real plant conditions.
+  \textbf{Outlier Retention Decision:} The 79 detected statistical outliers (69 in $AP$, 10 in $RH$, totalling 1.18\% of the training partition) correspond to genuine meteorological extremes---severe barometric highs/lows and dry continental air masses---rather than sensor errors. Retaining these valid operating states (while removing only the 41 exact duplicate rows) ensures the fuzzy membership functions and Sugeno regression hyperplanes generalise robustly across rare but physically real plant conditions.
 \end{tcolorbox}
 
 \vspace{0.3cm}

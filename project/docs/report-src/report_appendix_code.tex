@@ -1,10 +1,32 @@
+\vspace{-6pt}
 \section{Core Source Code Implementation}
 \label{app:code}
 
-\vspace{-2pt}
-The authentic object-oriented inference engines from \texttt{app.py}, implementing 27-rule Mamdani and first-order Takagi--Sugeno--Kang systems:
+\vspace{-3pt}
+The authentic core fuzzification, rule-evaluation, and object-oriented inference engines from \texttt{app.py}, implementing 27-rule Mamdani and first-order Takagi--Sugeno--Kang systems:
 
-\begin{lstlisting}[language=Python, basicstyle=\ttfamily\fontsize{5.0}{5.8}\selectfont, aboveskip=1pt, belowskip=0pt, numbers=left, numberstyle=\tiny\color{gray}, stepnumber=1, numbersep=4pt]
+\begin{lstlisting}[language=Python, basicstyle=\ttfamily\fontsize{4.7}{5.4}\selectfont, aboveskip=1pt, belowskip=0pt, numbers=left, numberstyle=\tiny\color{gray}, stepnumber=1, numbersep=4pt]
+def eval_mf(x, mf_type, params):
+    """Evaluate triangular (a,b,c) or trapezoidal (a,b,c,d) membership function."""
+    x = np.asarray(x, dtype=float)
+    a, b, c, d = (params[0], params[1], params[1], params[2]) if mf_type == 'tri' else params
+    left = np.ones_like(x) if b == a else np.where(x <= b, (x - a) / (b - a), 1.0)
+    right = np.ones_like(x) if d == c else np.where(x >= c, (d - x) / (d - c), 1.0)
+    return np.clip(np.minimum(left, right), 0.0, 1.0)
+
+
+def compute_antecedents(X, mf_config):
+    """Evaluate 27-rule antecedent firing strengths using min T-norm."""
+    W = np.empty((len(X), len(RULE_GRID)))
+    for i, (at, ap, rh) in enumerate(RULE_GRID):
+        W[:, i] = np.minimum(
+            eval_mf(X[:, 0], *mf_config['AT']['terms'][at]),
+            np.minimum(eval_mf(X[:, 1], *mf_config['AP']['terms'][ap]),
+                       eval_mf(X[:, 2], *mf_config['RH']['terms'][rh]))
+        )
+    return W
+
+
 class MamdaniFIS:
     """27-rule Mamdani FIS: Min T-Norm, Min Implication, Max Aggregation, Centroid Defuzzification."""
     def __init__(self, mf_config):
