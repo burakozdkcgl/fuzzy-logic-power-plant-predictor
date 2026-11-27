@@ -351,8 +351,8 @@
       slider.min = uMin;
       slider.max = uMax;
       slider.value = defaultVal;
-      minEl.textContent = `${uMin} ${unit}`;
-      maxEl.textContent = `${uMax} ${unit}`;
+      if (minEl) minEl.textContent = `${uMin} ${unit}`;
+      if (maxEl) maxEl.textContent = `${uMax} ${unit}`;
     }
 
     initControls() {
@@ -421,8 +421,8 @@
     renderResults(res, tPe) {
       this.dom.outMamdani.textContent = `${res.mamdani.pe.toFixed(2)} MW`;
       this.dom.outSugeno.textContent = `${res.sugeno.pe.toFixed(2)} MW`;
-      this.dom.timeMamdani.textContent = `${res.mamdani.timeMs.toFixed(2)} ms`;
-      this.dom.timeSugeno.textContent = `${res.sugeno.timeMs.toFixed(2)} ms`;
+      if (this.dom.timeMamdani) this.dom.timeMamdani.textContent = `${res.mamdani.timeMs.toFixed(2)} ms`;
+      if (this.dom.timeSugeno) this.dom.timeSugeno.textContent = `${res.sugeno.timeMs.toFixed(2)} ms`;
       this.dom.outDiff.textContent = `${Math.abs(res.sugeno.pe - res.mamdani.pe).toFixed(2)} MW`;
     }
 
