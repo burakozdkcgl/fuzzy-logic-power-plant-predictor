@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CCPP Power Plant Simulator — Mamdani vs Sugeno FIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -408,22 +411,47 @@
       </svg>
     </div>
 
-    <!-- Ultra-Transparent Centered SCADA Overlay -->
+    <!-- Ultra-Transparent Split SCADA Overlay -->
     <div class="hero-overlay">
-      <!-- CENTERED ULTRA-TRANSPARENT HUD -->
-      <main class="center-console">
-        <!-- Results Row with Load Test Sample (Dice) in the Center -->
-        <section class="hud-glass results-console">
-          <div class="results-grid">
-            <div class="fis-readout mam">
-              <div class="fis-label-row">
-                <span class="fis-title">Mamdani FIS</span>
-                <span class="fis-meta">Centroid &middot; <span id="time-mamdani">— ms</span></span>
+      <div class="hero-split">
+        <!-- LEFT SKY POSTER TYPOGRAPHY -->
+        <header class="hero-sky-title">
+          <div class="poster-wrap">
+            <h1 class="sky-headline" aria-label="Combined Cycle Power Plant">
+              <span class="sky-line-top">COMBINED CYCLE</span>
+              <span class="sky-line-accent" data-text="POWER PLANT">POWER PLANT</span>
+            </h1>
+            <div class="poster-subbar">
+              <span class="poster-rule"></span>
+              <span class="poster-credits">FUZZY INFERENCE POWER OUTPUT SIMULATOR</span>
+              <span class="poster-rule"></span>
+            </div>
+          </div>
+        </header>
+
+        <!-- RIGHT SIDE CONTROL DECK (Results + Sliders) -->
+        <main class="right-console">
+          <!-- Results Panel -->
+          <section class="hud-glass results-console">
+            <div class="results-grid">
+              <div class="fis-readout mam">
+                <div class="fis-label-row">
+                  <span class="fis-title">Mamdani FIS</span>
+                  <span class="fis-meta">Centroid &middot; <span id="time-mamdani">— ms</span></span>
+                </div>
+                <div class="fis-value" id="out-mamdani">— MW</div>
               </div>
-              <div class="fis-value" id="out-mamdani">— MW</div>
+
+              <div class="fis-readout sug">
+                <div class="fis-label-row">
+                  <span class="fis-title">Sugeno (TSK) FIS</span>
+                  <span class="fis-meta">1st-Order &middot; <span id="time-sugeno">— ms</span></span>
+                </div>
+                <div class="fis-value" id="out-sugeno">— MW</div>
+              </div>
             </div>
 
-            <div class="center-action-slot">
+            <div class="results-action-bar">
               <button type="button" id="btn-random-sample" class="btn-dice">
                 <!-- Dice (Zar) Icon -->
                 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -439,80 +467,74 @@
               <span class="diff-inline">Diff &Delta;: <strong id="out-diff">— MW</strong></span>
             </div>
 
-            <div class="fis-readout sug">
-              <div class="fis-label-row">
-                <span class="fis-title">Sugeno (TSK) FIS</span>
-                <span class="fis-meta">1st-Order &middot; <span id="time-sugeno">— ms</span></span>
+            <!-- Test Sample Result Banner (Inside Results Panel) -->
+            <div class="sample-banner hidden" id="sample-banner">
+              <div class="sample-title">
+                <span>Test Sample #<strong id="sample-id">1</strong></span>
+                <button type="button" id="btn-clear-sample" class="link-btn">Reset</button>
               </div>
-              <div class="fis-value" id="out-sugeno">— MW</div>
-            </div>
-          </div>
-
-          <!-- Test Sample Result Banner (Inside Upper Results Panel) -->
-          <div class="sample-banner hidden" id="sample-banner">
-            <div class="sample-title">
-              <span>Test Sample #<strong id="sample-id">1</strong></span>
-              <button type="button" id="btn-clear-sample" class="link-btn">Reset</button>
-            </div>
-            <div class="sample-metrics">
-              <div>Actual PE: <strong id="sample-actual">—</strong></div>
-              <div>Mamdani Err: <strong id="sample-err-m">—</strong></div>
-              <div>Sugeno Err: <strong id="sample-err-s">—</strong></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Ultra-Transparent Sliders Strip -->
-        <section class="hud-glass sliders-console">
-          <div class="sliders-row">
-            <!-- Temperature (AT) with Thermometer Icon -->
-            <div class="slider-item">
-              <div class="slider-head">
-                <label for="slider-at" class="slider-label">
-                  <svg class="ui-icon icon-temp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
-                    <circle cx="11.5" cy="17.5" r="1.5" fill="currentColor"></circle>
-                  </svg>
-                  <span>Temperature (AT)</span>
-                </label>
-                <span class="val-pill" id="val-at">19.60 °C</span>
+              <div class="sample-metrics">
+                <div>Actual PE: <strong id="sample-actual">—</strong></div>
+                <div>Mamdani Err: <strong id="sample-err-m">—</strong></div>
+                <div>Sugeno Err: <strong id="sample-err-s">—</strong></div>
               </div>
-              <input type="range" id="slider-at" class="range-temp" step="0.1" />
-              <div class="slider-bounds"><span id="min-at"></span><span id="max-at"></span></div>
             </div>
+          </section>
 
-            <!-- Pressure (AP) with Gauge Icon -->
-            <div class="slider-item">
-              <div class="slider-head">
-                <label for="slider-ap" class="slider-label">
-                  <svg class="ui-icon icon-press" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <path d="M12 12l4-4"></path>
-                    <path d="M7 16h10"></path>
-                  </svg>
-                  <span>Pressure (AP)</span>
-                </label>
-                <span class="val-pill" id="val-ap">1013.30 hPa</span>
+          <!-- Ultra-Transparent Sliders Panel -->
+          <section class="hud-glass sliders-console">
+            <div class="sliders-stack">
+              <!-- Temperature (AT) with Thermometer Icon -->
+              <div class="slider-item">
+                <div class="slider-head">
+                  <label for="slider-at" class="slider-label">
+                    <svg class="ui-icon icon-temp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                      <circle cx="11.5" cy="17.5" r="1.5" fill="currentColor"></circle>
+                    </svg>
+                    <span>Temperature (AT)</span>
+                  </label>
+                  <span class="val-pill" id="val-at">19.60 °C</span>
+                </div>
+                <input type="range" id="slider-at" class="range-temp" step="0.1" />
+                <div class="slider-bounds"><span id="min-at"></span><span id="max-at"></span></div>
               </div>
-              <input type="range" id="slider-ap" class="range-press" step="0.1" />
-              <div class="slider-bounds"><span id="min-ap"></span><span id="max-ap"></span></div>
-            </div>
 
-            <!-- Humidity (RH) with Droplet Icon -->
-            <div class="slider-item">
-              <div class="slider-head">
-                <label for="slider-rh" class="slider-label">
-                  <svg class="ui-icon icon-humid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-                  </svg>
-                  <span>Humidity (RH)</span>
-                </label>
-                <span class="val-pill" id="val-rh">73.30 %</span>
+              <!-- Pressure (AP) with Gauge Icon -->
+              <div class="slider-item">
+                <div class="slider-head">
+                  <label for="slider-ap" class="slider-label">
+                    <svg class="ui-icon icon-press" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M12 12l4-4"></path>
+                      <path d="M7 16h10"></path>
+                    </svg>
+                    <span>Pressure (AP)</span>
+                  </label>
+                  <span class="val-pill" id="val-ap">1013.30 hPa</span>
+                </div>
+                <input type="range" id="slider-ap" class="range-press" step="0.1" />
+                <div class="slider-bounds"><span id="min-ap"></span><span id="max-ap"></span></div>
               </div>
-              <input type="range" id="slider-rh" class="range-humid" step="0.1" />
-              <div class="slider-bounds"><span id="min-rh"></span><span id="max-rh"></span></div>
+
+              <!-- Humidity (RH) with Droplet Icon -->
+              <div class="slider-item">
+                <div class="slider-head">
+                  <label for="slider-rh" class="slider-label">
+                    <svg class="ui-icon icon-humid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                    </svg>
+                    <span>Humidity (RH)</span>
+                  </label>
+                  <span class="val-pill" id="val-rh">73.30 %</span>
+                </div>
+                <input type="range" id="slider-rh" class="range-humid" step="0.1" />
+                <div class="slider-bounds"><span id="min-rh"></span><span id="max-rh"></span></div>
+              </div>
             </div>
-          </div>
+          </section>
+        </main>
+      </div>
         </section>
       </main>
 
