@@ -117,7 +117,7 @@
     }
 
     drawHorizontalGrid(ctx, w, pad, toY) {
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.strokeStyle = 'rgba(161, 161, 170, 0.12)';
       ctx.lineWidth = 1;
       [0, 0.5, 1].forEach((mu) => {
         const y = toY(mu);
@@ -191,7 +191,7 @@
         }
       }
 
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = '#a1a1aa';
       ctx.font = '10px sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText(uMin, pad.l, h - 6);
@@ -201,7 +201,7 @@
       ctx.fillText('0.0', pad.l - 4, toY(0) + 3);
     }
 
-    drawDefuzzification(canvas, res) {
+    drawDefuzzification(canvas, res, actualPe = null) {
       const ctx = canvas.getContext('2d');
       const w = canvas.width;
       const h = canvas.height;
@@ -270,7 +270,23 @@
       ctx.textAlign = sx > w * 0.8 ? 'right' : 'left';
       ctx.fillText(`Sugeno: ${res.sugeno.pe.toFixed(2)} MW`, sx + (sx > w * 0.8 ? -6 : 6), pad.t + 28);
 
-      ctx.fillStyle = '#94a3b8';
+      if (actualPe !== null) {
+        const ax = toX(actualPe);
+        ctx.strokeStyle = '#4ade80';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(ax, pad.t);
+        ctx.lineTo(ax, toY(0));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#4ade80';
+        ctx.textAlign = ax > w * 0.8 ? 'right' : 'left';
+        ctx.fillText(`Actual: ${actualPe.toFixed(2)} MW`, ax + (ax > w * 0.8 ? -6 : 6), pad.t + 44);
+      }
+
+      ctx.fillStyle = '#a1a1aa';
       ctx.font = '11px sans-serif';
       ctx.textAlign = 'center';
       for (let pe = Math.ceil(this.peMin / 10) * 10; pe <= this.peMax; pe += 15) {
@@ -327,6 +343,11 @@
         muAt: document.getElementById('mu-at'),
         muAp: document.getElementById('mu-ap'),
         muRh: document.getElementById('mu-rh'),
+        ctxAt: document.getElementById('ctx-at'),
+        ctxAp: document.getElementById('ctx-ap'),
+        ctxRh: document.getElementById('ctx-rh'),
+        ctxMam: document.getElementById('ctx-mam'),
+        ctxSug: document.getElementById('ctx-sug'),
         canvasAt: document.getElementById('canvas-mf-at'),
         canvasAp: document.getElementById('canvas-mf-ap'),
         canvasRh: document.getElementById('canvas-mf-rh'),
@@ -336,6 +357,11 @@
         rulesTbody: document.getElementById('rules-tbody'),
         testCount: document.getElementById('test-count'),
         benchmarkTbody: document.getElementById('benchmark-tbody'),
+        diagRegime: document.getElementById('diag-regime'),
+        diagDomRule: document.getElementById('diag-dom-rule'),
+        diagDelta: document.getElementById('diag-delta'),
+        diagThermo: document.getElementById('diag-thermo'),
+        outActivations: document.getElementById('out-activations'),
       };
     }
 
@@ -376,7 +402,10 @@
       });
 
       this.dom.btnRandomSample.addEventListener('click', () => this.loadNextSample());
-      this.dom.btnClearSample.addEventListener('click', () => this.clearSample());
+      this.dom.btnClearSample.addEventListener('click', () => {
+        this.clearSample();
+        this.update();
+      });
     }
 
     loadNextSample() {
@@ -432,10 +461,80 @@
       this.dom.muAp.textContent = fmtMu(res.memberships.AP);
       this.dom.muRh.textContent = fmtMu(res.memberships.RH);
 
+      if (this.dom.ctxAt) this.dom.ctxAt.textContent = `${at.toFixed(2)} °C`;
+      if (this.dom.ctxAp) this.dom.ctxAp.textContent = `${ap.toFixed(2)} hPa`;
+      if (this.dom.ctxRh) this.dom.ctxRh.textContent = `${rh.toFixed(2)} %`;
+      if (this.dom.ctxMam) this.dom.ctxMam.textContent = `${res.mamdani.pe.toFixed(2)} MW`;
+      if (this.dom.ctxSug) this.dom.ctxSug.textContent = `${res.sugeno.pe.toFixed(2)} MW`;
+
       this.charts.drawInputMF(this.dom.canvasAt, 'AT', at);
       this.charts.drawInputMF(this.dom.canvasAp, 'AP', ap);
       this.charts.drawInputMF(this.dom.canvasRh, 'RH', rh);
-      this.charts.drawDefuzzification(this.dom.canvasDefuzz, res);
+      this.charts.drawDefuzzification(
+        this.dom.canvasDefuzz,
+        res,
+        this.activeSample ? this.activeSample.actualPe : null
+      );
+      this.renderInsights(at, ap, rh, res);
+    }
+
+    renderInsights(at, ap, rh, res) {
+      const avgPe = (res.mamdani.pe + res.sugeno.pe) / 2;
+      const peMin = this.mfConfig.PE.universe[0];
+      const peMax = this.mfConfig.PE.universe[1];
+      const tPe = (avgPe - peMin) / (peMax - peMin);
+
+      if (this.dom.diagRegime) {
+        this.dom.diagRegime.textContent =
+          tPe > 0.68 ? 'High Load' : (tPe > 0.34 ? 'Nominal Load' : 'Low Load');
+      }
+
+      if (this.dom.diagDomRule) {
+        const top = res.activeRules[0];
+        this.dom.diagDomRule.textContent = top
+          ? `#${top.ruleNo} (${top.weight.toFixed(3)}) → ${top.mamdaniTerm}`
+          : '—';
+      }
+
+      if (this.dom.diagDelta) {
+        const diff = res.sugeno.pe - res.mamdani.pe;
+        const pct = ((Math.abs(diff) / Math.max(1, res.mamdani.pe)) * 100).toFixed(2);
+        const higher = diff >= 0 ? 'Sugeno +' : 'Mamdani +';
+        this.dom.diagDelta.textContent = `${Math.abs(diff).toFixed(2)} MW (${higher}${pct}%)`;
+      }
+
+      if (this.dom.diagThermo) {
+        const [atMin, atMax] = this.mfConfig.AT.universe;
+        const tAt = (at - atMin) / (atMax - atMin);
+        this.dom.diagThermo.textContent =
+          tAt > 0.65
+            ? 'High AT reduces air density & output'
+            : tAt < 0.35
+              ? 'Cool AT boosts mass flow & output'
+              : 'Balanced AT · AP & RH fine-tuning';
+      }
+
+      if (this.dom.outActivations) {
+        const terms = this.engine.outputTerms;
+        const alphas = res.mamdani.alpha;
+        const colors = this.charts.outputTermColors;
+        this.dom.outActivations.innerHTML = terms
+          .map((term, i) => {
+            const val = alphas[i] || 0;
+            const pct = Math.round(val * 100);
+            const color = colors[i] || '#a1a1aa';
+            return `
+              <div class="act-row">
+                <span class="act-label">${term}</span>
+                <div class="act-track">
+                  <div class="act-fill" style="width:${pct}%;background:${color};"></div>
+                </div>
+                <span class="act-val">${val.toFixed(2)}</span>
+              </div>
+            `;
+          })
+          .join('');
+      }
     }
 
     renderActiveRules(activeRules) {
