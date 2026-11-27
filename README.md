@@ -1,6 +1,12 @@
-# Fuzzy Logic
+# Fuzzy Logic Power Plant Predictor
 
-This repository primarily hosts a dataset-based comparison of Mamdani and Takagi-Sugeno-Kang fuzzy inference systems for Combined Cycle Power Plant electrical energy output prediction, with the individual assignments included below.
+Predicting Combined Cycle Power Plant energy output using Mamdani and Takagi-Sugeno-Kang fuzzy inference systems, plus the assignments below.
+
+## Interactive Simulator
+
+A browser simulator (`simulation/index.html`) for testing Mamdani and First-Order Sugeno (TSK) inference live across `AT`, `AP`, and `RH` inputs.
+
+![](simulation/screenshot.png)
 
 ## Project Report
 

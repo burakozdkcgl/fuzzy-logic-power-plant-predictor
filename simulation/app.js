@@ -368,7 +368,12 @@
     init() {
       this.initControls();
       this.bindEvents();
-      this.update();
+      const sampleParam = parseInt(new URLSearchParams(window.location.search).get('sample'), 10);
+      if (sampleParam) {
+        this.loadSampleById(sampleParam);
+      } else {
+        this.update();
+      }
     }
 
     setupSlider(slider, minEl, maxEl, col, defaultVal) {
@@ -412,6 +417,19 @@
       const samples = this.data.testSamples;
       const sample = samples[this.sampleCursor % samples.length];
       this.sampleCursor = (this.sampleCursor + 7) % samples.length;
+      this.applySample(sample);
+    }
+
+    loadSampleById(id) {
+      const sample = this.data.testSamples.find((s) => s.id === id);
+      if (sample) {
+        this.applySample(sample);
+      } else {
+        this.update();
+      }
+    }
+
+    applySample(sample) {
       this.activeSample = sample;
 
       this.dom.sliderAt.value = sample.at;
