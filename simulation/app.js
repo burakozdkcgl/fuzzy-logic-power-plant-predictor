@@ -66,9 +66,9 @@
     }
 
     updateSkyAndSun(tAt) {
-      this.skyTop.setAttribute('stop-color', MathUtils.lerpColor('#0a1c36', '#4a1c10', tAt));
-      this.skyMid.setAttribute('stop-color', MathUtils.lerpColor('#173c63', '#9a3412', tAt));
-      this.skyBot.setAttribute('stop-color', MathUtils.lerpColor('#3b6e9c', '#fb923c', tAt));
+      this.skyTop.setAttribute('stop-color', MathUtils.lerpColor('#121316', '#2b1a14', tAt));
+      this.skyMid.setAttribute('stop-color', MathUtils.lerpColor('#22242a', '#572c1b', tAt));
+      this.skyBot.setAttribute('stop-color', MathUtils.lerpColor('#3a3d45', '#8c4727', tAt));
 
       const sunScale = MathUtils.lerp(0.75, 1.35, tAt);
       this.sunDisc.setAttribute('r', (24 * sunScale).toFixed(1));
@@ -185,7 +185,7 @@
           ctx.arc(curX, toY(mu), 4, 0, Math.PI * 2);
           ctx.fillStyle = this.termColors[term];
           ctx.fill();
-          ctx.strokeStyle = '#0f172a';
+          ctx.strokeStyle = '#18181b';
           ctx.lineWidth = 1.5;
           ctx.stroke();
         }

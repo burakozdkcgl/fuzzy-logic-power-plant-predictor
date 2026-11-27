@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -14,9 +14,9 @@
       <svg id="plant-svg" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-label="Animated Combined Cycle Power Plant">
         <defs>
           <linearGradient id="sky-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" id="sky-top" stop-color="#0b2240" />
-            <stop offset="52%" id="sky-mid" stop-color="#1a4978" />
-            <stop offset="100%" id="sky-bot" stop-color="#4884b8" />
+            <stop offset="0%" id="sky-top" stop-color="#121316" />
+            <stop offset="52%" id="sky-mid" stop-color="#22242a" />
+            <stop offset="100%" id="sky-bot" stop-color="#3a3d45" />
           </linearGradient>
 
           <radialGradient id="sun-glow" cx="50%" cy="50%" r="50%">
@@ -26,27 +26,27 @@
           </radialGradient>
 
           <radialGradient id="plant-uplight" cx="50%" cy="100%" r="70%">
-            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
-            <stop offset="55%" stop-color="#0284c7" stop-opacity="0.08" />
-            <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+            <stop offset="0%" stop-color="#a1a1aa" stop-opacity="0.14" />
+            <stop offset="55%" stop-color="#52525b" stop-opacity="0.05" />
+            <stop offset="100%" stop-color="#27272a" stop-opacity="0" />
           </radialGradient>
 
           <linearGradient id="ground-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#162235" />
-            <stop offset="100%" stop-color="#060b14" />
+            <stop offset="0%" stop-color="#18191d" />
+            <stop offset="100%" stop-color="#090a0c" />
           </linearGradient>
 
           <linearGradient id="tower-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#1e293b" />
-            <stop offset="28%" stop-color="#64748b" />
-            <stop offset="58%" stop-color="#475569" />
-            <stop offset="100%" stop-color="#0f172a" />
+            <stop offset="0%" stop-color="#27272a" />
+            <stop offset="28%" stop-color="#71717a" />
+            <stop offset="58%" stop-color="#52525b" />
+            <stop offset="100%" stop-color="#18181b" />
           </linearGradient>
 
           <linearGradient id="building-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#334155" />
-            <stop offset="50%" stop-color="#1e293b" />
-            <stop offset="100%" stop-color="#0f172a" />
+            <stop offset="0%" stop-color="#3f3f46" />
+            <stop offset="50%" stop-color="#27272a" />
+            <stop offset="100%" stop-color="#18181b" />
           </linearGradient>
 
           <linearGradient id="core-glow-orange" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -82,7 +82,7 @@
         </g>
 
         <!-- Wind / Pressure Streamlines (responds to AP) -->
-        <g id="wind-lines" stroke="#e2e8f0" stroke-linecap="round" fill="none" opacity="0.35">
+        <g id="wind-lines" stroke="#e4e4e7" stroke-linecap="round" fill="none" opacity="0.35">
           <path class="wind-path" d="M 40 90 Q 190 75 340 90" stroke-width="2" />
           <path class="wind-path" d="M 240 160 Q 390 145 540 160" stroke-width="1.6" />
           <path class="wind-path" d="M 620 85 Q 770 72 920 85" stroke-width="2" />
@@ -90,7 +90,7 @@
         </g>
 
         <!-- Clouds & Humidity Mist (responds to RH) -->
-        <g id="clouds-group" fill="#f1f5f9" opacity="0.45">
+        <g id="clouds-group" fill="#f4f4f5" opacity="0.45">
           <g class="cloud" transform="translate(100, 78)">
             <ellipse cx="48" cy="24" rx="52" ry="20" />
             <ellipse cx="92" cy="18" rx="42" ry="23" />
@@ -108,18 +108,114 @@
         </g>
 
         <!-- Humidity Haze Overlay -->
-        <rect id="humidity-haze" x="0" y="290" width="1440" height="360" fill="#cbd5e1" opacity="0.08" filter="url(#soft-blur)" />
+        <rect id="humidity-haze" x="0" y="290" width="1440" height="360" fill="#d4d4d8" opacity="0.08" filter="url(#soft-blur)" />
 
-        <!-- Distant Mountain / Ridge Silhouettes -->
-        <path d="M0 645 Q 240 570 470 618 T 940 600 T 1440 626 L 1440 820 L 0 820 Z" fill="#132033" opacity="0.92" />
+        <!-- Distant Background Skyline Across Entire Horizon (Sitting Behind Hill Ridge) -->
+        <g id="distant-hills-city" opacity="0.88">
+          <!-- Far Left & Left Ridge -->
+          <rect x="20" y="516" width="24" height="189" fill="#111215" />
+          <rect x="48" y="494" width="32" height="211" fill="#191b1f" />
+          <rect x="84" y="510" width="28" height="195" fill="#141519" />
+          <rect x="116" y="478" width="36" height="227" fill="#191b1f" />
+          <rect x="156" y="502" width="26" height="203" fill="#111215" />
+          <rect x="186" y="488" width="34" height="217" fill="#16181c" />
+          <rect x="224" y="514" width="28" height="191" fill="#141519" />
+          <rect x="256" y="492" width="32" height="213" fill="#191b1f" />
+          <rect x="292" y="508" width="26" height="197" fill="#111215" />
+          <rect x="322" y="486" width="34" height="219" fill="#16181c" />
+          <rect x="360" y="512" width="28" height="193" fill="#141519" />
+          <rect x="392" y="490" width="36" height="215" fill="#191b1f" />
+          <rect x="432" y="506" width="26" height="199" fill="#111215" />
+          <!-- Directly Behind HRSG & Cooling Towers -->
+          <rect x="502" y="496" width="30" height="209" fill="#141519" />
+          <rect x="536" y="476" width="36" height="229" fill="#191b1f" />
+          <rect x="576" y="504" width="28" height="201" fill="#111215" />
+          <rect x="608" y="486" width="34" height="219" fill="#16181c" />
+          <rect x="646" y="508" width="28" height="197" fill="#141519" />
+          <rect x="678" y="482" width="36" height="223" fill="#191b1f" />
+          <rect x="718" y="500" width="30" height="205" fill="#111215" />
+          <rect x="752" y="478" width="36" height="227" fill="#16181c" />
+          <rect x="792" y="506" width="28" height="199" fill="#141519" />
+          <rect x="824" y="488" width="34" height="217" fill="#191b1f" />
+          <rect x="862" y="510" width="28" height="195" fill="#111215" />
+          <rect x="894" y="486" width="34" height="219" fill="#16181c" />
+          <!-- Right Ridge Behind Steam Turbine & Substation -->
+          <rect x="932" y="506" width="30" height="199" fill="#141519" />
+          <rect x="966" y="478" width="38" height="227" fill="#191b1f" />
+          <rect x="1008" y="504" width="28" height="201" fill="#111215" />
+          <rect x="1040" y="488" width="34" height="217" fill="#16181c" />
+          <rect x="1078" y="512" width="26" height="193" fill="#141519" />
+          <rect x="1108" y="492" width="32" height="213" fill="#191b1f" />
+          <rect x="1144" y="502" width="30" height="203" fill="#141519" />
+          <rect x="1178" y="482" width="36" height="223" fill="#111215" />
+          <rect x="1218" y="508" width="28" height="197" fill="#16181c" />
+          <rect x="1250" y="490" width="34" height="215" fill="#191b1f" />
+          <rect x="1288" y="514" width="26" height="191" fill="#141519" />
+          <rect x="1318" y="494" width="34" height="211" fill="#111215" />
+          <rect x="1356" y="508" width="28" height="197" fill="#16181c" />
+          <rect x="1388" y="488" width="36" height="217" fill="#191b1f" />
+          <!-- Distant Window Lights -->
+          <g fill="#fde047" opacity="0.62">
+            <rect x="56" y="508" width="4" height="5" /><rect x="68" y="508" width="4" height="5" />
+            <rect x="124" y="492" width="4" height="5" /><rect x="138" y="492" width="4" height="5" />
+            <rect x="124" y="508" width="4" height="5" /><rect x="138" y="508" width="4" height="5" />
+            <rect x="194" y="502" width="4" height="5" /><rect x="206" y="502" width="4" height="5" />
+            <rect x="264" y="506" width="4" height="5" /><rect x="276" y="506" width="4" height="5" />
+            <rect x="330" y="500" width="4" height="5" /><rect x="342" y="500" width="4" height="5" />
+            <rect x="400" y="504" width="4" height="5" /><rect x="414" y="504" width="4" height="5" />
+            <rect x="544" y="490" width="4" height="5" /><rect x="558" y="490" width="4" height="5" />
+            <rect x="544" y="506" width="4" height="5" /><rect x="558" y="506" width="4" height="5" />
+            <rect x="686" y="496" width="4" height="5" /><rect x="700" y="496" width="4" height="5" />
+            <rect x="760" y="492" width="4" height="5" /><rect x="774" y="492" width="4" height="5" />
+            <rect x="832" y="502" width="4" height="5" /><rect x="844" y="502" width="4" height="5" />
+            <rect x="974" y="492" width="5" height="5" /><rect x="990" y="492" width="5" height="5" />
+            <rect x="974" y="508" width="5" height="5" /><rect x="990" y="508" width="5" height="5" />
+            <rect x="1048" y="502" width="4" height="5" /><rect x="1060" y="502" width="4" height="5" />
+            <rect x="1116" y="506" width="4" height="5" /><rect x="1128" y="506" width="4" height="5" />
+            <rect x="1186" y="496" width="5" height="5" /><rect x="1200" y="496" width="5" height="5" />
+            <rect x="1186" y="512" width="5" height="5" /><rect x="1200" y="512" width="5" height="5" />
+            <rect x="1258" y="504" width="4" height="5" /><rect x="1270" y="504" width="4" height="5" />
+            <rect x="1326" y="508" width="4" height="5" /><rect x="1338" y="508" width="4" height="5" />
+            <rect x="1396" y="502" width="4" height="5" /><rect x="1410" y="502" width="4" height="5" />
+          </g>
+        </g>
+
+        <!-- Distant Mountain / Ridge Silhouettes (Solid so back buildings clip cleanly to hill curve) -->
+        <path d="M0 645 Q 240 570 470 618 T 940 600 T 1440 626 L 1440 820 L 0 820 Z" fill="#1c1e24" opacity="1" />
+
+        <!-- Mid-Slope Hill Buildings (Explicitly Varied Base Heights on the Hill Slopes) -->
+        <g id="mid-hills-city" opacity="0.9">
+          <rect x="35" y="545" width="26" height="92" fill="#141519" />
+          <rect x="70" y="528" width="32" height="118" fill="#16181c" />
+          <rect x="148" y="535" width="28" height="90" fill="#111215" />
+          <rect x="215" y="520" width="30" height="82" fill="#141519" />
+          <rect x="345" y="532" width="28" height="86" fill="#16181c" />
+          <rect x="445" y="548" width="26" height="96" fill="#111215" />
+          <rect x="520" y="540" width="32" height="112" fill="#141519" />
+          <rect x="885" y="530" width="30" height="88" fill="#16181c" />
+          <rect x="955" y="518" width="34" height="106" fill="#111215" />
+          <rect x="1032" y="538" width="28" height="94" fill="#141519" />
+          <rect x="1125" y="525" width="32" height="116" fill="#16181c" />
+          <rect x="1205" y="542" width="28" height="88" fill="#111215" />
+          <rect x="1275" y="528" width="30" height="110" fill="#141519" />
+          <rect x="1340" y="536" width="28" height="98" fill="#16181c" />
+          <g fill="#fde047" opacity="0.55">
+            <rect x="78" y="540" width="4" height="5" /><rect x="90" y="540" width="4" height="5" />
+            <rect x="223" y="532" width="4" height="5" /><rect x="233" y="532" width="4" height="5" />
+            <rect x="528" y="552" width="4" height="5" /><rect x="540" y="552" width="4" height="5" />
+            <rect x="963" y="530" width="4" height="5" /><rect x="977" y="530" width="4" height="5" />
+            <rect x="1133" y="538" width="4" height="5" /><rect x="1145" y="538" width="4" height="5" />
+            <rect x="1283" y="540" width="4" height="5" /><rect x="1293" y="540" width="4" height="5" />
+          </g>
+        </g>
 
         <!-- Ambient Uplight Glow Behind Plant -->
         <ellipse cx="720" cy="705" rx="680" ry="240" fill="url(#plant-uplight)" />
 
         <!-- Ground Foundation -->
         <rect x="0" y="705" width="1440" height="115" fill="url(#ground-grad)" />
-        <line x1="0" y1="705" x2="1440" y2="705" stroke="#475569" stroke-width="2.5" />
-        <line x1="30" y1="742" x2="1410" y2="742" stroke="#334155" stroke-width="1.5" stroke-dasharray="18 14" opacity="0.55" />
+        <line x1="0" y1="705" x2="1440" y2="705" stroke="#52525b" stroke-width="2.5" />
+        <line x1="30" y1="742" x2="1410" y2="742" stroke="#3f3f46" stroke-width="1.5" stroke-dasharray="18 14" opacity="0.55" />
 
         <!-- Massive Power Plant + Dual City Skylines (grounded at y=705) -->
         <g transform="translate(0, 380)">
@@ -127,10 +223,10 @@
           <g id="city-windows" fill="#fde047">
             <!-- Left City Skyline -->
             <g id="city-left">
-              <rect x="-10" y="180" width="44" height="145" fill="#0f172a" />
-              <rect x="38" y="146" width="52" height="179" fill="#111827" />
-              <rect x="94" y="198" width="40" height="127" fill="#172030" />
-              <rect x="138" y="220" width="34" height="105" fill="#111827" />
+              <rect x="-10" y="180" width="44" height="145" fill="#18181b" />
+              <rect x="38" y="146" width="52" height="179" fill="#18191e" />
+              <rect x="94" y="198" width="40" height="127" fill="#202228" />
+              <rect x="138" y="220" width="34" height="105" fill="#18191e" />
               <!-- Left City Windows -->
               <rect x="4" y="196" width="7" height="7" /><rect x="18" y="196" width="7" height="7" />
               <rect x="4" y="216" width="7" height="7" /><rect x="18" y="216" width="7" height="7" />
@@ -145,10 +241,10 @@
 
             <!-- Right City Skyline -->
             <g id="city-right">
-              <rect x="1256" y="214" width="38" height="111" fill="#172030" />
-              <rect x="1298" y="172" width="48" height="153" fill="#111827" />
-              <rect x="1350" y="202" width="36" height="123" fill="#172030" />
-              <rect x="1390" y="152" width="54" height="173" fill="#0f172a" />
+              <rect x="1256" y="214" width="38" height="111" fill="#202228" />
+              <rect x="1298" y="172" width="48" height="153" fill="#18191e" />
+              <rect x="1350" y="202" width="36" height="123" fill="#202228" />
+              <rect x="1390" y="152" width="54" height="173" fill="#18181b" />
               <!-- Right City Windows -->
               <rect x="1264" y="228" width="7" height="7" /><rect x="1278" y="228" width="7" height="7" />
               <rect x="1264" y="246" width="7" height="7" /><rect x="1278" y="246" width="7" height="7" />
@@ -165,42 +261,42 @@
           <!-- Massive Twin Hyperbolic Cooling Towers Steam Plumes (Centered) -->
           <g id="steam-plume" filter="url(#steam-blur)">
             <g class="steam-cluster-1">
-              <circle class="steam-puff" cx="674" cy="-58" r="42" fill="#f1f5f9" opacity="0.62" />
-              <circle class="steam-puff" cx="694" cy="-112" r="54" fill="#f1f5f9" opacity="0.48" />
-              <circle class="steam-puff" cx="724" cy="-170" r="66" fill="#f1f5f9" opacity="0.34" />
-              <circle class="steam-puff" cx="758" cy="-230" r="78" fill="#f1f5f9" opacity="0.18" />
-              <circle class="steam-puff" cx="792" cy="-288" r="88" fill="#f1f5f9" opacity="0.08" />
+              <circle class="steam-puff" cx="674" cy="-58" r="42" fill="#f4f4f5" opacity="0.62" />
+              <circle class="steam-puff" cx="694" cy="-112" r="54" fill="#f4f4f5" opacity="0.48" />
+              <circle class="steam-puff" cx="724" cy="-170" r="66" fill="#f4f4f5" opacity="0.34" />
+              <circle class="steam-puff" cx="758" cy="-230" r="78" fill="#f4f4f5" opacity="0.18" />
+              <circle class="steam-puff" cx="792" cy="-288" r="88" fill="#f4f4f5" opacity="0.08" />
             </g>
             <g class="steam-cluster-2">
-              <circle class="steam-puff" cx="844" cy="-28" r="36" fill="#f1f5f9" opacity="0.56" />
-              <circle class="steam-puff" cx="864" cy="-78" r="46" fill="#f1f5f9" opacity="0.42" />
-              <circle class="steam-puff" cx="892" cy="-132" r="56" fill="#f1f5f9" opacity="0.26" />
-              <circle class="steam-puff" cx="922" cy="-188" r="66" fill="#f1f5f9" opacity="0.12" />
+              <circle class="steam-puff" cx="844" cy="-28" r="36" fill="#f4f4f5" opacity="0.56" />
+              <circle class="steam-puff" cx="864" cy="-78" r="46" fill="#f4f4f5" opacity="0.42" />
+              <circle class="steam-puff" cx="892" cy="-132" r="56" fill="#f4f4f5" opacity="0.26" />
+              <circle class="steam-puff" cx="922" cy="-188" r="66" fill="#f4f4f5" opacity="0.12" />
             </g>
           </g>
 
           <!-- Exhaust Stack Plume (soft blurred smoke) -->
           <g id="exhaust-plume" filter="url(#steam-blur)">
-            <circle class="exhaust-puff" cx="476" cy="-35" r="17" fill="#cbd5e1" opacity="0.50" />
-            <circle class="exhaust-puff" cx="498" cy="-78" r="24" fill="#cbd5e1" opacity="0.34" />
-            <circle class="exhaust-puff" cx="524" cy="-124" r="31" fill="#cbd5e1" opacity="0.17" />
+            <circle class="exhaust-puff" cx="476" cy="-35" r="17" fill="#d4d4d8" opacity="0.50" />
+            <circle class="exhaust-puff" cx="498" cy="-78" r="24" fill="#d4d4d8" opacity="0.34" />
+            <circle class="exhaust-puff" cx="524" cy="-124" r="31" fill="#d4d4d8" opacity="0.17" />
           </g>
 
           <!-- 1. Gas Turbine Hall -->
           <g id="gas-turbine-unit">
-            <rect x="235" y="142" width="195" height="183" rx="7" fill="url(#building-grad)" stroke="#64748b" stroke-width="2.2" />
+            <rect x="235" y="142" width="195" height="183" rx="7" fill="url(#building-grad)" stroke="#71717a" stroke-width="2.2" />
             <rect x="246" y="152" width="173" height="8" rx="2" fill="url(#core-glow-orange)" />
-            <rect x="262" y="120" width="64" height="22" rx="3" fill="#334155" stroke="#64748b" stroke-width="1.5" />
-            <rect x="348" y="126" width="52" height="16" rx="2" fill="#334155" stroke="#64748b" stroke-width="1.5" />
+            <rect x="262" y="120" width="64" height="22" rx="3" fill="#3f3f46" stroke="#71717a" stroke-width="1.5" />
+            <rect x="348" y="126" width="52" height="16" rx="2" fill="#3f3f46" stroke="#71717a" stroke-width="1.5" />
             <!-- Air Intake Louvers -->
-            <rect x="206" y="178" width="29" height="120" rx="4" fill="#0f172a" stroke="#64748b" stroke-width="2" />
-            <line x1="212" y1="198" x2="229" y2="198" stroke="#94a3b8" stroke-width="2.5" />
-            <line x1="212" y1="218" x2="229" y2="218" stroke="#94a3b8" stroke-width="2.5" />
-            <line x1="212" y1="238" x2="229" y2="238" stroke="#94a3b8" stroke-width="2.5" />
-            <line x1="212" y1="258" x2="229" y2="258" stroke="#94a3b8" stroke-width="2.5" />
-            <line x1="212" y1="278" x2="229" y2="278" stroke="#94a3b8" stroke-width="2.5" />
+            <rect x="206" y="178" width="29" height="120" rx="4" fill="#18181b" stroke="#71717a" stroke-width="2" />
+            <line x1="212" y1="198" x2="229" y2="198" stroke="#a1a1aa" stroke-width="2.5" />
+            <line x1="212" y1="218" x2="229" y2="218" stroke="#a1a1aa" stroke-width="2.5" />
+            <line x1="212" y1="238" x2="229" y2="238" stroke="#a1a1aa" stroke-width="2.5" />
+            <line x1="212" y1="258" x2="229" y2="258" stroke="#a1a1aa" stroke-width="2.5" />
+            <line x1="212" y1="278" x2="229" y2="278" stroke="#a1a1aa" stroke-width="2.5" />
             <!-- Gas Turbine Rotor -->
-            <circle cx="332" cy="238" r="44" fill="#070c17" stroke="#f97316" stroke-width="3.5" filter="url(#neon-glow)" />
+            <circle cx="332" cy="238" r="44" fill="#0c0c0e" stroke="#f97316" stroke-width="3.5" filter="url(#neon-glow)" />
             <g id="gas-rotor" transform="translate(332, 238)">
               <g class="rotor-blades">
                 <path d="M0,-35 L7,-7 L35,0 L7,7 L0,35 L-7,7 L-35,0 L-7,-7 Z" fill="#fb923c" />
@@ -212,11 +308,11 @@
 
           <!-- 2. HRSG & Smokestack -->
           <g id="hrsg-unit">
-            <rect x="430" y="196" width="20" height="72" fill="#334155" stroke="#64748b" stroke-width="1.5" />
-            <rect x="448" y="130" width="130" height="195" rx="6" fill="url(#building-grad)" stroke="#64748b" stroke-width="2.2" />
-            <polygon points="456,130 496,130 486,-16 466,-16" fill="url(#tower-grad)" stroke="#94a3b8" stroke-width="1.8" />
+            <rect x="430" y="196" width="20" height="72" fill="#3f3f46" stroke="#71717a" stroke-width="1.5" />
+            <rect x="448" y="130" width="130" height="195" rx="6" fill="url(#building-grad)" stroke="#71717a" stroke-width="2.2" />
+            <polygon points="456,130 496,130 486,-16 466,-16" fill="url(#tower-grad)" stroke="#a1a1aa" stroke-width="1.8" />
             <rect x="464" y="-2" width="24" height="9" fill="#ef4444" opacity="0.88" />
-            <rect x="463" y="20" width="26" height="9" fill="#f8fafc" opacity="0.72" />
+            <rect x="463" y="20" width="26" height="9" fill="#fafafa" opacity="0.72" />
             <rect x="461" y="-22" width="30" height="7" rx="2" fill="#f97316" />
             <circle cx="476" cy="-28" r="4.5" fill="#ef4444" filter="url(#neon-glow)" />
             <path d="M465 160 H560 M465 190 H560 M465 220 H560 M465 250 H560 M465 280 H560 M465 306 H560" stroke="#fb923c" stroke-width="4" stroke-dasharray="12 6" class="flow-pipe" />
@@ -225,28 +321,28 @@
           <!-- 3. Centered Wide Hyperbolic Cooling Towers -->
           <g id="cooling-tower">
             <!-- Tower 1 (Wide Main) -->
-            <path d="M 594 325 C 626 196, 632 80, 610 -42 L 738 -42 C 716 80, 722 196, 754 325 Z" fill="url(#tower-grad)" stroke="#94a3b8" stroke-width="2.4" />
-            <ellipse cx="674" cy="-42" rx="64" ry="11" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
-            <line x1="622" y1="95" x2="726" y2="95" stroke="#64748b" stroke-width="1.6" opacity="0.65" />
-            <line x1="610" y1="210" x2="738" y2="210" stroke="#64748b" stroke-width="1.6" opacity="0.65" />
+            <path d="M 594 325 C 626 196, 632 80, 610 -42 L 738 -42 C 716 80, 722 196, 754 325 Z" fill="url(#tower-grad)" stroke="#a1a1aa" stroke-width="2.4" />
+            <ellipse cx="674" cy="-42" rx="64" ry="11" fill="#18181b" stroke="#a1a1aa" stroke-width="2" />
+            <line x1="622" y1="95" x2="726" y2="95" stroke="#71717a" stroke-width="1.6" opacity="0.65" />
+            <line x1="610" y1="210" x2="738" y2="210" stroke="#71717a" stroke-width="1.6" opacity="0.65" />
             <circle cx="613" cy="-42" r="3.5" fill="#ef4444" filter="url(#neon-glow)" />
             <circle cx="735" cy="-42" r="3.5" fill="#ef4444" filter="url(#neon-glow)" />
 
             <!-- Tower 2 (Wide Secondary) -->
-            <path d="M 766 325 C 796 208, 802 102, 784 -14 L 904 -14 C 886 102, 892 208, 922 325 Z" fill="url(#tower-grad)" stroke="#94a3b8" stroke-width="2.4" />
-            <ellipse cx="844" cy="-14" rx="60" ry="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
-            <line x1="794" y1="115" x2="894" y2="115" stroke="#64748b" stroke-width="1.6" opacity="0.65" />
-            <line x1="782" y1="220" x2="906" y2="220" stroke="#64748b" stroke-width="1.6" opacity="0.65" />
+            <path d="M 766 325 C 796 208, 802 102, 784 -14 L 904 -14 C 886 102, 892 208, 922 325 Z" fill="url(#tower-grad)" stroke="#a1a1aa" stroke-width="2.4" />
+            <ellipse cx="844" cy="-14" rx="60" ry="10" fill="#18181b" stroke="#a1a1aa" stroke-width="2" />
+            <line x1="794" y1="115" x2="894" y2="115" stroke="#71717a" stroke-width="1.6" opacity="0.65" />
+            <line x1="782" y1="220" x2="906" y2="220" stroke="#71717a" stroke-width="1.6" opacity="0.65" />
           </g>
 
           <!-- Cooling Water Conduit (Cooling Towers -> Steam Turbine) -->
-          <path d="M 914 286 H 940" stroke="#334155" stroke-width="12" fill="none" />
+          <path d="M 914 286 H 940" stroke="#3f3f46" stroke-width="12" fill="none" />
           <path d="M 914 286 H 940" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="8 6" fill="none" class="flow-pipe" />
 
           <!-- 4. Steam Turbine & Generator Hall (Right side of Plant, next to Substation) -->
           <g id="steam-turbine-unit">
-            <rect x="940" y="158" width="136" height="167" rx="6" fill="url(#building-grad)" stroke="#64748b" stroke-width="2.2" />
-            <circle cx="990" cy="240" r="33" fill="#070c17" stroke="#38bdf8" stroke-width="3.2" filter="url(#neon-glow)" />
+            <rect x="940" y="158" width="136" height="167" rx="6" fill="url(#building-grad)" stroke="#71717a" stroke-width="2.2" />
+            <circle cx="990" cy="240" r="33" fill="#0c0c0e" stroke="#38bdf8" stroke-width="3.2" filter="url(#neon-glow)" />
             <g id="steam-rotor" transform="translate(990, 240)">
               <g class="rotor-blades">
                 <path d="M0,-26 L5,-5 L26,0 L5,5 L0,26 L-5,5 L-26,0 L-5,-5 Z" fill="#38bdf8" />
@@ -254,33 +350,33 @@
               </g>
             </g>
             <!-- Generator Exciter -->
-            <rect x="1032" y="212" width="32" height="56" rx="4" fill="#0f172a" stroke="#22c55e" stroke-width="2" />
+            <rect x="1032" y="212" width="32" height="56" rx="4" fill="#18181b" stroke="#22c55e" stroke-width="2" />
             <circle id="gen-led" cx="1048" cy="240" r="7.5" fill="#22c55e" filter="url(#neon-glow)" />
           </g>
 
           <!-- Clean High-Voltage Busbar (Generator -> Substation) -->
-          <path d="M 1064 240 H 1084 V 272 H 1102" fill="none" stroke="#64748b" stroke-width="6" stroke-linejoin="round" />
+          <path d="M 1064 240 H 1084 V 272 H 1102" fill="none" stroke="#71717a" stroke-width="6" stroke-linejoin="round" />
           <path d="M 1064 240 H 1084 V 272 H 1102" fill="none" stroke="#facc15" stroke-width="2.2" stroke-dasharray="8 10" stroke-linejoin="round" class="power-pulse" filter="url(#neon-glow)" />
 
           <!-- 5. Substation & Transmission Pylons -->
           <g id="grid-lines">
             <!-- Step-Up Transformer / Substation -->
-            <rect x="1102" y="256" width="58" height="69" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="2" />
-            <line x1="1110" y1="268" x2="1110" y2="314" stroke="#475569" stroke-width="2.5" />
-            <line x1="1118" y1="268" x2="1118" y2="314" stroke="#475569" stroke-width="2.5" />
-            <line x1="1144" y1="268" x2="1144" y2="314" stroke="#475569" stroke-width="2.5" />
-            <line x1="1152" y1="268" x2="1152" y2="314" stroke="#475569" stroke-width="2.5" />
-            <rect x="1125" y="274" width="12" height="16" rx="2" fill="#0f172a" stroke="#22c55e" stroke-width="1.5" />
+            <rect x="1102" y="256" width="58" height="69" rx="4" fill="#27272a" stroke="#71717a" stroke-width="2" />
+            <line x1="1110" y1="268" x2="1110" y2="314" stroke="#52525b" stroke-width="2.5" />
+            <line x1="1118" y1="268" x2="1118" y2="314" stroke="#52525b" stroke-width="2.5" />
+            <line x1="1144" y1="268" x2="1144" y2="314" stroke="#52525b" stroke-width="2.5" />
+            <line x1="1152" y1="268" x2="1152" y2="314" stroke="#52525b" stroke-width="2.5" />
+            <rect x="1125" y="274" width="12" height="16" rx="2" fill="#18181b" stroke="#22c55e" stroke-width="1.5" />
             <circle cx="1131" cy="282" r="3" fill="#22c55e" filter="url(#neon-glow)" />
-            <line x1="1118" y1="256" x2="1118" y2="232" stroke="#94a3b8" stroke-width="3" />
-            <line x1="1144" y1="256" x2="1144" y2="232" stroke="#94a3b8" stroke-width="3" />
-            <line x1="1113" y1="244" x2="1123" y2="244" stroke="#64748b" stroke-width="2" />
-            <line x1="1139" y1="244" x2="1149" y2="244" stroke="#64748b" stroke-width="2" />
+            <line x1="1118" y1="256" x2="1118" y2="232" stroke="#a1a1aa" stroke-width="3" />
+            <line x1="1144" y1="256" x2="1144" y2="232" stroke="#a1a1aa" stroke-width="3" />
+            <line x1="1113" y1="244" x2="1123" y2="244" stroke="#71717a" stroke-width="2" />
+            <line x1="1139" y1="244" x2="1149" y2="244" stroke="#71717a" stroke-width="2" />
             <circle cx="1118" cy="232" r="3" fill="#facc15" />
             <circle cx="1144" cy="232" r="3" fill="#facc15" />
 
             <!-- Right Pylon -->
-            <g stroke="#94a3b8" stroke-width="2.4" fill="none">
+            <g stroke="#a1a1aa" stroke-width="2.4" fill="none">
               <path d="M 1184 325 L 1204 140 L 1224 325 M 1191 200 H 1217 M 1187 248 H 1221" />
               <line x1="1172" y1="168" x2="1236" y2="168" />
               <circle cx="1176" cy="168" r="2.8" fill="#facc15" stroke="none" />
@@ -288,7 +384,7 @@
             </g>
 
             <!-- Left Pylon (Powering Left City) -->
-            <g stroke="#94a3b8" stroke-width="2.2" fill="none">
+            <g stroke="#a1a1aa" stroke-width="2.2" fill="none">
               <path d="M 172 325 L 188 165 L 204 325 M 177 215 H 199 M 174 256 H 202" />
               <line x1="162" y1="188" x2="214" y2="188" />
               <circle cx="165" cy="188" r="2.5" fill="#facc15" stroke="none" />
@@ -296,15 +392,15 @@
             </g>
 
             <!-- Right Transmission Lines -->
-            <path d="M 1118 232 Q 1144 188 1176 168" stroke="#94a3b8" stroke-width="1.8" fill="none" />
-            <path d="M 1144 232 Q 1186 196 1232 168" stroke="#94a3b8" stroke-width="1.8" fill="none" />
-            <path d="M 1232 168 Q 1268 188 1298 182" stroke="#94a3b8" stroke-width="2" fill="none" />
+            <path d="M 1118 232 Q 1144 188 1176 168" stroke="#a1a1aa" stroke-width="1.8" fill="none" />
+            <path d="M 1144 232 Q 1186 196 1232 168" stroke="#a1a1aa" stroke-width="1.8" fill="none" />
+            <path d="M 1232 168 Q 1268 188 1298 182" stroke="#a1a1aa" stroke-width="2" fill="none" />
             <path d="M 1118 232 Q 1144 188 1176 168" stroke="#facc15" stroke-width="2.6" stroke-dasharray="10 16" fill="none" class="power-pulse" filter="url(#neon-glow)" />
             <path d="M 1232 168 Q 1268 188 1298 182" stroke="#facc15" stroke-width="2.8" stroke-dasharray="10 16" fill="none" class="power-pulse" filter="url(#neon-glow)" />
 
             <!-- Left Transmission Pulse -->
-            <path d="M 235 170 Q 222 184 211 188" stroke="#94a3b8" stroke-width="1.8" fill="none" />
-            <path d="M 165 188 Q 128 198 90 192" stroke="#94a3b8" stroke-width="1.8" fill="none" />
+            <path d="M 235 170 Q 222 184 211 188" stroke="#a1a1aa" stroke-width="1.8" fill="none" />
+            <path d="M 165 188 Q 128 198 90 192" stroke="#a1a1aa" stroke-width="1.8" fill="none" />
             <path d="M 235 170 Q 222 184 211 188" stroke="#facc15" stroke-width="2.6" stroke-dasharray="10 16" fill="none" class="power-pulse" filter="url(#neon-glow)" />
             <path d="M 165 188 Q 128 198 90 192" stroke="#facc15" stroke-width="2.6" stroke-dasharray="10 16" fill="none" class="power-pulse" filter="url(#neon-glow)" />
           </g>
