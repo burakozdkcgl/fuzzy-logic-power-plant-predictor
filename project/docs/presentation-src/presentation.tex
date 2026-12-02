@@ -172,10 +172,10 @@
     \begin{column}{0.49\textwidth}
       \begin{tcolorbox}[card, title={Problem Definition \& Motivation}]
         \footnotesize
-        \begin{itemize}\setlength\itemsep{5pt}
-          \item \textbf{Thermodynamic Coupling:} Combined Cycle Power Plant (CCPP) net electrical output ($PE$) depends non-linearly on ambient conditions ($AT$, $AP$, $RH$) affecting air density and turbine mass flow.
-          \item \textbf{Operational Need:} Accurate, fast $PE$ forecasting supports grid dispatch, reserve scheduling, and operator decision-making.
-          \item \textbf{Fuzzy Logic Advantage:} Handles continuous sensor uncertainty and provides interpretable rule-based reasoning without black-box opacity.
+        \begin{itemize}\setlength\itemsep{6pt}
+          \item \textbf{Problem:} Predict a power plant's electrical energy output ($PE$) using three weather inputs: temperature ($AT$), pressure ($AP$), and humidity ($RH$).
+          \item \textbf{Why It Matters:} Output changes non-linearly with the weather. Fast and accurate forecasts help operators plan daily power supply.
+          \item \textbf{Why Fuzzy Logic:} Unlike black-box models, fuzzy systems handle noisy sensor data using clear, human-readable rules.
         \end{itemize}
       \end{tcolorbox}
     \end{column}
@@ -183,17 +183,17 @@
       \begin{tcolorbox}[greencard, title={Core Project Objectives}]
         \footnotesize
         \begin{enumerate}\setlength\itemsep{6pt}
-          \item Design a \textbf{27-rule Mamdani FIS} and a \textbf{27-rule 1st-order Sugeno FIS} under identical conditions.
-          \item Enforce \textbf{strict zero data leakage} (70/30 split, \texttt{random\_state=42}).
-          \item Benchmark accuracy, surface smoothness, interpretability, and inference speed.
+          \item Build a \textbf{Mamdani} and a \textbf{Sugeno} fuzzy system using the same 27 rules.
+          \item Split the data fairly (\textbf{70\% train / 30\% test}) so test data is never seen during training.
+          \item Compare both systems on \textbf{accuracy}, \textbf{smoothness}, \textbf{interpretability}, and \textbf{speed}.
         \end{enumerate}
       \end{tcolorbox}
       \vspace{6pt}
-      \begin{tcolorbox}[accentcard, title={Dual-Engine Evaluation Scope}]
+      \begin{tcolorbox}[accentcard, title={Fair Comparison Setup}]
         \footnotesize
-        \begin{itemize}\setlength\itemsep{3pt}
-          \item \textbf{Shared Antecedents:} Identical 3-term input MFs across 27 rules.
-          \item \textbf{Primary Metrics:} MAE, RMSE, $R^2$, and per-sample inference latency.
+        \begin{itemize}\setlength\itemsep{4pt}
+          \item \textbf{Same Inputs:} Both models share the exact same 3-term input sets and 27 rules.
+          \item \textbf{Metrics:} MAE, RMSE, $R^2$, and average prediction time per sample.
         \end{itemize}
       \end{tcolorbox}
     \end{column}
@@ -212,28 +212,28 @@
         \scriptsize
         \begin{tabularx}{\linewidth}{C{0.65cm} X C{0.9cm} C{1.85cm} C{1.45cm}}
           \rowcolor{headerbg}
-          \textcolor{white}{\textbf{Var}} & \textcolor{white}{\textbf{Physical Meaning}} & \textcolor{white}{\textbf{Unit}} & \textcolor{white}{\textbf{Train Range}} & \textcolor{white}{\textbf{Role}} \\
-          $AT$ & Ambient Temp. & $^\circ$C & $[1.81, 37.11]$ & \textcolor{success}{\textbf{Input 1}} \\
+          \textcolor{white}{\textbf{Var}} & \textcolor{white}{\textbf{Description}} & \textcolor{white}{\textbf{Unit}} & \textcolor{white}{\textbf{Train Range}} & \textcolor{white}{\textbf{Role}} \\
+          $AT$ & Temperature & $^\circ$C & $[1.81, 37.11]$ & \textcolor{success}{\textbf{Input 1}} \\
           \rowcolor{rowalt}
-          $AP$ & Ambient Pressure & hPa & $[992.89, 1033.30]$ & \textcolor{success}{\textbf{Input 2}} \\
-          $RH$ & Relative Humidity & \% & $[26.30, 100.16]$ & \textcolor{success}{\textbf{Input 3}} \\
+          $AP$ & Air Pressure & hPa & $[992.89, 1033.30]$ & \textcolor{success}{\textbf{Input 2}} \\
+          $RH$ & Humidity & \% & $[26.30, 100.16]$ & \textcolor{success}{\textbf{Input 3}} \\
           \rowcolor{rowalt}
-          $V$  & Exhaust Vacuum & cm Hg & $[25.36, 81.56]$ & \textcolor{accent}{Omitted} \\
-          $PE$ & Net Output & MW & $[420.26, 495.76]$ & \textbf{Target} \\
+          $V$  & Exhaust Vacuum & cm Hg & $[25.36, 81.56]$ & \textcolor{accent}{Not Used} \\
+          $PE$ & Power Output & MW & $[420.26, 495.76]$ & \textbf{Target} \\
         \end{tabularx}
       \end{tcolorbox}
       \vspace{2pt}
-      \begin{tcolorbox}[accentcard, title={Physical Correlations (Training Set, $N=6,668$)}]
+      \begin{tcolorbox}[accentcard, title={How Inputs Affect Output (Train Set, $N=6,668$)}]
         \scriptsize
-        \begin{itemize}\setlength\itemsep{1.5pt}
-          \item \textbf{$AT \leftrightarrow PE$ ($r = -0.948$):} Dominant negative effect; warmer air lowers density and gas turbine mass flow.
-          \item \textbf{$AP \leftrightarrow PE$ ($r = +0.516$):} Higher barometric pressure increases air density and output.
-          \item \textbf{$RH \leftrightarrow PE$ ($r = +0.387$):} Moderate positive effect on moist-air heat capacity and condenser cooling.
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item \textbf{$AT \leftrightarrow PE$ ($r = -0.948$):} Strong negative link — hotter weather lowers air density and reduces power output.
+          \item \textbf{$AP \leftrightarrow PE$ ($r = +0.516$):} Positive link — higher air pressure increases air density and boosts output.
+          \item \textbf{$RH \leftrightarrow PE$ ($r = +0.387$):} Moderate positive link — higher humidity helps cooling and slightly raises output.
         \end{itemize}
       \end{tcolorbox}
     \end{column}
     \begin{column}{0.40\textwidth}
-      \begin{tcolorbox}[card, title={Pearson Correlation Matrix}]
+      \begin{tcolorbox}[card, title={Correlation Heatmap}]
         \centering
         \includegraphics[width=\linewidth, height=4.2cm, keepaspectratio]{correlation_heatmap.png}
       \end{tcolorbox}
