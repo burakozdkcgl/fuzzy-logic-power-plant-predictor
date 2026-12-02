@@ -1,0 +1,111 @@
+\ProvidesPackage{theme_fuzzy}[2026/12/02 Minimalist Academic Fuzzy Logic Beamer Theme]
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Typography: Inter for body, Montserrat SemiBold for headings
+\usepackage[sfdefault]{inter}
+\usepackage{montserrat}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shadings,calc}
+\tcbuselibrary{skins}
+
+% Heading font helper (Montserrat SemiBold)
+\newcommand{\headingfont}{\fontfamily{Montserrat-TLF}\fontseries{sb}\selectfont}
+
+% =========================================================================
+% COLOR PALETTE (60% Off-White / 30% Navy / 10% Turquoise & Amber)
+% =========================================================================
+\definecolor{navy}{HTML}{14243D}      % Primary (30%)
+\definecolor{turq}{HTML}{087F8C}      % Secondary
+\definecolor{turqdark}{HTML}{065F69}  % WCAG AA dark turquoise for text on light bg
+\definecolor{lturq}{HTML}{69C9C5}     % Supporting light turquoise
+\definecolor{bglight}{HTML}{F5F7FA}   % Off-white background (60%)
+\definecolor{amber}{HTML}{E9A23B}     % Accent (10%)
+\definecolor{amberdark}{HTML}{9A6210} % High-contrast amber for text on light bg
+\definecolor{slate}{HTML}{475569}     % Muted secondary text (WCAG AA on #F5F7FA)
+\definecolor{border}{HTML}{D8E1EC}    % Subtle card border
+\definecolor{rowalt}{HTML}{F1F5F9}    % Subtle alternating table row
+
+% =========================================================================
+% BEAMER CORE STYLING (16:9, Minimalist, Zero Clutter)
+% =========================================================================
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=8mm, text margin right=8mm}
+
+\setbeamercolor{background canvas}{bg=bglight}
+\setbeamercolor{normal text}{fg=navy, bg=bglight}
+\setbeamercolor{frametitle}{fg=navy, bg=bglight}
+\setbeamercolor{item}{fg=turq}
+\setbeamercolor{subitem}{fg=slate}
+
+\setbeamerfont{frametitle}{size=\Large}
+\setbeamertemplate{itemize item}{\color{turq}\scriptsize$\blacktriangleright$}
+\setbeamertemplate{enumerate item}{\color{turq}\bfseries\insertenumlabel.}
+
+% Minimalist Frame Title (Navy Montserrat SemiBold + Turquoise/Amber rule)
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth, ht=0.88cm, dp=0.16cm, leftskip=8mm, rightskip=8mm]{frametitle}%
+    {\headingfont\fontsize{16}{20}\selectfont\color{navy}\insertframetitle}%
+  \end{beamercolorbox}%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth, ht=2pt, dp=0pt, leftskip=8mm, rightskip=8mm]{frametitle}%
+    {\color{turq}\rule{2.2cm}{1.8pt}}%
+    {\color{amber}\rule{0.7cm}{1.8pt}}%
+    {\color{border}\rule{\dimexpr\paperwidth-16mm-2.9cm\relax}{0.6pt}}%
+  \end{beamercolorbox}%
+  \vspace{2pt}%
+}
+
+% Minimalist Footer (Consistent 1 / 9 .. 9 / 9)
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth, ht=0.48cm, dp=0.14cm, leftskip=8mm, rightskip=8mm]{footline}%
+    {\color{border}\hrule height 0.5pt}\vspace{2.5pt}%
+    {\scriptsize\sffamily\color{slate}\hfill\textbf{\color{navy}\insertframenumber\ / \inserttotalframenumber}}%
+  \end{beamercolorbox}%
+}
+
+% =========================================================================
+% REUSABLE MINIMALIST CARD COMPONENTS (No Heavy Shadows)
+% =========================================================================
+\tcbset{
+  cardbase/.style={
+    enhanced,
+    colback=white,
+    colframe=border,
+    arc=2pt,
+    boxrule=0.6pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt, boxsep=1pt,
+    fonttitle=\headingfont\small\color{navy},
+    coltitle=navy,
+    colbacktitle=white,
+    attach title to upper,
+    after title={\par\vspace{2pt}{\color{border}\hrule height 0.5pt}\vspace{3pt}},
+  },
+  navycard/.style={
+    cardbase,
+    borderline north={2pt}{0pt}{navy}
+  },
+  turqcard/.style={
+    cardbase,
+    borderline north={2pt}{0pt}{turq}
+  },
+  ambercard/.style={
+    cardbase,
+    borderline north={2pt}{0pt}{amber}
+  }
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}

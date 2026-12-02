@@ -1,157 +1,98 @@
 \documentclass[aspectratio=169,10pt]{beamer}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{colortbl}
-\usepackage{graphicx}
-\usepackage{tcolorbox}
-\usepackage{tikz}
+\usepackage{theme_fuzzy}
 
-\tcbuselibrary{skins}
-
-% Paths for figures
-\graphicspath{{../../figures/}{../figures/}{figures/}}
-
-% =========================================================================
-% COLOR PALETTE — Matching Report Charcoal, Slate & Amber Theme
-% =========================================================================
-\definecolor{primary}{RGB}{35, 39, 47}        % Dark Charcoal / Graphite
-\definecolor{secondary}{RGB}{75, 85, 99}       % Muted Slate Gray
-\definecolor{accent}{RGB}{185, 85, 25}         % Burnt Amber / Rust Accent
-\definecolor{success}{RGB}{20, 85, 50}         % Deep Forest / Dark Green
-\definecolor{lightbg}{RGB}{247, 248, 250}      % Clean Minimal Light Gray
-\definecolor{rowalt}{RGB}{242, 244, 247}       % Table row alt color
-\definecolor{headerbg}{RGB}{35, 39, 47}        % Table header
-\definecolor{warnbg}{RGB}{254, 249, 242}       % Warm light amber
-\definecolor{infobg}{RGB}{245, 246, 249}       % Cool light slate
-\definecolor{greenbg}{RGB}{236, 247, 241}      % Soft green tint
-
-% =========================================================================
-% BEAMER THEME & STYLING
-% =========================================================================
-\usetheme{default}
-\usecolortheme{default}
-\setbeamertemplate{navigation symbols}{}
-\setbeamersize{text margin left=7mm, text margin right=7mm}
-
-\setbeamercolor{normal text}{fg=primary, bg=white}
-\setbeamercolor{frametitle}{fg=white, bg=primary}
-\setbeamercolor{title}{fg=primary}
-\setbeamercolor{subtitle}{fg=secondary}
-\setbeamercolor{item}{fg=accent}
-\setbeamercolor{subitem}{fg=secondary}
-\setbeamerfont{frametitle}{series=\bfseries\sffamily, size=\large}
-\setbeamerfont{block title}{series=\bfseries\sffamily, size=\small}
-
-% Custom Frame Title Bar
-\setbeamertemplate{frametitle}{%
-  \nointerlineskip%
-  \begin{beamercolorbox}[wd=\paperwidth, ht=0.88cm, dp=0.20cm, leftskip=7mm, rightskip=7mm]{frametitle}%
-    \usebeamerfont{frametitle}\insertframetitle%
-    \hfill%
-    {\footnotesize\sffamily\color{white!75}\insertframesubtitle}%
-  \end{beamercolorbox}%
-  \nointerlineskip%
-  {\color{accent}\hrule height 1.5pt}%
-}
-
-% Custom Footer
-\setbeamertemplate{footline}{%
-  \begin{beamercolorbox}[wd=\paperwidth, ht=0.46cm, dp=0.14cm, leftskip=7mm, rightskip=7mm]{footline}%
-    {\color{primary!20}\hrule height 0.4pt}\vspace{2pt}%
-    {\scriptsize\sffamily\color{secondary}%
-      \hfill%
-      \textbf{\color{primary}\insertframenumber\ / \inserttotalframenumber}%
-    }%
-  \end{beamercolorbox}%
-}
-
-% Custom Card Boxes (Compact for 16:9 fit)
-\tcbset{
-  card/.style={
-    enhanced, colback=infobg, colframe=primary!60,
-    arc=1.5pt, boxrule=0.65pt,
-    left=5pt, right=5pt, top=3pt, bottom=3pt, boxsep=1.5pt,
-    fonttitle=\sffamily\bfseries\footnotesize\color{white},
-    coltitle=white, colbacktitle=primary,
-    toptitle=2pt, bottomtitle=2pt
-  },
-  accentcard/.style={
-    enhanced, colback=warnbg, colframe=accent!80,
-    arc=1.5pt, boxrule=0.65pt,
-    left=5pt, right=5pt, top=3pt, bottom=3pt, boxsep=1.5pt,
-    fonttitle=\sffamily\bfseries\footnotesize\color{white},
-    coltitle=white, colbacktitle=accent,
-    toptitle=2pt, bottomtitle=2pt
-  },
-  greencard/.style={
-    enhanced, colback=greenbg, colframe=success!80,
-    arc=1.5pt, boxrule=0.65pt,
-    left=5pt, right=5pt, top=3pt, bottom=3pt, boxsep=1.5pt,
-    fonttitle=\sffamily\bfseries\footnotesize\color{white},
-    coltitle=white, colbacktitle=success,
-    toptitle=2pt, bottomtitle=2pt
-  }
-}
-
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
-\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+% Prefer palette-matched presentation figures first, fallback to project/figures
+\graphicspath{{figures/}{../../figures/}{../figures/}}
 
 \begin{document}
 
 % =========================================================================
-% SLIDE 1: TITLE AND TEAM MEMBERS
+% SLIDE 1: COVER SLIDE (Navy -> Dark Turquoise Gradient + Fuzzy Curves)
 % =========================================================================
 {
 \setbeamertemplate{frametitle}{}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth, ht=0.48cm, dp=0.14cm, leftskip=8mm, rightskip=8mm]{footline}%
+    {\scriptsize\sffamily\color{lturq!75}\hfill\textbf{\color{white}1 / 9}}%
+  \end{beamercolorbox}%
+}
 \begin{frame}[t]
   \begin{tikzpicture}[remember picture, overlay]
-    \fill[primary] (current page.north west) rectangle ([yshift=-1.30cm]current page.north east);
-    \fill[accent] ([yshift=-1.30cm]current page.north west) rectangle ([yshift=-1.40cm]current page.north east);
-    \node[anchor=west, inner sep=0pt] at ([xshift=7mm, yshift=-0.44cm]current page.north west)
-      {\small\sffamily\bfseries\color{white} ESKİŞEHİR TECHNICAL UNIVERSITY};
-    \node[anchor=west, inner sep=0pt] at ([xshift=7mm, yshift=-0.92cm]current page.north west)
+    % Smooth Navy (#14243D) -> Dark Turquoise (#087F8C) Gradient
+    \shade[left color=navy, right color=turq!75!navy]
+      (current page.south west) rectangle (current page.north east);
+
+    % Subtle abstract fuzzy membership curves & geometric grading lines
+    \begin{scope}[shift={(current page.south east)}, opacity=0.16]
+      \fill[lturq] (-15.5,0) .. controls (-12.5,0) and (-11.0,2.6) .. (-8.5,2.6)
+                   .. controls (-6.0,2.6) and (-4.5,0) .. (-1.5,0) -- cycle;
+      \fill[lturq!60!white] (-10.0,0) .. controls (-7.5,0) and (-6.2,3.4) .. (-4.0,3.4)
+                            .. controls (-1.8,3.4) and (-0.8,0) .. (0.2,0) -- cycle;
+    \end{scope}
+    \draw[lturq, opacity=0.35, line width=1.1pt]
+      ([xshift=-15.5cm]current page.south east) .. controls ([xshift=-12.5cm]current page.south east) and ([xshift=-11.0cm, yshift=2.6cm]current page.south east) .. ([xshift=-8.5cm, yshift=2.6cm]current page.south east)
+      .. controls ([xshift=-6.0cm, yshift=2.6cm]current page.south east) and ([xshift=-4.5cm]current page.south east) .. ([xshift=-1.5cm]current page.south east);
+    \draw[amber, opacity=0.55, line width=1.2pt, dashed]
+      ([xshift=-10.2cm]current page.south east) .. controls ([xshift=-7.6cm]current page.south east) and ([xshift=-6.2cm, yshift=3.4cm]current page.south east) .. ([xshift=-4.0cm, yshift=3.4cm]current page.south east)
+      .. controls ([xshift=-1.8cm, yshift=3.4cm]current page.south east) and ([xshift=-0.8cm]current page.south east) .. ([xshift=0.2cm]current page.south east);
+
+    % Top University & Course Header
+    \node[anchor=west, inner sep=0pt] at ([xshift=8mm, yshift=-0.75cm]current page.north west)
+      {\headingfont\small\color{lturq} ESKİŞEHİR TECHNICAL UNIVERSITY};
+    \node[anchor=west, inner sep=0pt] at ([xshift=8mm, yshift=-1.18cm]current page.north west)
       {\footnotesize\sffamily\color{white!80} BİM466 Fuzzy Logic};
+    \draw[amber, line width=1.6pt] ([xshift=8mm, yshift=-1.45cm]current page.north west) -- ([xshift=3.2cm, yshift=-1.45cm]current page.north west);
   \end{tikzpicture}
 
-  \vspace*{1.60cm}
-  \begin{center}
-    {\fontsize{18}{22}\selectfont\bfseries\sffamily\color{primary}%
-      Dataset-Based Comparison of Mamdani and\\[3pt]
-      Takagi--Sugeno--Kang Fuzzy Inference Systems}\\[6pt]
-    {\normalsize\sffamily\color{secondary}%
-      for \textbf{\color{accent}Combined Cycle Power Plant} Electrical Energy Output Prediction}
-  \end{center}
+  \vspace*{1.20cm}
+  {\headingfont\fontsize{18}{22}\selectfont\color{white}%
+    Dataset-Based Comparison of Mamdani and\\
+    Takagi--Sugeno--Kang Fuzzy Inference Systems}\\[5pt]
+  {\normalsize\sffamily\color{white!90}%
+    for \textbf{\color{amber}Combined Cycle Power Plant} Electrical Energy Output Prediction}
 
-  \vspace{0.40cm}
+  \vspace{0.30cm}
   \begin{columns}[T, onlytextwidth]
-    \begin{column}{0.47\textwidth}
-      \begin{tcolorbox}[card, title={Group 6 — Team Members}]
-        \renewcommand{\arraystretch}{1.28}
-        \footnotesize
-        \begin{tabularx}{\linewidth}{X C{2.6cm}}
-          \rowcolor{headerbg}
-          \textcolor{white}{\textbf{Student Name}} & \textcolor{white}{\textbf{Student ID}} \\
-          \textbf{Student One}   & \texttt{152120211001} \\
-          \rowcolor{rowalt}
-          \textbf{Student Two}   & \texttt{152120211002} \\
-          \textbf{Student Three} & \texttt{152120211003} \\
+    \begin{column}{0.46\textwidth}
+      \begin{tcolorbox}[
+        enhanced, equal height group=covercards,
+        colback=navy!85!black, colframe=lturq!55,
+        colupper=white,
+        arc=2pt, boxrule=0.7pt, opacityback=0.88,
+        left=8pt, right=8pt, top=5pt, bottom=5pt,
+        fonttitle=\headingfont\footnotesize\color{lturq},
+        title={Group 6 — Team Members},
+        colbacktitle=navy!85!black, attach title to upper,
+        after title={\par\vspace{3pt}{\color{lturq!35}\hrule height 0.5pt}\vspace{4pt}}
+      ]
+        \renewcommand{\arraystretch}{1.25}
+        \footnotesize\color{white}
+        \begin{tabularx}{\linewidth}{X R{2.4cm}}
+          \textbf{Student One}   & \texttt{\color{lturq}152120211001} \\
+          \textbf{Student Two}   & \texttt{\color{lturq}152120211002} \\
+          \textbf{Student Three} & \texttt{\color{lturq}152120211003} \\
         \end{tabularx}
       \end{tcolorbox}
     \end{column}
-    \begin{column}{0.50\textwidth}
-      \begin{tcolorbox}[accentcard, title={Selected Topic \& Dataset (Topic 13)}]
-        \footnotesize
-        \begin{itemize}\setlength\itemsep{2.5pt}
-          \item \textbf{Dataset:} UCI Combined Cycle Power Plant
-          \item \textbf{Size:} 9,568 raw $\rightarrow$ 9,527 unique hourly records
-          \item \textbf{Inputs (3):} $AT$ ($^\circ$C), $AP$ (hPa), $RH$ (\%)
-          \item \textbf{Target (1):} Net Electrical Output $PE$ (MW)
+    \begin{column}{0.51\textwidth}
+      \begin{tcolorbox}[
+        enhanced, equal height group=covercards,
+        colback=navy!85!black, colframe=amber!65,
+        colupper=white,
+        arc=2pt, boxrule=0.7pt, opacityback=0.88,
+        left=8pt, right=8pt, top=5pt, bottom=5pt,
+        fonttitle=\headingfont\footnotesize\color{amber},
+        title={Selected Topic \& Dataset (Topic 13)},
+        colbacktitle=navy!85!black, attach title to upper,
+        after title={\par\vspace{3pt}{\color{amber!35}\hrule height 0.5pt}\vspace{4pt}}
+      ]
+        \footnotesize\color{white}
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item[\color{amber}\scriptsize$\blacktriangleright$] \color{white}\textbf{Dataset:} UCI Combined Cycle Power Plant
+          \item[\color{amber}\scriptsize$\blacktriangleright$] \color{white}\textbf{Size:} 9,568 raw $\rightarrow$ 9,527 unique records
+          \item[\color{amber}\scriptsize$\blacktriangleright$] \color{white}\textbf{Inputs (3):} $AT$ ($^\circ$C), $AP$ (hPa), $RH$ (\%)
+          \item[\color{amber}\scriptsize$\blacktriangleright$] \color{white}\textbf{Target (1):} Net Output $PE$ (MW)
         \end{itemize}
       \end{tcolorbox}
     \end{column}
@@ -160,12 +101,12 @@
 }
 
 % =========================================================================
-% SLIDE 2: PROBLEM AND OBJECTIVES (0:45) — Student 1
+% SLIDE 2: PROBLEM AND OBJECTIVES
 % =========================================================================
 \begin{frame}{Problem and Objectives}
   \begin{columns}[T, onlytextwidth]
     \begin{column}{0.49\textwidth}
-      \begin{tcolorbox}[card, title={Problem Definition \& Motivation}]
+      \begin{tcolorbox}[navycard, title={Problem Definition \& Motivation}]
         \footnotesize
         \begin{itemize}\setlength\itemsep{6pt}
           \item \textbf{Problem:} Predict a power plant's electrical energy output ($PE$) using three weather inputs: temperature ($AT$), pressure ($AP$), and humidity ($RH$).
@@ -175,7 +116,7 @@
       \end{tcolorbox}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \begin{tcolorbox}[greencard, title={Core Project Objectives}]
+      \begin{tcolorbox}[turqcard, title={Core Project Objectives}]
         \footnotesize
         \begin{enumerate}\setlength\itemsep{6pt}
           \item Build a \textbf{Mamdani} and a \textbf{Sugeno} fuzzy system using the same 27 rules.
@@ -184,7 +125,7 @@
         \end{enumerate}
       \end{tcolorbox}
       \vspace{6pt}
-      \begin{tcolorbox}[accentcard, title={Fair Comparison Setup}]
+      \begin{tcolorbox}[ambercard, title={Fair Comparison Setup}]
         \footnotesize
         \begin{itemize}\setlength\itemsep{4pt}
           \item \textbf{Same Inputs:} Both models share the exact same 3-term input sets and 27 rules.
@@ -196,29 +137,29 @@
 \end{frame}
 
 % =========================================================================
-% SLIDE 3: DATASET AND VARIABLES (1:00) — Student 1
+% SLIDE 3: DATASET AND VARIABLES
 % =========================================================================
 \begin{frame}{Dataset and Variables}
   \begin{columns}[T, onlytextwidth]
-    \begin{column}{0.57\textwidth}
-      \begin{tcolorbox}[card, title={UCI CCPP Dataset (ID: 294, CC BY 4.0) — 9,568 Samples}]
-        \renewcommand{\arraystretch}{1.08}
-        \setlength{\tabcolsep}{3pt}
+    \begin{column}{0.60\textwidth}
+      \begin{tcolorbox}[navycard, title={UCI CCPP Dataset (ID: 294) — 9,568 Samples}]
+        \renewcommand{\arraystretch}{1.12}
+        \setlength{\tabcolsep}{2pt}
         \scriptsize
-        \begin{tabularx}{\linewidth}{C{0.65cm} X C{0.9cm} C{1.85cm} C{1.45cm}}
-          \rowcolor{headerbg}
+        \begin{tabularx}{\linewidth}{C{0.50cm} X C{0.92cm} C{2.05cm} C{1.15cm}}
+          \rowcolor{navy}
           \textcolor{white}{\textbf{Var}} & \textcolor{white}{\textbf{Description}} & \textcolor{white}{\textbf{Unit}} & \textcolor{white}{\textbf{Train Range}} & \textcolor{white}{\textbf{Role}} \\
-          $AT$ & Temperature & $^\circ$C & $[1.81, 37.11]$ & \textcolor{success}{\textbf{Input 1}} \\
+          $AT$ & Temperature & $^\circ$C & $[1.81, 37.11]$ & \textcolor{turqdark}{\textbf{Input 1}} \\
           \rowcolor{rowalt}
-          $AP$ & Air Pressure & hPa & $[992.89, 1033.30]$ & \textcolor{success}{\textbf{Input 2}} \\
-          $RH$ & Humidity & \% & $[26.30, 100.16]$ & \textcolor{success}{\textbf{Input 3}} \\
+          $AP$ & Air Pressure & hPa & $[992.89, 1033.30]$ & \textcolor{turqdark}{\textbf{Input 2}} \\
+          $RH$ & Humidity & \% & $[26.30, 100.16]$ & \textcolor{turqdark}{\textbf{Input 3}} \\
           \rowcolor{rowalt}
-          $V$  & Exhaust Vacuum & cm Hg & $[25.36, 81.56]$ & \textcolor{accent}{Not Used} \\
+          $V$  & Exhaust Vacuum & cm Hg & $[25.36, 81.56]$ & \textcolor{amberdark}{Not Used} \\
           $PE$ & Power Output & MW & $[420.26, 495.76]$ & \textbf{Target} \\
         \end{tabularx}
       \end{tcolorbox}
-      \vspace{2pt}
-      \begin{tcolorbox}[accentcard, title={How Inputs Affect Output (Train Set, $N=6,668$)}]
+      \vspace{3pt}
+      \begin{tcolorbox}[ambercard, title={How Inputs Affect Output (Train Set, $N=6,668$)}]
         \scriptsize
         \begin{itemize}\setlength\itemsep{2pt}
           \item \textbf{$AT \leftrightarrow PE$ ($r = -0.948$):} Strong negative link — hotter weather lowers air density and reduces power output.
@@ -227,61 +168,68 @@
         \end{itemize}
       \end{tcolorbox}
     \end{column}
-    \begin{column}{0.40\textwidth}
-      \begin{tcolorbox}[card, title={Correlation Heatmap}]
+    \begin{column}{0.37\textwidth}
+      \begin{tcolorbox}[turqcard, title={Correlation Heatmap}]
         \centering
-        \includegraphics[width=\linewidth, height=4.2cm, keepaspectratio]{correlation_heatmap.png}
+        \includegraphics[width=\linewidth, height=4.25cm, keepaspectratio]{correlation_heatmap.png}
       \end{tcolorbox}
     \end{column}
   \end{columns}
 \end{frame}
 
 % =========================================================================
-% SLIDE 4: PREPROCESSING AND FUZZIFICATION (1:15) — Student 1
+% SLIDE 4: PREPROCESSING AND FUZZIFICATION
 % =========================================================================
 \begin{frame}{Preprocessing and Fuzzification}
   \begin{columns}[T, onlytextwidth]
-    \begin{column}{0.54\textwidth}
-      \begin{tcolorbox}[card, title={Data Cleaning \& Train/Test Split}]
+    \begin{column}{0.56\textwidth}
+      \begin{tcolorbox}[navycard, title={Data Cleaning \& Train/Test Split}]
         \scriptsize
         \begin{itemize}\setlength\itemsep{1.5pt}
-          \item \textbf{Missing Values:} 0 missing values (\texttt{float64}).
-          \item \textbf{Duplicates:} 41 duplicate rows removed $\rightarrow$ \textbf{9,527} unique rows.
-          \item \textbf{Split:} 70\% Train ($6,668$) / 30\% Test ($2,859$), \texttt{random\_state = 42}.
-          \item \textbf{Outliers ($1.5\times\text{IQR}$):} 69 in $AP$ (1.03\%), 10 in $RH$ (0.15\%) — \textbf{kept} as real weather extremes.
+          \item \textbf{Cleaning:} 0 missing; 41 duplicates removed $\rightarrow$ \textbf{9,527} rows.
+          \item \textbf{70/30 Split:} $6,668$ Train / $2,859$ Test (\texttt{seed = 42}).
+          \item \textbf{Outliers ($1.5\times\text{IQR}$):} 69 in $AP$, 10 in $RH$ — \textbf{kept} as real extremes.
         \end{itemize}
       \end{tcolorbox}
       \vspace{2pt}
-      \begin{tcolorbox}[card, title={Input Membership Functions (From Train Data)}]
-        \renewcommand{\arraystretch}{1.05}
-        \setlength{\tabcolsep}{1.5pt}
-        \tiny
-        \begin{tabularx}{\linewidth}{L{0.55cm} C{1.25cm} X}
-          \rowcolor{headerbg}
-          \textcolor{white}{\textbf{Var}} & \textcolor{white}{\textbf{Range}} & \textcolor{white}{\textbf{Low (Trap) / Medium (Tri) / High (Trap) Parameters}} \\
-          $AT$ & $[1.0, 38.0]$ & L:$[1,1,13.67,20.52]$, M:$[13.67,20.52,25.61]$, H:$[20.52,25.61,38,38]$ \\
+      \begin{tcolorbox}[turqcard, title={Input MFs (Derived From Train Data)}]
+        \renewcommand{\arraystretch}{1.02}
+        \setlength{\tabcolsep}{3pt}
+        \scriptsize
+        \begin{tabularx}{\linewidth}{L{1.55cm} L{1.05cm} C{0.75cm} X}
+          \rowcolor{navy}
+          \textcolor{white}{\textbf{Variable}} & \textcolor{white}{\textbf{Term}} & \textcolor{white}{\textbf{Type}} & \textcolor{white}{\textbf{Parameters}} \\
+          \textbf{$AT$} \tiny$[1, 38]$       & \textcolor{navy}{\textbf{Low}}     & Trap & $[1.0,\ 1.0,\ 13.67,\ 20.52]$ \\
+                                             & \textcolor{turqdark}{\textbf{Med}} & Tri  & $[13.67,\ 20.52,\ 25.61]$ \\
+                                             & \textcolor{amberdark}{\textbf{High}} & Trap & $[20.52,\ 25.61,\ 38.0,\ 38.0]$ \\
           \rowcolor{rowalt}
-          $AP$ & $[992, 1034]$ & L:$[992,992,1009.12,1012.90]$, M:$[1009.12,1012.90,1017.17]$, H:$[1012.90,1017.17,1034,1034]$ \\
-          $RH$ & $[26.0, 100.0]$ & L:$[26,26,63.31,74.90]$, M:$[63.31,74.90,84.84]$, H:$[74.90,84.84,100,100]$ \\
+          \textbf{$AP$} \tiny$[992, 1034]$   & \textcolor{navy}{\textbf{Low}}     & Trap & $[992,\ 992,\ 1009.12,\ 1012.90]$ \\
+          \rowcolor{rowalt}
+                                             & \textcolor{turqdark}{\textbf{Med}} & Tri  & $[1009.12,\ 1012.90,\ 1017.17]$ \\
+          \rowcolor{rowalt}
+                                             & \textcolor{amberdark}{\textbf{High}} & Trap & $[1012.90,\ 1017.17,\ 1034,\ 1034]$ \\
+          \textbf{$RH$} \tiny$[26, 100]$     & \textcolor{navy}{\textbf{Low}}     & Trap & $[26.0,\ 26.0,\ 63.31,\ 74.90]$ \\
+                                             & \textcolor{turqdark}{\textbf{Med}} & Tri  & $[63.31,\ 74.90,\ 84.84]$ \\
+                                             & \textcolor{amberdark}{\textbf{High}} & Trap & $[74.90,\ 84.84,\ 100.0,\ 100.0]$ \\
         \end{tabularx}
       \end{tcolorbox}
     \end{column}
-    \begin{column}{0.43\textwidth}
-      \begin{tcolorbox}[card, title={Input Membership Function Plots}]
+    \begin{column}{0.41\textwidth}
+      \begin{tcolorbox}[ambercard, title={Input Membership Functions}]
         \centering
-        \includegraphics[width=\linewidth, height=4.55cm, keepaspectratio]{mf_inputs.png}
+        \includegraphics[width=\linewidth, height=4.45cm, keepaspectratio]{mf_inputs.png}
       \end{tcolorbox}
     \end{column}
   \end{columns}
 \end{frame}
 
 % =========================================================================
-% SLIDE 5: MAMDANI SYSTEM (1:30) — Student 2
+% SLIDE 5: MAMDANI SYSTEM
 % =========================================================================
 \begin{frame}{Mamdani System}
   \begin{columns}[T, onlytextwidth]
     \begin{column}{0.48\textwidth}
-      \begin{tcolorbox}[card, title={Output Sets \& Inference Steps}]
+      \begin{tcolorbox}[navycard, title={Output Sets \& Inference Steps}]
         \scriptsize
         \begin{itemize}\setlength\itemsep{2pt}
           \item \textbf{Output ($PE$):} $[420.0, 496.0]\ \text{MW}$ split into \textbf{5 fuzzy terms} (\textit{Very Low, Low, Medium, High, Very High}).
@@ -289,31 +237,31 @@
           \item \textbf{Operators:} \textbf{AND:} $\min(\mu_{A_i}, \mu_{B_i}, \mu_{C_i})$ \textbullet\ \textbf{Implication:} $\min(w_i, \mu_{D_i}(y))$ \textbullet\ \textbf{Aggregation:} $\max_i \mu_{D'_i}(y)$ \textbullet\ \textbf{Defuzz:} Centroid (500-pt grid).
         \end{itemize}
       \end{tcolorbox}
-      \vspace{2pt}
-      \begin{tcolorbox}[card, title={Mamdani Output Membership Functions}]
+      \vspace{3pt}
+      \begin{tcolorbox}[turqcard, title={Output MFs (5 Terms)}]
         \centering
-        \includegraphics[width=\linewidth, height=1.55cm, keepaspectratio]{mf_output_mamdani.png}
+        \includegraphics[width=\linewidth, height=1.42cm, keepaspectratio]{mf_output_mamdani.png}
       \end{tcolorbox}
     \end{column}
     \begin{column}{0.49\textwidth}
-      \begin{tcolorbox}[card, title={Mamdani 3D Surfaces (Stepped Output)}]
+      \begin{tcolorbox}[navycard, title={Mamdani 3D Surfaces (Stepped Output)}]
         \centering
-        \includegraphics[width=0.90\linewidth, height=2.12cm, keepaspectratio]{surface_mamdani_at_ap.png}\\[1pt]
-        {\tiny (a) $AT$ \& $AP$ vs.\ $PE$ ($RH = 73.3\%$)}\\[2pt]
-        \includegraphics[width=0.90\linewidth, height=2.12cm, keepaspectratio]{surface_mamdani_at_rh.png}\\[1pt]
-        {\tiny (b) $AT$ \& $RH$ vs.\ $PE$ ($AP = 1013.2\ \text{hPa}$)}
+        \includegraphics[width=0.90\linewidth, height=1.95cm, keepaspectratio]{surface_mamdani_at_ap.png}\\[1pt]
+        {\tiny\color{slate} (a) $AT$ \& $AP$ vs.\ $PE$ ($RH = 73.3\%$)}\\[2pt]
+        \includegraphics[width=0.90\linewidth, height=1.95cm, keepaspectratio]{surface_mamdani_at_rh.png}\\[1pt]
+        {\tiny\color{slate} (b) $AT$ \& $RH$ vs.\ $PE$ ($AP = 1013.2\ \text{hPa}$)}
       \end{tcolorbox}
     \end{column}
   \end{columns}
 \end{frame}
 
 % =========================================================================
-% SLIDE 6: SUGENO SYSTEM (1:30) — Student 3
+% SLIDE 6: SUGENO SYSTEM
 % =========================================================================
 \begin{frame}{Sugeno System}
   \begin{columns}[T, onlytextwidth]
     \begin{column}{0.48\textwidth}
-      \begin{tcolorbox}[card, title={First-Order Sugeno Structure}]
+      \begin{tcolorbox}[turqcard, title={First-Order Sugeno Structure}]
         \scriptsize
         \begin{itemize}\setlength\itemsep{1.5pt}
           \item \textbf{Same Inputs:} Uses the exact same 27 rules and input MFs as Mamdani ($\min$ AND).
@@ -323,8 +271,8 @@
             \centerline{$\hat{y}_{\text{Sug}}(\mathbf{x}) = \sum_{i=1}^{27} \bar{w}_i(\mathbf{x})\, z_i, \quad \bar{w}_i = \frac{w_i}{\sum_{j=1}^{27} w_j}$}
         \end{itemize}
       \end{tcolorbox}
-      \vspace{2pt}
-      \begin{tcolorbox}[greencard, title={Learning Parameters (Train Data Only)}]
+      \vspace{3pt}
+      \begin{tcolorbox}[ambercard, title={Learning Parameters (Train Data Only)}]
         \scriptsize
         \begin{itemize}\setlength\itemsep{1.5pt}
           \item Inputs are standardized and $PE$ is centered using only the $6,668$ training rows.
@@ -333,47 +281,47 @@
       \end{tcolorbox}
     \end{column}
     \begin{column}{0.49\textwidth}
-      \begin{tcolorbox}[card, title={Sugeno 3D Surfaces (Smooth Output)}]
+      \begin{tcolorbox}[turqcard, title={Sugeno 3D Surfaces (Smooth Output)}]
         \centering
-        \includegraphics[width=0.90\linewidth, height=2.12cm, keepaspectratio]{surface_sugeno_at_ap.png}\\[1pt]
-        {\tiny (a) $AT$ \& $AP$ vs.\ $PE$ ($RH = 73.3\%$)}\\[2pt]
-        \includegraphics[width=0.90\linewidth, height=2.12cm, keepaspectratio]{surface_sugeno_at_rh.png}\\[1pt]
-        {\tiny (b) $AT$ \& $RH$ vs.\ $PE$ ($AP = 1013.2\ \text{hPa}$)}
+        \includegraphics[width=0.90\linewidth, height=1.95cm, keepaspectratio]{surface_sugeno_at_ap.png}\\[1pt]
+        {\tiny\color{slate} (a) $AT$ \& $AP$ vs.\ $PE$ ($RH = 73.3\%$)}\\[2pt]
+        \includegraphics[width=0.90\linewidth, height=1.95cm, keepaspectratio]{surface_sugeno_at_rh.png}\\[1pt]
+        {\tiny\color{slate} (b) $AT$ \& $RH$ vs.\ $PE$ ($AP = 1013.2\ \text{hPa}$)}
       \end{tcolorbox}
     \end{column}
   \end{columns}
 \end{frame}
 
 % =========================================================================
-% SLIDE 7: EXPERIMENTAL RESULTS (2:00) — Student 3
+% SLIDE 7: EXPERIMENTAL RESULTS
 % =========================================================================
 \begin{frame}{Experimental Results}
   \begin{columns}[T, onlytextwidth]
     \begin{column}{0.49\textwidth}
-      \begin{tcolorbox}[card, title={Test Set Metrics ($N_{\text{test}} = 2,859$)}]
-        \renewcommand{\arraystretch}{1.05}
+      \begin{tcolorbox}[navycard, title={Test Set Metrics ($N_{\text{test}} = 2,859$)}]
+        \renewcommand{\arraystretch}{1.06}
         \setlength{\tabcolsep}{3pt}
         \scriptsize
         \begin{tabularx}{\linewidth}{X C{1.65cm} C{1.75cm}}
-          \rowcolor{headerbg}
+          \rowcolor{navy}
           \textcolor{white}{\textbf{Metric}} & \textcolor{white}{\textbf{Mamdani}} & \textcolor{white}{\textbf{Sugeno}} \\
-          \textbf{MAE} & 6.7102 MW & \textcolor{success}{\textbf{3.5090 MW}} \\
+          \textbf{MAE} & 6.7102 MW & \textcolor{turqdark}{\textbf{3.5090 MW}} \\
           \rowcolor{rowalt}
-          \textbf{RMSE} & 8.5510 MW & \textcolor{success}{\textbf{4.5740 MW}} \\
-          \textbf{$R^2$} & 0.7537 & \textcolor{success}{\textbf{0.9295}} \\
+          \textbf{RMSE} & 8.5510 MW & \textcolor{turqdark}{\textbf{4.5740 MW}} \\
+          \textbf{$R^2$} & 0.7537 & \textcolor{turqdark}{\textbf{0.9295}} \\
           \rowcolor{rowalt}
-          \textbf{Avg Exec. Time} & 0.0141 ms/smp & \textcolor{success}{\textbf{0.0006 ms/smp}} \\
+          \textbf{Avg Exec. Time} & 0.0141 ms/smp & \textcolor{turqdark}{\textbf{0.0006 ms/smp}} \\
         \end{tabularx}
       \end{tcolorbox}
-      \vspace{2pt}
-      \begin{tcolorbox}[card, title={10 Representative Test Samples}]
+      \vspace{3pt}
+      \begin{tcolorbox}[turqcard, title={10 Representative Test Samples}]
         \renewcommand{\arraystretch}{0.92}
         \setlength{\tabcolsep}{2.2pt}
         \centering
         \resizebox{0.94\linewidth}{!}{%
         \scriptsize
         \begin{tabular}{crrrrrrrr}
-          \rowcolor{headerbg}
+          \rowcolor{navy}
           \textcolor{white}{\textbf{\#}} & \textcolor{white}{\textbf{AT}} & \textcolor{white}{\textbf{AP}} & \textcolor{white}{\textbf{RH}} & \textcolor{white}{\textbf{Act}} & \textcolor{white}{\textbf{Mam}} & \textcolor{white}{\textbf{Err}} & \textcolor{white}{\textbf{Sug}} & \textcolor{white}{\textbf{Err}} \\
           1  & 27.54 & 1007.44 & 75.91 & 430.72 & 430.20 & \textbf{+0.52} & 435.33 & -4.61 \\
           \rowcolor{rowalt}
@@ -394,49 +342,49 @@
       \end{tcolorbox}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \begin{tcolorbox}[card, title={Actual vs.\ Predicted \& Residual Distributions}]
+      \begin{tcolorbox}[ambercard, title={Actual vs.\ Predicted \& Residuals}]
         \centering
-        \includegraphics[width=\linewidth, height=2.45cm, keepaspectratio]{actual_vs_predicted.png}\\[3pt]
-        \includegraphics[width=\linewidth, height=2.55cm, keepaspectratio]{residual_plots.png}
+        \includegraphics[width=\linewidth, height=2.20cm, keepaspectratio]{actual_vs_predicted.png}\\[3pt]
+        \includegraphics[width=\linewidth, height=2.25cm, keepaspectratio]{residual_plots.png}
       \end{tcolorbox}
     \end{column}
   \end{columns}
 \end{frame}
 
 % =========================================================================
-% SLIDE 8: MAMDANI AND SUGENO COMPARISON (1:00) — Student 3
+% SLIDE 8: MAMDANI AND SUGENO COMPARISON
 % =========================================================================
 \begin{frame}{Mamdani and Sugeno Comparison}
-  \begin{tcolorbox}[card, title={Mamdani vs.\ Sugeno Comparison}]
-    \renewcommand{\arraystretch}{1.08}
+  \begin{tcolorbox}[navycard, title={Mamdani vs.\ Sugeno Comparison}]
+    \renewcommand{\arraystretch}{1.12}
     \scriptsize
     \begin{tabularx}{\linewidth}{L{2.2cm} X X}
-      \rowcolor{headerbg}
+      \rowcolor{navy}
       \textcolor{white}{\textbf{Criterion}} & \textcolor{white}{\textbf{Mamdani FIS}} & \textcolor{white}{\textbf{Sugeno (TSK) FIS}} \\
-      \textbf{Accuracy} & Lower ($R^2 = 0.7537$, RMSE $= 8.5510\ \text{MW}$); output jumps between 5 fixed bands. & \textcolor{success}{\textbf{High}} ($R^2 = 0.9295$, RMSE $= 4.5740\ \text{MW}$); \textbf{46.5\% lower RMSE}. \\
+      \textbf{Accuracy} & Lower ($R^2 = 0.7537$, RMSE $= 8.5510\ \text{MW}$); output jumps between 5 fixed bands. & \textcolor{turqdark}{\textbf{High}} ($R^2 = 0.9295$, RMSE $= 4.5740\ \text{MW}$); \textbf{46.5\% lower RMSE}. \\
       \rowcolor{rowalt}
-      \textbf{Smoothness} & Stepped plateaus from clipping discrete output sets. & \textcolor{success}{\textbf{Smooth}} continuous surface; no sudden output jumps. \\
-      \textbf{Interpretability} & \textcolor{success}{\textbf{High:}} Easy-to-read word rules (\textit{``IF AT High THEN PE Very Low''}). & Medium: Word inputs, but 108 numeric formula weights. \\
+      \textbf{Smoothness} & Stepped plateaus from clipping discrete output sets. & \textcolor{turqdark}{\textbf{Smooth}} continuous surface; no sudden output jumps. \\
+      \textbf{Interpretability} & \textcolor{turqdark}{\textbf{High:}} Easy-to-read word rules (\textit{``IF AT High THEN PE Very Low''}). & Medium: Word inputs, but 108 numeric formula weights. \\
       \rowcolor{rowalt}
-      \textbf{Execution time} & $0.0141\ \text{ms/sample}$ (needs 500-point grid integration). & \textcolor{success}{\textbf{0.0006 ms/sample}} ($\approx 23.5\times$ faster using direct weighted sum). \\
+      \textbf{Execution Time} & $0.0141\ \text{ms/sample}$ (needs 500-point grid integration). & \textcolor{turqdark}{\textbf{0.0006 ms/sample}} ($\approx 23.5\times$ faster using direct weighted sum). \\
       \textbf{Best Use} & Operator dashboards \& explaining system behavior. & Real-time automated control \& precise forecasting. \\
     \end{tabularx}
   \end{tcolorbox}
 
-  \vspace{3pt}
-  \begin{tcolorbox}[accentcard, title={Main Takeaway}]
+  \vspace{4pt}
+  \begin{tcolorbox}[ambercard, title={Main Takeaway}]
     \scriptsize
-    Both systems share the exact same 27 input rules. Sugeno is more accurate and faster because it uses \textbf{linear equations} instead of \textbf{5 fixed output sets}.
+    Both systems share the exact same 27 input rules. Sugeno is more accurate and faster because it uses \textbf{linear equations} instead of \textbf{fixed output sets}.
   \end{tcolorbox}
 \end{frame}
 
 % =========================================================================
-% SLIDE 9: CONCLUSION AND CONTRIBUTIONS (0:30) — Student 3
+% SLIDE 9: CONCLUSION AND CONTRIBUTIONS
 % =========================================================================
 \begin{frame}{Conclusion and Contributions}
   \begin{columns}[T, onlytextwidth]
     \begin{column}{0.48\textwidth}
-      \begin{tcolorbox}[greencard, title={Conclusion}]
+      \begin{tcolorbox}[turqcard, title={Conclusion}]
         \footnotesize
         \begin{itemize}\setlength\itemsep{4pt}
           \item \textbf{Best Model:} First-order \textbf{Sugeno} is clearly better for power prediction ($R^2 = 0.9295$, $\text{RMSE} = 4.5740\ \text{MW}$, $0.0006\ \text{ms/sample}$).
@@ -447,11 +395,11 @@
       \end{tcolorbox}
     \end{column}
     \begin{column}{0.49\textwidth}
-      \begin{tcolorbox}[card, title={Team Member Contributions}]
-        \renewcommand{\arraystretch}{1.18}
+      \begin{tcolorbox}[navycard, title={Team Member Contributions}]
+        \renewcommand{\arraystretch}{1.20}
         \scriptsize
         \begin{tabularx}{\linewidth}{L{1.60cm} X}
-          \rowcolor{headerbg}
+          \rowcolor{navy}
           \textcolor{white}{\textbf{Member}} & \textcolor{white}{\textbf{Responsibilities}} \\
           \textbf{Student 1} & Dataset download, data cleaning, 70/30 split, outlier check. \\
           \rowcolor{rowalt}
@@ -459,9 +407,9 @@
           \textbf{Student 3} & Testing, metrics, 3D plots, \LaTeX{} report, presentation slides. \\
         \end{tabularx}
       \end{tcolorbox}
-      \vspace{2pt}
+      \vspace{4pt}
       \begin{center}
-        {\small\sffamily\bfseries\color{primary} Thank you for your attention!}
+        {\headingfont\small\color{navy} Thank you for your attention!}
       \end{center}
     \end{column}
   \end{columns}
