@@ -105,31 +105,32 @@
 \begin{document}
 
 % =========================================================================
-% SLIDE 1: TITLE AND TEAM MEMBERS (0:30) — Student 1
+% SLIDE 1: TITLE AND TEAM MEMBERS
 % =========================================================================
-\begin{frame}[plain]
+{
+\setbeamertemplate{frametitle}{}
+\begin{frame}[t]
   \begin{tikzpicture}[remember picture, overlay]
     \fill[primary] (current page.north west) rectangle ([yshift=-1.30cm]current page.north east);
     \fill[accent] ([yshift=-1.30cm]current page.north west) rectangle ([yshift=-1.40cm]current page.north east);
-    \fill[lightbg] (current page.south west) rectangle ([yshift=0.75cm]current page.south east);
+    \node[anchor=west, inner sep=0pt] at ([xshift=7mm, yshift=-0.44cm]current page.north west)
+      {\small\sffamily\bfseries\color{white} ESKİŞEHİR TECHNICAL UNIVERSITY};
+    \node[anchor=west, inner sep=0pt] at ([xshift=7mm, yshift=-0.92cm]current page.north west)
+      {\footnotesize\sffamily\color{white!80} BİM466 Fuzzy Logic};
   \end{tikzpicture}
 
-  \vspace*{0.18cm}
-  {\small\sffamily\bfseries\color{white} ESKİŞEHİR TECHNICAL UNIVERSITY}\\[0.06cm]
-  {\footnotesize\sffamily\color{white!80} BİM466 Fuzzy Logic}
-
-  \vspace{0.48cm}
+  \vspace*{1.60cm}
   \begin{center}
     {\fontsize{18}{22}\selectfont\bfseries\sffamily\color{primary}%
       Dataset-Based Comparison of Mamdani and\\[3pt]
-      Takagi--Sugeno--Kang Fuzzy Inference Systems}\\[5pt]
+      Takagi--Sugeno--Kang Fuzzy Inference Systems}\\[6pt]
     {\normalsize\sffamily\color{secondary}%
       for \textbf{\color{accent}Combined Cycle Power Plant} Electrical Energy Output Prediction}
   \end{center}
 
-  \vspace{0.25cm}
+  \vspace{0.40cm}
   \begin{columns}[T, onlytextwidth]
-    \begin{column}{0.46\textwidth}
+    \begin{column}{0.47\textwidth}
       \begin{tcolorbox}[card, title={Group 6 — Team Members}]
         \renewcommand{\arraystretch}{1.28}
         \footnotesize
@@ -143,11 +144,11 @@
         \end{tabularx}
       \end{tcolorbox}
     \end{column}
-    \begin{column}{0.51\textwidth}
+    \begin{column}{0.50\textwidth}
       \begin{tcolorbox}[accentcard, title={Selected Topic \& Dataset (Topic 13)}]
         \footnotesize
         \begin{itemize}\setlength\itemsep{2.5pt}
-          \item \textbf{Dataset:} UCI Combined Cycle Power Plant (ID: 294)
+          \item \textbf{Dataset:} UCI Combined Cycle Power Plant
           \item \textbf{Size:} 9,568 raw $\rightarrow$ 9,527 unique hourly records
           \item \textbf{Inputs (3):} $AT$ ($^\circ$C), $AP$ (hPa), $RH$ (\%)
           \item \textbf{Target (1):} Net Electrical Output $PE$ (MW)
@@ -155,14 +156,8 @@
       \end{tcolorbox}
     \end{column}
   \end{columns}
-
-  \vfill
-  {\scriptsize\sffamily\color{secondary}%
-    Instructor: Prof.\ Dr.\ [Instructor Name] \quad\textbullet\quad Fall 2026%
-    \hfill%
-    \textbf{\color{primary}1 / 9}%
-  }
 \end{frame}
+}
 
 % =========================================================================
 % SLIDE 2: PROBLEM AND OBJECTIVES (0:45) — Student 1
@@ -247,23 +242,23 @@
 \begin{frame}{Preprocessing and Fuzzification}
   \begin{columns}[T, onlytextwidth]
     \begin{column}{0.54\textwidth}
-      \begin{tcolorbox}[card, title={Data Audit, Cleaning \& 70/30 Partition}]
+      \begin{tcolorbox}[card, title={Data Cleaning \& Train/Test Split}]
         \scriptsize
-        \begin{itemize}\setlength\itemsep{1pt}
-          \item \textbf{Missing Values:} 0 across all columns (\texttt{float64}).
-          \item \textbf{Deduplication:} 41 exact duplicates removed $\rightarrow$ \textbf{9,527} unique records.
+        \begin{itemize}\setlength\itemsep{1.5pt}
+          \item \textbf{Missing Values:} 0 missing values (\texttt{float64}).
+          \item \textbf{Duplicates:} 41 duplicate rows removed $\rightarrow$ \textbf{9,527} unique rows.
           \item \textbf{Split:} 70\% Train ($6,668$) / 30\% Test ($2,859$), \texttt{random\_state = 42}.
-          \item \textbf{Outliers ($1.5\times\text{IQR}$ on Train):} 69 in $AP$ (1.03\%), 10 in $RH$ (0.15\%) — \textbf{retained} as valid meteorological extremes.
+          \item \textbf{Outliers ($1.5\times\text{IQR}$):} 69 in $AP$ (1.03\%), 10 in $RH$ (0.15\%) — \textbf{kept} as real weather extremes.
         \end{itemize}
       \end{tcolorbox}
       \vspace{2pt}
-      \begin{tcolorbox}[card, title={Quantile-Derived Antecedent MFs (Train Only)}]
+      \begin{tcolorbox}[card, title={Input Membership Functions (From Train Data)}]
         \renewcommand{\arraystretch}{1.05}
         \setlength{\tabcolsep}{1.5pt}
         \tiny
         \begin{tabularx}{\linewidth}{L{0.55cm} C{1.25cm} X}
           \rowcolor{headerbg}
-          \textcolor{white}{\textbf{Var}} & \textcolor{white}{\textbf{Universe}} & \textcolor{white}{\textbf{Low (Trap) / Medium (Tri) / High (Trap) Parameters}} \\
+          \textcolor{white}{\textbf{Var}} & \textcolor{white}{\textbf{Range}} & \textcolor{white}{\textbf{Low (Trap) / Medium (Tri) / High (Trap) Parameters}} \\
           $AT$ & $[1.0, 38.0]$ & L:$[1,1,13.67,20.52]$, M:$[13.67,20.52,25.61]$, H:$[20.52,25.61,38,38]$ \\
           \rowcolor{rowalt}
           $AP$ & $[992, 1034]$ & L:$[992,992,1009.12,1012.90]$, M:$[1009.12,1012.90,1017.17]$, H:$[1012.90,1017.17,1034,1034]$ \\
@@ -272,7 +267,7 @@
       \end{tcolorbox}
     \end{column}
     \begin{column}{0.43\textwidth}
-      \begin{tcolorbox}[card, title={Shared Input Membership Functions}]
+      \begin{tcolorbox}[card, title={Input Membership Function Plots}]
         \centering
         \includegraphics[width=\linewidth, height=4.55cm, keepaspectratio]{mf_inputs.png}
       \end{tcolorbox}
@@ -286,12 +281,12 @@
 \begin{frame}{Mamdani System}
   \begin{columns}[T, onlytextwidth]
     \begin{column}{0.48\textwidth}
-      \begin{tcolorbox}[card, title={5-Term Output Sets \& Inference Operators}]
+      \begin{tcolorbox}[card, title={Output Sets \& Inference Steps}]
         \scriptsize
-        \begin{itemize}\setlength\itemsep{1.5pt}
-          \item \textbf{Output ($PE$):} $[420.0, 496.0]\ \text{MW}$ partitioned into \textbf{5 quantile-derived terms} (\textit{Very Low, Low, Medium, High, Very High}).
-          \item \textbf{27-Rule Base ($3^3$):} Consequents derived from training data via dominant-rule weighted target projection to nearest output centroid.
-          \item \textbf{Operators:} \textbf{AND:} $\min(\mu_{A_i}, \mu_{B_i}, \mu_{C_i})$ \textbullet\ \textbf{Implication:} $\min(w_i, \mu_{D_i}(y))$ \textbullet\ \textbf{Aggregation:} $\max_i \mu_{D'_i}(y)$ \textbullet\ \textbf{Defuzz:} Centroid (COG, 500-pt grid).
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item \textbf{Output ($PE$):} $[420.0, 496.0]\ \text{MW}$ split into \textbf{5 fuzzy terms} (\textit{Very Low, Low, Medium, High, Very High}).
+          \item \textbf{27 Rules ($3^3$):} Each rule's output term is chosen from training data using weighted average $PE$.
+          \item \textbf{Operators:} \textbf{AND:} $\min(\mu_{A_i}, \mu_{B_i}, \mu_{C_i})$ \textbullet\ \textbf{Implication:} $\min(w_i, \mu_{D_i}(y))$ \textbullet\ \textbf{Aggregation:} $\max_i \mu_{D'_i}(y)$ \textbullet\ \textbf{Defuzz:} Centroid (500-pt grid).
         \end{itemize}
       \end{tcolorbox}
       \vspace{2pt}
@@ -301,7 +296,7 @@
       \end{tcolorbox}
     \end{column}
     \begin{column}{0.49\textwidth}
-      \begin{tcolorbox}[card, title={Mamdani 3D Control Surfaces (Stepped Plateaus)}]
+      \begin{tcolorbox}[card, title={Mamdani 3D Surfaces (Stepped Output)}]
         \centering
         \includegraphics[width=0.90\linewidth, height=2.12cm, keepaspectratio]{surface_mamdani_at_ap.png}\\[1pt]
         {\tiny (a) $AT$ \& $AP$ vs.\ $PE$ ($RH = 73.3\%$)}\\[2pt]
@@ -318,27 +313,27 @@
 \begin{frame}{Sugeno System}
   \begin{columns}[T, onlytextwidth]
     \begin{column}{0.48\textwidth}
-      \begin{tcolorbox}[card, title={First-Order TSK Architecture}]
+      \begin{tcolorbox}[card, title={First-Order Sugeno Structure}]
         \scriptsize
         \begin{itemize}\setlength\itemsep{1.5pt}
-          \item \textbf{Identical Antecedents:} Shares the exact same 27 rules and input MFs as Mamdani ($\min$ T-norm).
-          \item \textbf{Linear Consequents (108 params):}\\[2pt]
+          \item \textbf{Same Inputs:} Uses the exact same 27 rules and input MFs as Mamdani ($\min$ AND).
+          \item \textbf{Linear Outputs (108 params):}\\[2pt]
             \centerline{$z_i = p_i \cdot AT + q_i \cdot AP + r_i \cdot RH + s_i, \quad i = 1,\dots,27$}
-          \item \textbf{Weighted Average Output:}\\[2pt]
+          \item \textbf{Weighted Average:}\\[2pt]
             \centerline{$\hat{y}_{\text{Sug}}(\mathbf{x}) = \sum_{i=1}^{27} \bar{w}_i(\mathbf{x})\, z_i, \quad \bar{w}_i = \frac{w_i}{\sum_{j=1}^{27} w_j}$}
         \end{itemize}
       \end{tcolorbox}
       \vspace{2pt}
-      \begin{tcolorbox}[greencard, title={Training-Only Parameter Determination}]
+      \begin{tcolorbox}[greencard, title={Learning Parameters (Train Data Only)}]
         \scriptsize
-        \begin{itemize}\setlength\itemsep{1pt}
-          \item Inputs $z$-score standardised and $PE$ mean-centered strictly on $N_{\text{train}}=6,668$.
-          \item Solved via \textbf{\texttt{RidgeCV}} ($\alpha \in [10^{-3}, 10^3]$, optimal $\alpha^* = 0.1$) on $\boldsymbol{\Phi} \in \mathbb{R}^{6668 \times 108}$, then mapped back to physical units.
+        \begin{itemize}\setlength\itemsep{1.5pt}
+          \item Inputs are standardized and $PE$ is centered using only the $6,668$ training rows.
+          \item Parameters are fitted with \textbf{\texttt{RidgeCV}} ($\alpha^* = 0.1$) and converted back to real units.
         \end{itemize}
       \end{tcolorbox}
     \end{column}
     \begin{column}{0.49\textwidth}
-      \begin{tcolorbox}[card, title={Sugeno 3D Control Surfaces (Smooth Gradients)}]
+      \begin{tcolorbox}[card, title={Sugeno 3D Surfaces (Smooth Output)}]
         \centering
         \includegraphics[width=0.90\linewidth, height=2.12cm, keepaspectratio]{surface_sugeno_at_ap.png}\\[1pt]
         {\tiny (a) $AT$ \& $AP$ vs.\ $PE$ ($RH = 73.3\%$)}\\[2pt]
@@ -412,26 +407,26 @@
 % SLIDE 8: MAMDANI AND SUGENO COMPARISON (1:00) — Student 3
 % =========================================================================
 \begin{frame}{Mamdani and Sugeno Comparison}
-  \begin{tcolorbox}[card, title={Head-to-Head Architectural \& Empirical Trade-Offs}]
-    \renewcommand{\arraystretch}{1.02}
+  \begin{tcolorbox}[card, title={Mamdani vs.\ Sugeno Comparison}]
+    \renewcommand{\arraystretch}{1.08}
     \scriptsize
-    \begin{tabularx}{\linewidth}{L{2.5cm} X X}
+    \begin{tabularx}{\linewidth}{L{2.2cm} X X}
       \rowcolor{headerbg}
       \textcolor{white}{\textbf{Criterion}} & \textcolor{white}{\textbf{Mamdani FIS}} & \textcolor{white}{\textbf{Sugeno (TSK) FIS}} \\
-      \textbf{Predictive Accuracy} & Moderate ($R^2 = 0.7537$, RMSE $= 8.5510\ \text{MW}$); quantized into 5 discrete output bands. & \textcolor{success}{\textbf{High}} ($R^2 = 0.9295$, RMSE $= 4.5740\ \text{MW}$); \textbf{46.5\% RMSE reduction}. \\
+      \textbf{Accuracy} & Lower ($R^2 = 0.7537$, RMSE $= 8.5510\ \text{MW}$); output jumps between 5 fixed bands. & \textcolor{success}{\textbf{High}} ($R^2 = 0.9295$, RMSE $= 4.5740\ \text{MW}$); \textbf{46.5\% lower RMSE}. \\
       \rowcolor{rowalt}
-      \textbf{Surface Smoothness} & Stepped plateaus caused by Min clipping over discrete output MFs. & \textcolor{success}{\textbf{Piecewise-smooth}} continuous gradients; prevents control thrashing. \\
-      \textbf{Interpretability} & \textcolor{success}{\textbf{High (White-box):}} Purely linguistic rules (\textit{``IF AT High THEN PE Very Low''}). & Moderate: Linguistic antecedents, but 108 numerical linear coefficients. \\
+      \textbf{Smoothness} & Stepped plateaus from clipping discrete output sets. & \textcolor{success}{\textbf{Smooth}} continuous surface; no sudden output jumps. \\
+      \textbf{Interpretability} & \textcolor{success}{\textbf{High:}} Easy-to-read word rules (\textit{``IF AT High THEN PE Very Low''}). & Medium: Word inputs, but 108 numeric formula weights. \\
       \rowcolor{rowalt}
-      \textbf{Execution Time} & $0.0141\ \text{ms/sample}$ (500-point grid integration for centroid). & \textcolor{success}{\textbf{0.0006 ms/sample}} ($\approx 23.5\times$ faster via closed-form weighted sum). \\
-      \textbf{Best-Fit Use Case} & Supervisory operator dashboards \& alarm explanation. & Closed-loop SCADA dispatch \& real-time load control. \\
+      \textbf{Execution time} & $0.0141\ \text{ms/sample}$ (needs 500-point grid integration). & \textcolor{success}{\textbf{0.0006 ms/sample}} ($\approx 23.5\times$ faster using direct weighted sum). \\
+      \textbf{Best Use} & Operator dashboards \& explaining system behavior. & Real-time automated control \& precise forecasting. \\
     \end{tabularx}
   \end{tcolorbox}
 
-  \vspace{2pt}
-  \begin{tcolorbox}[accentcard, title={Key Analytical Takeaway}]
+  \vspace{3pt}
+  \begin{tcolorbox}[accentcard, title={Main Takeaway}]
     \scriptsize
-    Both systems share identical 27-rule antecedents; therefore, the entire accuracy and speed gap stems from replacing \textbf{discrete centroid defuzzification} with \textbf{regularised local linear hyperplanes}.
+    Both systems share the exact same 27 input rules. Sugeno is more accurate and faster because it uses \textbf{linear equations} instead of \textbf{5 fixed output sets}.
   \end{tcolorbox}
 \end{frame}
 
@@ -441,26 +436,27 @@
 \begin{frame}{Conclusion and Contributions}
   \begin{columns}[T, onlytextwidth]
     \begin{column}{0.48\textwidth}
-      \begin{tcolorbox}[greencard, title={Main Conclusion}]
-        \scriptsize
-        \begin{itemize}\setlength\itemsep{2.5pt}
-          \item \textbf{Recommended System:} First-order \textbf{Sugeno FIS} is clearly superior for CCPP energy prediction ($R^2 = 0.9295$, $\text{RMSE} = 4.5740\ \text{MW}$, $0.0006\ \text{ms/sample}$).
-          \item \textbf{Complementary Role:} \textbf{Mamdani FIS} remains valuable for human-in-the-loop diagnostics requiring intuitive linguistic rules.
-          \item \textbf{Future Work:} ANFIS joint tuning, genetic rule optimisation, and online RLS adaptation for seasonal turbine degradation.
+      \begin{tcolorbox}[greencard, title={Conclusion}]
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{4pt}
+          \item \textbf{Best Model:} First-order \textbf{Sugeno} is clearly better for power prediction ($R^2 = 0.9295$, $\text{RMSE} = 4.5740\ \text{MW}$, $0.0006\ \text{ms/sample}$).
+          \item \textbf{Why It Wins:} Linear equations give smooth predictions without sudden jumps, cutting RMSE by \textbf{46.5\%} and running $\approx 23.5\times$ faster.
+          \item \textbf{Mamdani's Role:} Still useful when operators need simple, word-based rules to understand plant behavior.
+          \item \textbf{Fair Testing:} Both models used the exact same 27 input rules and were tested on $2,859$ unseen samples.
         \end{itemize}
       \end{tcolorbox}
     \end{column}
     \begin{column}{0.49\textwidth}
-      \begin{tcolorbox}[card, title={Team Member Contributions (Total: 100\%)}]
-        \renewcommand{\arraystretch}{1.12}
+      \begin{tcolorbox}[card, title={Team Member Contributions}]
+        \renewcommand{\arraystretch}{1.18}
         \scriptsize
-        \begin{tabularx}{\linewidth}{L{1.55cm} X C{0.95cm}}
+        \begin{tabularx}{\linewidth}{L{1.60cm} X}
           \rowcolor{headerbg}
-          \textcolor{white}{\textbf{Member}} & \textcolor{white}{\textbf{Responsibilities}} & \textcolor{white}{\textbf{Share}} \\
-          \textbf{Student 1} & Literature review, UCI CCPP acquisition, EDA, preprocessing, 70/30 split, outlier analysis. & \textbf{33.3\%} \\
+          \textcolor{white}{\textbf{Member}} & \textcolor{white}{\textbf{Responsibilities}} \\
+          \textbf{Student 1} & Dataset download, data cleaning, 70/30 split, outlier check. \\
           \rowcolor{rowalt}
-          \textbf{Student 2} & Input/output MFs, Mamdani FIS, Sugeno \texttt{RidgeCV} derivation, Python pipeline (\texttt{app.py}). & \textbf{33.3\%} \\
-          \textbf{Student 3} & Validation, metrics, 3D surfaces, \LaTeX{} report, Beamer presentation slides. & \textbf{33.3\%} \\
+          \textbf{Student 2} & Membership functions, Mamdani \& Sugeno design, Python code (\texttt{app.py}). \\
+          \textbf{Student 3} & Testing, metrics, 3D plots, \LaTeX{} report, presentation slides. \\
         \end{tabularx}
       \end{tcolorbox}
       \vspace{2pt}
