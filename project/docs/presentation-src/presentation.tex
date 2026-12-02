@@ -1,0 +1,474 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+
+\tcbuselibrary{skins}
+
+% Paths for figures
+\graphicspath{{../../figures/}{../figures/}{figures/}}
+
+% =========================================================================
+% COLOR PALETTE — Matching Report Charcoal, Slate & Amber Theme
+% =========================================================================
+\definecolor{primary}{RGB}{35, 39, 47}        % Dark Charcoal / Graphite
+\definecolor{secondary}{RGB}{75, 85, 99}       % Muted Slate Gray
+\definecolor{accent}{RGB}{185, 85, 25}         % Burnt Amber / Rust Accent
+\definecolor{success}{RGB}{20, 85, 50}         % Deep Forest / Dark Green
+\definecolor{lightbg}{RGB}{247, 248, 250}      % Clean Minimal Light Gray
+\definecolor{rowalt}{RGB}{242, 244, 247}       % Table row alt color
+\definecolor{headerbg}{RGB}{35, 39, 47}        % Table header
+\definecolor{warnbg}{RGB}{254, 249, 242}       % Warm light amber
+\definecolor{infobg}{RGB}{245, 246, 249}       % Cool light slate
+\definecolor{greenbg}{RGB}{236, 247, 241}      % Soft green tint
+
+% =========================================================================
+% BEAMER THEME & STYLING
+% =========================================================================
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=7mm, text margin right=7mm}
+
+\setbeamercolor{normal text}{fg=primary, bg=white}
+\setbeamercolor{frametitle}{fg=white, bg=primary}
+\setbeamercolor{title}{fg=primary}
+\setbeamercolor{subtitle}{fg=secondary}
+\setbeamercolor{item}{fg=accent}
+\setbeamercolor{subitem}{fg=secondary}
+\setbeamerfont{frametitle}{series=\bfseries\sffamily, size=\large}
+\setbeamerfont{block title}{series=\bfseries\sffamily, size=\small}
+
+% Custom Frame Title Bar
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth, ht=0.88cm, dp=0.20cm, leftskip=7mm, rightskip=7mm]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle%
+    \hfill%
+    {\footnotesize\sffamily\color{white!75}\insertframesubtitle}%
+  \end{beamercolorbox}%
+  \nointerlineskip%
+  {\color{accent}\hrule height 1.5pt}%
+}
+
+% Custom Footer
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth, ht=0.46cm, dp=0.14cm, leftskip=7mm, rightskip=7mm]{footline}%
+    {\color{primary!20}\hrule height 0.4pt}\vspace{2pt}%
+    {\scriptsize\sffamily\color{secondary}%
+      \hfill%
+      \textbf{\color{primary}\insertframenumber\ / \inserttotalframenumber}%
+    }%
+  \end{beamercolorbox}%
+}
+
+% Custom Card Boxes (Compact for 16:9 fit)
+\tcbset{
+  card/.style={
+    enhanced, colback=infobg, colframe=primary!60,
+    arc=1.5pt, boxrule=0.65pt,
+    left=5pt, right=5pt, top=3pt, bottom=3pt, boxsep=1.5pt,
+    fonttitle=\sffamily\bfseries\footnotesize\color{white},
+    coltitle=white, colbacktitle=primary,
+    toptitle=2pt, bottomtitle=2pt
+  },
+  accentcard/.style={
+    enhanced, colback=warnbg, colframe=accent!80,
+    arc=1.5pt, boxrule=0.65pt,
+    left=5pt, right=5pt, top=3pt, bottom=3pt, boxsep=1.5pt,
+    fonttitle=\sffamily\bfseries\footnotesize\color{white},
+    coltitle=white, colbacktitle=accent,
+    toptitle=2pt, bottomtitle=2pt
+  },
+  greencard/.style={
+    enhanced, colback=greenbg, colframe=success!80,
+    arc=1.5pt, boxrule=0.65pt,
+    left=5pt, right=5pt, top=3pt, bottom=3pt, boxsep=1.5pt,
+    fonttitle=\sffamily\bfseries\footnotesize\color{white},
+    coltitle=white, colbacktitle=success,
+    toptitle=2pt, bottomtitle=2pt
+  }
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\begin{document}
+
+% =========================================================================
+% SLIDE 1: TITLE AND TEAM MEMBERS (0:30) — Student 1
+% =========================================================================
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[primary] (current page.north west) rectangle ([yshift=-1.30cm]current page.north east);
+    \fill[accent] ([yshift=-1.30cm]current page.north west) rectangle ([yshift=-1.40cm]current page.north east);
+    \fill[lightbg] (current page.south west) rectangle ([yshift=0.75cm]current page.south east);
+  \end{tikzpicture}
+
+  \vspace*{0.18cm}
+  {\small\sffamily\bfseries\color{white} ESKİŞEHİR TECHNICAL UNIVERSITY}\\[0.06cm]
+  {\footnotesize\sffamily\color{white!80} BİM466 Fuzzy Logic}
+
+  \vspace{0.48cm}
+  \begin{center}
+    {\fontsize{18}{22}\selectfont\bfseries\sffamily\color{primary}%
+      Dataset-Based Comparison of Mamdani and\\[3pt]
+      Takagi--Sugeno--Kang Fuzzy Inference Systems}\\[5pt]
+    {\normalsize\sffamily\color{secondary}%
+      for \textbf{\color{accent}Combined Cycle Power Plant} Electrical Energy Output Prediction}
+  \end{center}
+
+  \vspace{0.25cm}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \begin{tcolorbox}[card, title={Group 6 — Team Members}]
+        \renewcommand{\arraystretch}{1.28}
+        \footnotesize
+        \begin{tabularx}{\linewidth}{X C{2.6cm}}
+          \rowcolor{headerbg}
+          \textcolor{white}{\textbf{Student Name}} & \textcolor{white}{\textbf{Student ID}} \\
+          \textbf{Student One}   & \texttt{152120211001} \\
+          \rowcolor{rowalt}
+          \textbf{Student Two}   & \texttt{152120211002} \\
+          \textbf{Student Three} & \texttt{152120211003} \\
+        \end{tabularx}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      \begin{tcolorbox}[accentcard, title={Selected Topic \& Dataset (Topic 13)}]
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item \textbf{Dataset:} UCI Combined Cycle Power Plant (ID: 294)
+          \item \textbf{Size:} 9,568 raw $\rightarrow$ 9,527 unique hourly records
+          \item \textbf{Inputs (3):} $AT$ ($^\circ$C), $AP$ (hPa), $RH$ (\%)
+          \item \textbf{Target (1):} Net Electrical Output $PE$ (MW)
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+
+  \vfill
+  {\scriptsize\sffamily\color{secondary}%
+    Instructor: Prof.\ Dr.\ [Instructor Name] \quad\textbullet\quad Fall 2026%
+    \hfill%
+    \textbf{\color{primary}1 / 9}%
+  }
+\end{frame}
+
+% =========================================================================
+% SLIDE 2: PROBLEM AND OBJECTIVES (0:45) — Student 1
+% =========================================================================
+\begin{frame}{Problem and Objectives}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[card, title={Problem Definition \& Motivation}]
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{5pt}
+          \item \textbf{Thermodynamic Coupling:} Combined Cycle Power Plant (CCPP) net electrical output ($PE$) depends non-linearly on ambient conditions ($AT$, $AP$, $RH$) affecting air density and turbine mass flow.
+          \item \textbf{Operational Need:} Accurate, fast $PE$ forecasting supports grid dispatch, reserve scheduling, and operator decision-making.
+          \item \textbf{Fuzzy Logic Advantage:} Handles continuous sensor uncertainty and provides interpretable rule-based reasoning without black-box opacity.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[greencard, title={Core Project Objectives}]
+        \footnotesize
+        \begin{enumerate}\setlength\itemsep{6pt}
+          \item Design a \textbf{27-rule Mamdani FIS} and a \textbf{27-rule 1st-order Sugeno FIS} under identical conditions.
+          \item Enforce \textbf{strict zero data leakage} (70/30 split, \texttt{random\_state=42}).
+          \item Benchmark accuracy, surface smoothness, interpretability, and inference speed.
+        \end{enumerate}
+      \end{tcolorbox}
+      \vspace{6pt}
+      \begin{tcolorbox}[accentcard, title={Dual-Engine Evaluation Scope}]
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{3pt}
+          \item \textbf{Shared Antecedents:} Identical 3-term input MFs across 27 rules.
+          \item \textbf{Primary Metrics:} MAE, RMSE, $R^2$, and per-sample inference latency.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 3: DATASET AND VARIABLES (1:00) — Student 1
+% =========================================================================
+\begin{frame}{Dataset and Variables}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.57\textwidth}
+      \begin{tcolorbox}[card, title={UCI CCPP Dataset (ID: 294, CC BY 4.0) — 9,568 Samples}]
+        \renewcommand{\arraystretch}{1.08}
+        \setlength{\tabcolsep}{3pt}
+        \scriptsize
+        \begin{tabularx}{\linewidth}{C{0.65cm} X C{0.9cm} C{1.85cm} C{1.45cm}}
+          \rowcolor{headerbg}
+          \textcolor{white}{\textbf{Var}} & \textcolor{white}{\textbf{Physical Meaning}} & \textcolor{white}{\textbf{Unit}} & \textcolor{white}{\textbf{Train Range}} & \textcolor{white}{\textbf{Role}} \\
+          $AT$ & Ambient Temp. & $^\circ$C & $[1.81, 37.11]$ & \textcolor{success}{\textbf{Input 1}} \\
+          \rowcolor{rowalt}
+          $AP$ & Ambient Pressure & hPa & $[992.89, 1033.30]$ & \textcolor{success}{\textbf{Input 2}} \\
+          $RH$ & Relative Humidity & \% & $[26.30, 100.16]$ & \textcolor{success}{\textbf{Input 3}} \\
+          \rowcolor{rowalt}
+          $V$  & Exhaust Vacuum & cm Hg & $[25.36, 81.56]$ & \textcolor{accent}{Omitted} \\
+          $PE$ & Net Output & MW & $[420.26, 495.76]$ & \textbf{Target} \\
+        \end{tabularx}
+      \end{tcolorbox}
+      \vspace{2pt}
+      \begin{tcolorbox}[accentcard, title={Physical Correlations (Training Set, $N=6,668$)}]
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{1.5pt}
+          \item \textbf{$AT \leftrightarrow PE$ ($r = -0.948$):} Dominant negative effect; warmer air lowers density and gas turbine mass flow.
+          \item \textbf{$AP \leftrightarrow PE$ ($r = +0.516$):} Higher barometric pressure increases air density and output.
+          \item \textbf{$RH \leftrightarrow PE$ ($r = +0.387$):} Moderate positive effect on moist-air heat capacity and condenser cooling.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{tcolorbox}[card, title={Pearson Correlation Matrix}]
+        \centering
+        \includegraphics[width=\linewidth, height=4.2cm, keepaspectratio]{correlation_heatmap.png}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 4: PREPROCESSING AND FUZZIFICATION (1:15) — Student 1
+% =========================================================================
+\begin{frame}{Preprocessing and Fuzzification}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.54\textwidth}
+      \begin{tcolorbox}[card, title={Data Audit, Cleaning \& 70/30 Partition}]
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{1pt}
+          \item \textbf{Missing Values:} 0 across all columns (\texttt{float64}).
+          \item \textbf{Deduplication:} 41 exact duplicates removed $\rightarrow$ \textbf{9,527} unique records.
+          \item \textbf{Split:} 70\% Train ($6,668$) / 30\% Test ($2,859$), \texttt{random\_state = 42}.
+          \item \textbf{Outliers ($1.5\times\text{IQR}$ on Train):} 69 in $AP$ (1.03\%), 10 in $RH$ (0.15\%) — \textbf{retained} as valid meteorological extremes.
+        \end{itemize}
+      \end{tcolorbox}
+      \vspace{2pt}
+      \begin{tcolorbox}[card, title={Quantile-Derived Antecedent MFs (Train Only)}]
+        \renewcommand{\arraystretch}{1.05}
+        \setlength{\tabcolsep}{1.5pt}
+        \tiny
+        \begin{tabularx}{\linewidth}{L{0.55cm} C{1.25cm} X}
+          \rowcolor{headerbg}
+          \textcolor{white}{\textbf{Var}} & \textcolor{white}{\textbf{Universe}} & \textcolor{white}{\textbf{Low (Trap) / Medium (Tri) / High (Trap) Parameters}} \\
+          $AT$ & $[1.0, 38.0]$ & L:$[1,1,13.67,20.52]$, M:$[13.67,20.52,25.61]$, H:$[20.52,25.61,38,38]$ \\
+          \rowcolor{rowalt}
+          $AP$ & $[992, 1034]$ & L:$[992,992,1009.12,1012.90]$, M:$[1009.12,1012.90,1017.17]$, H:$[1012.90,1017.17,1034,1034]$ \\
+          $RH$ & $[26.0, 100.0]$ & L:$[26,26,63.31,74.90]$, M:$[63.31,74.90,84.84]$, H:$[74.90,84.84,100,100]$ \\
+        \end{tabularx}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[card, title={Shared Input Membership Functions}]
+        \centering
+        \includegraphics[width=\linewidth, height=4.55cm, keepaspectratio]{mf_inputs.png}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 5: MAMDANI SYSTEM (1:30) — Student 2
+% =========================================================================
+\begin{frame}{Mamdani System}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[card, title={5-Term Output Sets \& Inference Operators}]
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{1.5pt}
+          \item \textbf{Output ($PE$):} $[420.0, 496.0]\ \text{MW}$ partitioned into \textbf{5 quantile-derived terms} (\textit{Very Low, Low, Medium, High, Very High}).
+          \item \textbf{27-Rule Base ($3^3$):} Consequents derived from training data via dominant-rule weighted target projection to nearest output centroid.
+          \item \textbf{Operators:} \textbf{AND:} $\min(\mu_{A_i}, \mu_{B_i}, \mu_{C_i})$ \textbullet\ \textbf{Implication:} $\min(w_i, \mu_{D_i}(y))$ \textbullet\ \textbf{Aggregation:} $\max_i \mu_{D'_i}(y)$ \textbullet\ \textbf{Defuzz:} Centroid (COG, 500-pt grid).
+        \end{itemize}
+      \end{tcolorbox}
+      \vspace{2pt}
+      \begin{tcolorbox}[card, title={Mamdani Output Membership Functions}]
+        \centering
+        \includegraphics[width=\linewidth, height=1.55cm, keepaspectratio]{mf_output_mamdani.png}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[card, title={Mamdani 3D Control Surfaces (Stepped Plateaus)}]
+        \centering
+        \includegraphics[width=0.90\linewidth, height=2.12cm, keepaspectratio]{surface_mamdani_at_ap.png}\\[1pt]
+        {\tiny (a) $AT$ \& $AP$ vs.\ $PE$ ($RH = 73.3\%$)}\\[2pt]
+        \includegraphics[width=0.90\linewidth, height=2.12cm, keepaspectratio]{surface_mamdani_at_rh.png}\\[1pt]
+        {\tiny (b) $AT$ \& $RH$ vs.\ $PE$ ($AP = 1013.2\ \text{hPa}$)}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 6: SUGENO SYSTEM (1:30) — Student 3
+% =========================================================================
+\begin{frame}{Sugeno System}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[card, title={First-Order TSK Architecture}]
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{1.5pt}
+          \item \textbf{Identical Antecedents:} Shares the exact same 27 rules and input MFs as Mamdani ($\min$ T-norm).
+          \item \textbf{Linear Consequents (108 params):}\\[2pt]
+            \centerline{$z_i = p_i \cdot AT + q_i \cdot AP + r_i \cdot RH + s_i, \quad i = 1,\dots,27$}
+          \item \textbf{Weighted Average Output:}\\[2pt]
+            \centerline{$\hat{y}_{\text{Sug}}(\mathbf{x}) = \sum_{i=1}^{27} \bar{w}_i(\mathbf{x})\, z_i, \quad \bar{w}_i = \frac{w_i}{\sum_{j=1}^{27} w_j}$}
+        \end{itemize}
+      \end{tcolorbox}
+      \vspace{2pt}
+      \begin{tcolorbox}[greencard, title={Training-Only Parameter Determination}]
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{1pt}
+          \item Inputs $z$-score standardised and $PE$ mean-centered strictly on $N_{\text{train}}=6,668$.
+          \item Solved via \textbf{\texttt{RidgeCV}} ($\alpha \in [10^{-3}, 10^3]$, optimal $\alpha^* = 0.1$) on $\boldsymbol{\Phi} \in \mathbb{R}^{6668 \times 108}$, then mapped back to physical units.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[card, title={Sugeno 3D Control Surfaces (Smooth Gradients)}]
+        \centering
+        \includegraphics[width=0.90\linewidth, height=2.12cm, keepaspectratio]{surface_sugeno_at_ap.png}\\[1pt]
+        {\tiny (a) $AT$ \& $AP$ vs.\ $PE$ ($RH = 73.3\%$)}\\[2pt]
+        \includegraphics[width=0.90\linewidth, height=2.12cm, keepaspectratio]{surface_sugeno_at_rh.png}\\[1pt]
+        {\tiny (b) $AT$ \& $RH$ vs.\ $PE$ ($AP = 1013.2\ \text{hPa}$)}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 7: EXPERIMENTAL RESULTS (2:00) — Student 3
+% =========================================================================
+\begin{frame}{Experimental Results}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[card, title={Test Set Metrics ($N_{\text{test}} = 2,859$)}]
+        \renewcommand{\arraystretch}{1.05}
+        \setlength{\tabcolsep}{3pt}
+        \scriptsize
+        \begin{tabularx}{\linewidth}{X C{1.65cm} C{1.75cm}}
+          \rowcolor{headerbg}
+          \textcolor{white}{\textbf{Metric}} & \textcolor{white}{\textbf{Mamdani}} & \textcolor{white}{\textbf{Sugeno}} \\
+          \textbf{MAE} & 6.7102 MW & \textcolor{success}{\textbf{3.5090 MW}} \\
+          \rowcolor{rowalt}
+          \textbf{RMSE} & 8.5510 MW & \textcolor{success}{\textbf{4.5740 MW}} \\
+          \textbf{$R^2$} & 0.7537 & \textcolor{success}{\textbf{0.9295}} \\
+          \rowcolor{rowalt}
+          \textbf{Avg Exec. Time} & 0.0141 ms/smp & \textcolor{success}{\textbf{0.0006 ms/smp}} \\
+        \end{tabularx}
+      \end{tcolorbox}
+      \vspace{2pt}
+      \begin{tcolorbox}[card, title={10 Representative Test Samples}]
+        \renewcommand{\arraystretch}{0.92}
+        \setlength{\tabcolsep}{2.2pt}
+        \centering
+        \resizebox{0.94\linewidth}{!}{%
+        \scriptsize
+        \begin{tabular}{crrrrrrrr}
+          \rowcolor{headerbg}
+          \textcolor{white}{\textbf{\#}} & \textcolor{white}{\textbf{AT}} & \textcolor{white}{\textbf{AP}} & \textcolor{white}{\textbf{RH}} & \textcolor{white}{\textbf{Act}} & \textcolor{white}{\textbf{Mam}} & \textcolor{white}{\textbf{Err}} & \textcolor{white}{\textbf{Sug}} & \textcolor{white}{\textbf{Err}} \\
+          1  & 27.54 & 1007.44 & 75.91 & 430.72 & 430.20 & \textbf{+0.52} & 435.33 & -4.61 \\
+          \rowcolor{rowalt}
+          2  & 30.39 & 1007.55 & 72.76 & 435.48 & 430.35 & +5.13 & 432.40 & \textbf{+3.08} \\
+          3  & 27.14 & 1011.47 & 63.14 & 439.33 & 436.22 & +3.11 & 440.33 & \textbf{-1.00} \\
+          \rowcolor{rowalt}
+          4  & 23.75 & 1007.73 & 88.82 & 443.54 & 433.31 & +10.23 & 438.01 & \textbf{+5.53} \\
+          5  & 20.25 & 1013.25 & 68.92 & 448.93 & 456.96 & -8.03 & 454.02 & \textbf{-5.09} \\
+          \rowcolor{rowalt}
+          6  & 18.23 & 1016.74 & 78.85 & 455.53 & 468.51 & -12.98 & 456.10 & \textbf{-0.57} \\
+          7  & 14.81 & 1017.83 & 75.09 & 463.06 & 478.63 & -15.57 & 464.35 & \textbf{-1.29} \\
+          \rowcolor{rowalt}
+          8  & 12.19 & 1018.96 & 80.91 & 468.91 & 481.07 & -12.16 & 472.36 & \textbf{-3.45} \\
+          9  & 12.60 & 1011.89 & 80.88 & 475.42 & 476.68 & \textbf{-1.26} & 470.84 & +4.58 \\
+          \rowcolor{rowalt}
+          10 & 7.52  & 1015.20 & 78.41 & 483.28 & 475.71 & +7.57 & 483.49 & \textbf{-0.21} \\
+        \end{tabular}}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[card, title={Actual vs.\ Predicted \& Residual Distributions}]
+        \centering
+        \includegraphics[width=\linewidth, height=2.45cm, keepaspectratio]{actual_vs_predicted.png}\\[3pt]
+        \includegraphics[width=\linewidth, height=2.55cm, keepaspectratio]{residual_plots.png}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 8: MAMDANI AND SUGENO COMPARISON (1:00) — Student 3
+% =========================================================================
+\begin{frame}{Mamdani and Sugeno Comparison}
+  \begin{tcolorbox}[card, title={Head-to-Head Architectural \& Empirical Trade-Offs}]
+    \renewcommand{\arraystretch}{1.02}
+    \scriptsize
+    \begin{tabularx}{\linewidth}{L{2.5cm} X X}
+      \rowcolor{headerbg}
+      \textcolor{white}{\textbf{Criterion}} & \textcolor{white}{\textbf{Mamdani FIS}} & \textcolor{white}{\textbf{Sugeno (TSK) FIS}} \\
+      \textbf{Predictive Accuracy} & Moderate ($R^2 = 0.7537$, RMSE $= 8.5510\ \text{MW}$); quantized into 5 discrete output bands. & \textcolor{success}{\textbf{High}} ($R^2 = 0.9295$, RMSE $= 4.5740\ \text{MW}$); \textbf{46.5\% RMSE reduction}. \\
+      \rowcolor{rowalt}
+      \textbf{Surface Smoothness} & Stepped plateaus caused by Min clipping over discrete output MFs. & \textcolor{success}{\textbf{Piecewise-smooth}} continuous gradients; prevents control thrashing. \\
+      \textbf{Interpretability} & \textcolor{success}{\textbf{High (White-box):}} Purely linguistic rules (\textit{``IF AT High THEN PE Very Low''}). & Moderate: Linguistic antecedents, but 108 numerical linear coefficients. \\
+      \rowcolor{rowalt}
+      \textbf{Execution Time} & $0.0141\ \text{ms/sample}$ (500-point grid integration for centroid). & \textcolor{success}{\textbf{0.0006 ms/sample}} ($\approx 23.5\times$ faster via closed-form weighted sum). \\
+      \textbf{Best-Fit Use Case} & Supervisory operator dashboards \& alarm explanation. & Closed-loop SCADA dispatch \& real-time load control. \\
+    \end{tabularx}
+  \end{tcolorbox}
+
+  \vspace{2pt}
+  \begin{tcolorbox}[accentcard, title={Key Analytical Takeaway}]
+    \scriptsize
+    Both systems share identical 27-rule antecedents; therefore, the entire accuracy and speed gap stems from replacing \textbf{discrete centroid defuzzification} with \textbf{regularised local linear hyperplanes}.
+  \end{tcolorbox}
+\end{frame}
+
+% =========================================================================
+% SLIDE 9: CONCLUSION AND CONTRIBUTIONS (0:30) — Student 3
+% =========================================================================
+\begin{frame}{Conclusion and Contributions}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[greencard, title={Main Conclusion}]
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item \textbf{Recommended System:} First-order \textbf{Sugeno FIS} is clearly superior for CCPP energy prediction ($R^2 = 0.9295$, $\text{RMSE} = 4.5740\ \text{MW}$, $0.0006\ \text{ms/sample}$).
+          \item \textbf{Complementary Role:} \textbf{Mamdani FIS} remains valuable for human-in-the-loop diagnostics requiring intuitive linguistic rules.
+          \item \textbf{Future Work:} ANFIS joint tuning, genetic rule optimisation, and online RLS adaptation for seasonal turbine degradation.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[card, title={Team Member Contributions (Total: 100\%)}]
+        \renewcommand{\arraystretch}{1.12}
+        \scriptsize
+        \begin{tabularx}{\linewidth}{L{1.55cm} X C{0.95cm}}
+          \rowcolor{headerbg}
+          \textcolor{white}{\textbf{Member}} & \textcolor{white}{\textbf{Responsibilities}} & \textcolor{white}{\textbf{Share}} \\
+          \textbf{Student 1} & Literature review, UCI CCPP acquisition, EDA, preprocessing, 70/30 split, outlier analysis. & \textbf{33.3\%} \\
+          \rowcolor{rowalt}
+          \textbf{Student 2} & Input/output MFs, Mamdani FIS, Sugeno \texttt{RidgeCV} derivation, Python pipeline (\texttt{app.py}). & \textbf{33.3\%} \\
+          \textbf{Student 3} & Validation, metrics, 3D surfaces, \LaTeX{} report, Beamer presentation slides. & \textbf{33.3\%} \\
+        \end{tabularx}
+      \end{tcolorbox}
+      \vspace{2pt}
+      \begin{center}
+        {\small\sffamily\bfseries\color{primary} Thank you for your attention!}
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
