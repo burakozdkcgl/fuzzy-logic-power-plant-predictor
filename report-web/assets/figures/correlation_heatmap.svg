@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" width="560" height="460" style="font-family: Segoe UI, Arial, sans-serif; background: #ffffff;">
+<text x="256.0" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">Pearson Correlation Matrix (Train N = 6,668)</text>
+<text x="58" y="94.0" text-anchor="end" font-size="13.5" font-weight="700" fill="#111827">AT</text>
+<text x="115.0" y="440" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">AT</text>
+<rect x="68.0" y="42.0" width="94.0" height="94.0" fill="rgb(180,4,38)"/>
+<text x="115.0" y="94.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1.000</text>
+<rect x="162.0" y="42.0" width="94.0" height="94.0" fill="rgb(123,158,249)"/>
+<text x="209.0" y="94.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">-0.503</text>
+<rect x="256.0" y="42.0" width="94.0" height="94.0" fill="rgb(118,152,244)"/>
+<text x="303.0" y="94.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">-0.540</text>
+<rect x="350.0" y="42.0" width="94.0" height="94.0" fill="rgb(66,85,198)"/>
+<text x="397.0" y="94.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">-0.948</text>
+<text x="58" y="188.0" text-anchor="end" font-size="13.5" font-weight="700" fill="#111827">AP</text>
+<text x="209.0" y="440" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">AP</text>
+<rect x="68.0" y="136.0" width="94.0" height="94.0" fill="rgb(123,158,249)"/>
+<text x="115.0" y="188.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">-0.503</text>
+<rect x="162.0" y="136.0" width="94.0" height="94.0" fill="rgb(180,4,38)"/>
+<text x="209.0" y="188.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1.000</text>
+<rect x="256.0" y="136.0" width="94.0" height="94.0" fill="rgb(225,208,203)"/>
+<text x="303.0" y="188.0" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">0.093</text>
+<rect x="350.0" y="136.0" width="94.0" height="94.0" fill="rgb(242,149,120)"/>
+<text x="397.0" y="188.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">0.516</text>
+<text x="58" y="282.0" text-anchor="end" font-size="13.5" font-weight="700" fill="#111827">RH</text>
+<text x="303.0" y="440" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">RH</text>
+<rect x="68.0" y="230.0" width="94.0" height="94.0" fill="rgb(118,152,244)"/>
+<text x="115.0" y="282.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">-0.540</text>
+<rect x="162.0" y="230.0" width="94.0" height="94.0" fill="rgb(225,208,203)"/>
+<text x="209.0" y="282.0" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">0.093</text>
+<rect x="256.0" y="230.0" width="94.0" height="94.0" fill="rgb(180,4,38)"/>
+<text x="303.0" y="282.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1.000</text>
+<rect x="350.0" y="230.0" width="94.0" height="94.0" fill="rgb(239,169,145)"/>
+<text x="397.0" y="282.0" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">0.387</text>
+<text x="58" y="376.0" text-anchor="end" font-size="13.5" font-weight="700" fill="#111827">PE</text>
+<text x="397.0" y="440" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">PE</text>
+<rect x="68.0" y="324.0" width="94.0" height="94.0" fill="rgb(66,85,198)"/>
+<text x="115.0" y="376.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">-0.948</text>
+<rect x="162.0" y="324.0" width="94.0" height="94.0" fill="rgb(242,149,120)"/>
+<text x="209.0" y="376.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">0.516</text>
+<rect x="256.0" y="324.0" width="94.0" height="94.0" fill="rgb(239,169,145)"/>
+<text x="303.0" y="376.0" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">0.387</text>
+<rect x="350.0" y="324.0" width="94.0" height="94.0" fill="rgb(180,4,38)"/>
+<text x="397.0" y="376.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1.000</text>
+<rect x="68" y="42" width="376" height="376" fill="none" stroke="#1f2937" stroke-width="1.2"/>
+<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgb(180,4,38)"/><stop offset="12%" stop-color="rgb(212,79,80)"/><stop offset="25%" stop-color="rgb(244,154,123)"/><stop offset="38%" stop-color="rgb(232,188,172)"/><stop offset="50%" stop-color="rgb(221,221,221)"/><stop offset="62%" stop-color="rgb(172,190,235)"/><stop offset="75%" stop-color="rgb(123,159,249)"/><stop offset="88%" stop-color="rgb(91,118,220)"/><stop offset="100%" stop-color="rgb(59,76,192)"/></linearGradient></defs>
+<rect x="472" y="66" width="20" height="328" fill="url(#cg)" stroke="#374151" stroke-width="1"/>
+<line x1="492" y1="66.0" x2="496" y2="66.0" stroke="#374151"/>
+<text x="500" y="70.0" font-size="12" fill="#111827">1.00</text>
+<line x1="492" y1="148.0" x2="496" y2="148.0" stroke="#374151"/>
+<text x="500" y="152.0" font-size="12" fill="#111827">0.50</text>
+<line x1="492" y1="230.0" x2="496" y2="230.0" stroke="#374151"/>
+<text x="500" y="234.0" font-size="12" fill="#111827">0.00</text>
+<line x1="492" y1="312.0" x2="496" y2="312.0" stroke="#374151"/>
+<text x="500" y="316.0" font-size="12" fill="#111827">-0.50</text>
+<line x1="492" y1="394.0" x2="496" y2="394.0" stroke="#374151"/>
+<text x="500" y="398.0" font-size="12" fill="#111827">-1.00</text>
+</svg>

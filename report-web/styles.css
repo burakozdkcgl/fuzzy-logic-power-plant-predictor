@@ -1,0 +1,842 @@
+/* =========================================================================
+   BİM466 Fuzzy Logic Course Project Report — Conventional Academic Stylesheet
+   Clean University Report Layout (A4 Print & Live Browser Preview)
+   ========================================================================= */
+
+:root {
+  --ink: #111827;
+  --ink-muted: #374151;
+  --ink-subtle: #4b5563;
+  --rule-dark: #1f2937;
+  --rule-light: #d1d5db;
+  --rule-hairline: #e5e7eb;
+  --surface-subtle: #f9fafb;
+  --surface-header: #f3f4f6;
+  --desk-bg: #e5e7eb;
+  --link-color: #1f2937;
+
+  --font-body: "Times New Roman", "Liberation Serif", Georgia, Times, serif;
+  --font-mono: "Consolas", "Liberation Mono", "Courier New", monospace;
+  --font-ui: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 10pt;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--desk-bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.29;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================================
+   BROWSER PREVIEW TOOLBAR & OUTLINE SIDEBAR (HIDDEN WHEN PRINTING / PDF)
+   ========================================================================= */
+.web-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 20px;
+  background: #1f2937;
+  color: #f9fafb;
+  font-family: var(--font-ui);
+  border-bottom: 1px solid #374151;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.toolbar-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background: #374151;
+  border: 1px solid #4b5563;
+  color: #f9fafb;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.toolbar-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e5e7eb;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d1d5db;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+}
+
+.live-pill.disconnected .live-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+}
+
+.toolbar-select {
+  background: #374151;
+  color: #f9fafb;
+  border: 1px solid #4b5563;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-family: var(--font-ui);
+  cursor: pointer;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid #4b5563;
+  background: #374151;
+  color: #f9fafb;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toolbar-btn:hover {
+  background: #4b5563;
+}
+
+.toolbar-btn-primary {
+  background: #111827;
+  border-color: #9ca3af;
+}
+
+.toolbar-btn-primary:hover {
+  background: #263142;
+}
+
+.workspace-shell {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 24px 20px 48px;
+}
+
+.nav-rail {
+  position: sticky;
+  top: 64px;
+  width: 245px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 1px solid var(--rule-light);
+  padding: 14px 14px 16px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+  max-height: calc(100vh - 84px);
+  overflow-y: auto;
+}
+
+.nav-rail.collapsed {
+  display: none;
+}
+
+.nav-rail-heading {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-subtle);
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.nav-rail ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-rail li {
+  margin: 2px 0;
+}
+
+.nav-rail a {
+  display: block;
+  padding: 3.5px 6px;
+  color: var(--ink);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  line-height: 1.3;
+}
+
+.nav-rail a:hover {
+  background: var(--surface-subtle);
+  border-left-color: var(--rule-dark);
+}
+
+.nav-rail .nav-sub {
+  padding-left: 16px;
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+}
+
+/* =========================================================================
+   A4 REPORT PAPER CONTAINER
+   ========================================================================= */
+.report-document {
+  width: 210mm;
+  max-width: 100%;
+  background: #ffffff;
+  padding: 15mm 16mm;
+  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.1);
+}
+
+.screen-page-sep {
+  border: none;
+  border-top: 1px dashed #d1d5db;
+  margin: 24pt 0;
+}
+
+/* =========================================================================
+   TRADITIONAL UNIVERSITY COVER PAGE
+   ========================================================================= */
+.cover-section {
+  display: block;
+  background: #ffffff;
+  color: #000000;
+  font-family: "Times New Roman", Times, serif;
+  text-align: center;
+  padding: 24mm 8mm 18mm;
+  break-after: page;
+  page-break-after: always;
+}
+
+.cover-section p {
+  text-align: center;
+  color: #000000;
+  margin: 0;
+}
+
+.cover-institution {
+  line-height: 1.45;
+  margin-bottom: 24pt;
+}
+
+.cover-univ {
+  font-size: 15pt;
+  font-weight: 700;
+  margin-bottom: 3pt !important;
+}
+
+.cover-faculty,
+.cover-dept {
+  font-size: 12pt;
+  font-weight: 400;
+}
+
+.cover-course-block {
+  line-height: 1.45;
+  margin-bottom: 30pt;
+}
+
+.cover-course {
+  font-size: 13pt;
+  font-weight: 700;
+  margin-bottom: 3pt !important;
+}
+
+.cover-doc-type {
+  font-size: 12.5pt;
+  font-weight: 400;
+}
+
+.cover-title-block {
+  max-width: 154mm;
+  margin: 0 auto 22pt;
+}
+
+.cover-main-title {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 19pt;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #000000;
+  margin: 0 0 8pt;
+}
+
+.cover-subtitle {
+  font-size: 13pt;
+  line-height: 1.35;
+  font-weight: 400;
+}
+
+.cover-group {
+  font-size: 12pt;
+  font-weight: 700;
+  margin-bottom: 14pt !important;
+}
+
+.cover-student-table {
+  width: 118mm;
+  max-width: 100%;
+  margin: 0 auto 24pt;
+  border-collapse: collapse;
+  background: #ffffff;
+  color: #000000;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 11pt;
+}
+
+.cover-student-table th,
+.cover-student-table td {
+  border: 0.75pt solid #000000;
+  padding: 5.5pt 10pt;
+  background: #ffffff;
+  color: #000000;
+}
+
+.cover-student-table th {
+  font-weight: 700;
+  text-align: left;
+}
+
+.cover-student-table td {
+  text-align: left;
+}
+
+.cover-student-table th:last-child,
+.cover-student-table td:last-child {
+  text-align: center;
+  width: 42mm;
+}
+
+.cover-meta-block {
+  font-size: 11.5pt;
+  line-height: 1.65;
+}
+
+/* =========================================================================
+   CONSISTENT HEADINGS, BODY TEXT & LISTS
+   ========================================================================= */
+.report-section {
+  margin-bottom: 6pt;
+}
+
+h1.section-heading,
+h1.plain-heading {
+  font-family: var(--font-body);
+  font-size: 12.5pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 8.5pt 0 3pt;
+  padding-bottom: 2pt;
+  border-bottom: 1pt solid var(--rule-dark);
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.report-section:first-child > h1.section-heading,
+.report-section:first-child > h1.plain-heading,
+.back-matter > h1.plain-heading {
+  margin-top: 0;
+}
+
+.sec-num {
+  margin-right: 0.5em;
+}
+
+h2.subsection-heading {
+  font-family: var(--font-body);
+  font-size: 10.6pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 5.5pt 0 2pt;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 3.5pt;
+  text-align: justify;
+  hyphens: auto;
+  orphans: 3;
+  widows: 3;
+}
+
+.keep-next {
+  break-after: avoid;
+  page-break-after: avoid;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.keep-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.keywords-line {
+  font-size: 9.5pt;
+  margin-top: 6pt;
+  text-align: left;
+}
+
+ul.report-list,
+ol.report-list {
+  margin: 2pt 0 3.5pt;
+  padding-left: 16pt;
+}
+
+ul.report-list li,
+ol.report-list li {
+  margin-bottom: 1.5pt;
+  text-align: justify;
+  orphans: 2;
+  widows: 2;
+}
+
+code,
+.tt {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+a.cite-link,
+a.ref-link {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+a.cite-link:hover,
+a.ref-link:hover {
+  text-decoration: underline;
+}
+
+a.url-link {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.lead-label {
+  font-weight: 700;
+  margin: 5pt 0 2pt;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* =========================================================================
+   CONSISTENT ACADEMIC TABLES (BOOKTABS STYLE)
+   ========================================================================= */
+.table-block {
+  margin: 4pt 0 5.5pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.table-block.split-rows {
+  break-inside: auto;
+  page-break-inside: auto;
+}
+
+table.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.6pt;
+  border-top: 1.2pt solid var(--rule-dark);
+  border-bottom: 1.2pt solid var(--rule-dark);
+}
+
+table.report-table thead {
+  display: table-header-group;
+}
+
+table.report-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+tbody.table-row-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.report-table.tiny-rules {
+  font-size: 8.7pt;
+  font-variant-numeric: tabular-nums;
+}
+
+table.report-table thead tr {
+  background: var(--surface-header);
+  color: var(--ink);
+  border-bottom: 0.8pt solid var(--rule-dark);
+}
+
+table.report-table th {
+  font-weight: 700;
+  padding: 2.8pt 4.5pt;
+  text-align: left;
+}
+
+table.report-table td {
+  padding: 2pt 4.5pt;
+  vertical-align: middle;
+  border-bottom: 0.4pt solid var(--rule-hairline);
+}
+
+table.report-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+table.report-table tbody tr.row-divider td {
+  border-top: 0.7pt solid var(--rule-dark);
+}
+
+table.report-table.tiny-rules th,
+table.report-table.tiny-rules td {
+  padding: 2.3pt 4.5pt;
+  white-space: nowrap;
+}
+
+.ta-center {
+  text-align: center !important;
+}
+
+.ta-right {
+  text-align: right !important;
+}
+
+.ta-left {
+  text-align: left !important;
+}
+
+.rules-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8pt;
+  align-items: start;
+}
+
+/* =========================================================================
+   FIGURES & SUBFIGURES
+   ========================================================================= */
+.figure-block {
+  margin: 4pt 0 5.5pt;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.figure-block img {
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+}
+
+.subfigure-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8pt;
+  align-items: end;
+}
+
+.subfigure-row.eda-row {
+  grid-template-columns: 1.18fr 0.96fr;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.subfigure-item {
+  text-align: center;
+}
+
+/* =========================================================================
+   MATHEMATICAL FORMULAS
+   ========================================================================= */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 2.5pt 0;
+}
+
+.eq-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2.2pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-group .eq-row {
+  margin: 1.5pt 0;
+}
+
+.eq-body {
+  text-align: center;
+  font-size: 9.8pt;
+  padding: 1.5pt 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+}
+
+math {
+  font-family: "Cambria Math", "Latin Modern Math", "STIX Two Math", "Times New Roman", serif;
+  font-size: 1.02em;
+}
+
+.math-var {
+  font-style: italic;
+}
+
+.math-sym-bold {
+  font-weight: 700;
+}
+
+/* =========================================================================
+   REFERENCES & APPENDICES
+   ========================================================================= */
+.back-matter {
+  break-before: page;
+  page-break-before: always;
+}
+
+ol.ref-list {
+  list-style: none;
+  padding: 0;
+  margin: 6pt 0;
+  font-size: 9.2pt;
+  line-height: 1.44;
+}
+
+ol.ref-list li {
+  display: grid;
+  grid-template-columns: 24pt 1fr;
+  gap: 4pt;
+  margin-bottom: 4.5pt;
+  text-align: left;
+}
+
+.ref-key {
+  color: var(--ink);
+}
+
+.page-break-before {
+  break-before: page;
+  page-break-before: always;
+}
+
+.code-frame {
+  background: var(--surface-subtle);
+  border: 0.6pt solid var(--rule-light);
+  padding: 4pt 6pt;
+  margin-top: 4pt;
+  overflow-x: visible;
+  break-inside: auto;
+  page-break-inside: auto;
+}
+
+.code-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: var(--font-mono);
+  font-size: 7.0pt;
+  line-height: 1.16;
+}
+
+.code-table tbody.code-fn-block {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.code-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.code-table td.ln {
+  width: 16pt;
+  padding: 0 4pt 0 0;
+  text-align: right;
+  color: #6b7280;
+  user-select: none;
+  vertical-align: top;
+}
+
+.code-table td.cl {
+  padding: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  color: var(--ink);
+}
+
+.kw {
+  font-weight: 700;
+}
+
+.cm {
+  color: var(--ink-subtle);
+  font-style: italic;
+}
+
+/* =========================================================================
+   RESPONSIVE PREVIEW ON NARROW SCREENS
+   ========================================================================= */
+@media screen and (max-width: 1080px) {
+  .workspace-shell {
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 12px 36px;
+  }
+
+  .nav-rail {
+    position: static;
+    width: 100%;
+    max-width: 210mm;
+    max-height: none;
+  }
+
+  .report-document {
+    width: 100%;
+    padding: 14mm 10mm;
+  }
+
+  .cover-section {
+    min-height: auto;
+    gap: 24pt;
+  }
+}
+
+/* =========================================================================
+   A4 PDF EXPORT & PRINT STYLES
+   Suppresses browser-generated URL/title/date headers & footers where supported
+   ========================================================================= */
+@page {
+  size: A4 portrait;
+  margin: 14mm 15mm 15mm 15mm;
+
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-center {
+    content: counter(page);
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 9pt;
+    color: #4b5563;
+  }
+  @bottom-right { content: none; }
+}
+
+@page :first {
+  @bottom-center { content: none; }
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .web-toolbar,
+  .nav-rail,
+  .screen-page-sep {
+    display: none !important;
+  }
+
+  .workspace-shell {
+    display: block;
+    padding: 0;
+    margin: 0;
+  }
+
+  .report-document {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+  }
+
+  .cover-section {
+    padding: 22mm 6mm 14mm;
+  }
+
+  .code-frame {
+    overflow: visible;
+    padding: 3pt 4.5pt;
+    margin-top: 3pt;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .code-table {
+    font-size: 7.0pt;
+    line-height: 1.16;
+  }
+
+  #app-b > h2.subsection-heading {
+    margin: 0 0 2pt;
+  }
+
+  #app-b > p {
+    margin: 0 0 3pt;
+  }
+}
