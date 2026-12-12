@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BİM466 Fuzzy Logic Course Project Report</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       WEB PREVIEW & PRINT TOOLBAR (Automatically hidden when printing / PDF)
+       ===================================================================== -->
+  <header class="web-toolbar">
+    <div class="toolbar-left">
+      <span class="toolbar-badge">Report Preview</span>
+      <span class="toolbar-title">BİM466 Fuzzy Logic — Course Project Report</span>
+    </div>
+    <div class="toolbar-actions">
+      <span id="live-pill" class="live-pill" title="Watches report-web/ for automatic refresh">
+        <span class="live-dot"></span>
+        <span id="live-status">Live Sync Active</span>
+      </span>
+      <select id="section-jump" class="toolbar-select" aria-label="Jump to report section">
+        <option value="">Jump to section…</option>
+        <option value="#cover">Cover Page</option>
+        <option value="#abstract">Abstract</option>
+        <option value="#sec-1">1 Introduction</option>
+        <option value="#sec-2">2 Dataset Description</option>
+        <option value="#sec-3">3 Input Selection and Fuzzification</option>
+        <option value="#sec-4">4 Mamdani Fuzzy Inference System</option>
+        <option value="#sec-5">5 Sugeno Fuzzy Inference System</option>
+        <option value="#sec-6">6 Experimental Design</option>
+        <option value="#sec-7">7 Experimental Results</option>
+        <option value="#sec-8">8 Discussion</option>
+        <option value="#sec-9">9 Team Member Contributions</option>
+        <option value="#sec-10">10 Conclusion</option>
+        <option value="#references">References</option>
+        <option value="#appendices">Appendices</option>
+      </select>
+      <button type="button" id="toggle-nav-btn" class="toolbar-btn">Outline</button>
+      <button type="button" id="print-btn" class="toolbar-btn toolbar-btn-primary" title="Export A4 PDF (disable 'Headers and footers' in your browser print dialog for clean output)">Print / Export PDF</button>
+    </div>
+  </header>
+
+  <div class="workspace-shell">
+    <!-- ===================================================================
+         QUICK SECTION OUTLINE SIDEBAR (Hidden on Print)
+         =================================================================== -->
+    <aside id="nav-rail" class="nav-rail" aria-label="Report Outline">
+      <div class="nav-rail-heading">Report Sections</div>
+      <ul>
+        <li><a href="#cover">Cover Page</a></li>
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#sec-1">1 Introduction</a></li>
+        <li><a class="nav-sub" href="#sec-1-1">Problem Definition</a></li>
+        <li><a class="nav-sub" href="#sec-1-2">Project Objectives</a></li>
+        <li><a class="nav-sub" href="#sec-1-3">System Overview</a></li>
+        <li><a class="nav-sub" href="#sec-1-4">Scope and Limitations</a></li>
+        <li><a href="#sec-2">2 Dataset Description</a></li>
+        <li><a class="nav-sub" href="#sec-2-1">Dataset Source and License</a></li>
+        <li><a class="nav-sub" href="#sec-2-2">Dataset Variables</a></li>
+        <li><a class="nav-sub" href="#sec-2-3">Data Preparation and Train–Test Split</a></li>
+        <li><a class="nav-sub" href="#sec-2-4">Data Quality and Outlier Analysis</a></li>
+        <li><a href="#sec-3">3 Input Selection and Fuzzification</a></li>
+        <li><a class="nav-sub" href="#sec-3-1">Input Selection</a></li>
+        <li><a class="nav-sub" href="#sec-3-2">Universes of Discourse</a></li>
+        <li><a class="nav-sub" href="#sec-3-3">Membership Functions and Parameter Selection</a></li>
+        <li><a class="nav-sub" href="#sec-3-4">Fuzzification Example</a></li>
+        <li><a href="#sec-4">4 Mamdani Fuzzy Inference System</a></li>
+        <li><a class="nav-sub" href="#sec-4-1">Output Membership Functions</a></li>
+        <li><a class="nav-sub" href="#sec-4-2">Mamdani Inference Process</a></li>
+        <li><a class="nav-sub" href="#sec-4-3">Fuzzy Rule Base</a></li>
+        <li><a class="nav-sub" href="#sec-4-4">Input–Output Surfaces</a></li>
+        <li><a href="#sec-5">5 Sugeno Fuzzy Inference System</a></li>
+        <li><a class="nav-sub" href="#sec-5-1">Rule Structure and Consequent Functions</a></li>
+        <li><a class="nav-sub" href="#sec-5-2">Parameter Determination</a></li>
+        <li><a class="nav-sub" href="#sec-5-3">Sugeno Inference Process</a></li>
+        <li><a class="nav-sub" href="#sec-5-4">Input–Output Surfaces</a></li>
+        <li><a href="#sec-6">6 Experimental Design</a></li>
+        <li><a class="nav-sub" href="#sec-6-1">Software and Hardware Environment</a></li>
+        <li><a class="nav-sub" href="#sec-6-2">Evaluation Metrics</a></li>
+        <li><a class="nav-sub" href="#sec-6-3">Test Procedure</a></li>
+        <li><a href="#sec-7">7 Experimental Results</a></li>
+        <li><a class="nav-sub" href="#sec-7-1">Performance Comparison</a></li>
+        <li><a class="nav-sub" href="#sec-7-2">Actual vs. Predicted Output</a></li>
+        <li><a class="nav-sub" href="#sec-7-3">Residual Analysis</a></li>
+        <li><a class="nav-sub" href="#sec-7-4">Sample Predictions</a></li>
+        <li><a href="#sec-8">8 Discussion</a></li>
+        <li><a class="nav-sub" href="#sec-8-1">Accuracy and Interpretability</a></li>
+        <li><a class="nav-sub" href="#sec-8-2">Surface Smoothness</a></li>
+        <li><a class="nav-sub" href="#sec-8-3">Membership Function Effects</a></li>
+        <li><a class="nav-sub" href="#sec-8-4">Rule Base Effects</a></li>
+        <li><a class="nav-sub" href="#sec-8-5">Computational Cost</a></li>
+        <li><a class="nav-sub" href="#sec-8-6">Advantages and Limitations</a></li>
+        <li><a href="#sec-9">9 Team Member Contributions</a></li>
+        <li><a href="#sec-10">10 Conclusion</a></li>
+        <li><a href="#references">References</a></li>
+        <li><a href="#appendices">Appendices</a></li>
+        <li><a class="nav-sub" href="#app-a">Appendix A – Complete Fuzzy Rule Base</a></li>
+        <li><a class="nav-sub" href="#app-b">Appendix B – Source Code</a></li>
+      </ul>
+    </aside>
+
+    <!-- ===================================================================
+         MAIN REPORT DOCUMENT (Conventional A4 Academic Layout)
+         =================================================================== -->
+    <main id="report-document" class="report-document">
+
+      <!-- =================================================================
+           COVER PAGE
+           ================================================================= -->
+      <section id="cover" class="cover-section" aria-label="Cover Page">
+        <div class="cover-institution">
+          <p class="cover-univ">Eskişehir Technical University</p>
+          <p class="cover-faculty">Faculty of Engineering</p>
+          <p class="cover-dept">Department of Computer Engineering</p>
+        </div>
+
+        <div class="cover-course-block">
+          <p class="cover-course">BİM466 – Fuzzy Logic</p>
+          <p class="cover-doc-type">Project Report</p>
+        </div>
+
+        <div class="cover-title-block">
+          <h1 class="cover-main-title">Power Plant Energy Output Prediction</h1>
+          <p class="cover-subtitle">Comparison of Mamdani and Sugeno Fuzzy Inference Systems</p>
+        </div>
+
+        <p class="cover-group">Group 6</p>
+
+        <table class="cover-student-table">
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Student ID</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>[Student 1 Name]</td>
+              <td>[Student 1 ID]</td>
+            </tr>
+            <tr>
+              <td>[Student 2 Name]</td>
+              <td>[Student 2 ID]</td>
+            </tr>
+            <tr>
+              <td>[Student 3 Name]</td>
+              <td>[Student 3 ID]</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="cover-meta-block">
+          <p><strong>Instructor:</strong> [Instructor Name]</p>
+          <p><strong>Submission Date:</strong> [Submission Date]</p>
+        </div>
+      </section>
+
+      <hr class="screen-page-sep" />
+
+      <!-- =================================================================
+           MAIN REPORT BODY (ABSTRACT + SECTIONS 1 – 10, CONTINUOUS FLOW)
+           ================================================================= -->
+      <div class="report-body">
+
+        <!-- ===============================================================
+             ABSTRACT
+             =============================================================== -->
+        <section id="abstract" class="report-section" aria-labelledby="abstract-heading">
+          <h1 id="abstract-heading" class="plain-heading">Abstract</h1>
+          <p>
+            The aim of this project is to predict the electrical energy output of a combined cycle power plant and compare the performance of Mamdani and Sugeno fuzzy inference systems. The Combined Cycle Power Plant dataset from the UCI Machine Learning Repository was used in this study. After removing duplicate records, 9,527 samples remained. The dataset was divided into 70% training data and 30% test data.
+          </p>
+          <p>
+            Ambient temperature, ambient pressure, and relative humidity were selected as input variables. Each input was divided into three fuzzy sets: Low, Medium, and High. Both systems used the same input membership functions and 27 fuzzy rules. The Mamdani system used centroid defuzzification, while the first-order Sugeno system used linear equations and a weighted average to calculate the output.
+          </p>
+          <p>
+            The performance of both systems was evaluated using MAE, RMSE, <span class="math-var">R</span><sup>2</sup>, and average execution time. The Sugeno system achieved a lower prediction error and faster execution time. However, the Mamdani system provided rules that were easier to understand and interpret. Based on the experimental results, Sugeno was found to be more suitable for this prediction problem.
+          </p>
+        </section>
+
+        <!-- ===============================================================
+             1 INTRODUCTION
+             =============================================================== -->
+        <section id="sec-1" class="report-section">
+          <h1 class="section-heading"><span class="sec-num">1</span> Introduction</h1>
+
+          <h2 id="sec-1-1" class="subsection-heading">Problem Definition</h2>
+          <p>
+            A combined cycle power plant generates electricity using gas and steam turbines, and its power output varies with environmental conditions such as temperature, air pressure, and humidity. Predicting power output helps estimate plant performance under different operating conditions, although the relationships among these variables are nonlinear. In this project, fuzzy logic is used to model these relationships and predict the electrical energy output.
+          </p>
+
+          <h2 id="sec-1-2" class="subsection-heading">Project Objectives</h2>
+          <p class="keep-next">
+            The main objective of this project is to develop and compare two fuzzy inference systems under the same conditions using the same dataset and input variables to evaluate prediction accuracy, execution time, and interpretability:
+          </p>
+          <ul class="report-list">
+            <li><strong>Mamdani FIS:</strong> Uses fuzzy rules, output membership functions, and centroid defuzzification to predict power output.</li>
+            <li><strong>Sugeno FIS:</strong> Uses the same input membership functions and rule conditions, but calculates the output using linear equations and a weighted average.</li>
+          </ul>
+
+          <h2 id="sec-1-3" class="subsection-heading">System Overview</h2>
+          <p class="keep-next">
+            Both systems receive ambient temperature (<span class="math-var">AT</span>), ambient pressure (<span class="math-var">AP</span>), and relative humidity (<span class="math-var">RH</span>) as inputs, convert them into fuzzy membership values, and process them through 27 fuzzy rules. Each system computes a numerical electrical power output (<span class="math-var">PE</span>) prediction using its own inference method, which is then evaluated against actual dataset values, as illustrated in the system overview diagram.
+          </p>
+
+          <figure id="fig-arch" class="figure-block">
+            <svg viewBox="0 0 844 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig1-svg-title" style="width: 100%; max-width: 156mm; height: auto; display: block; margin: 0 auto;">
+              <title id="fig1-svg-title">Overview of the Mamdani and Sugeno prediction systems</title>
+              <defs>
+                <marker id="flow-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                  <polygon points="0 0, 8 3, 0 6" fill="#1f2937" />
+                </marker>
+              </defs>
+
+              <!-- Stage 1: Input Data -->
+              <rect x="8" y="61" width="96" height="68" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.3" />
+              <text x="56" y="90" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="13" font-weight="700" fill="#111827">Input Data</text>
+              <text x="56" y="109" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="11.5" fill="#374151">AT, AP, RH</text>
+
+              <line x1="104" y1="95" x2="122" y2="95" stroke="#1f2937" stroke-width="1.3" marker-end="url(#flow-arrow)" />
+
+              <!-- Stage 2: Fuzzification -->
+              <rect x="124" y="61" width="116" height="68" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.3" />
+              <text x="182" y="90" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="13" font-weight="700" fill="#111827">Fuzzification</text>
+              <text x="182" y="109" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="11.5" fill="#374151">Low, Medium, High</text>
+
+              <line x1="240" y1="95" x2="258" y2="95" stroke="#1f2937" stroke-width="1.3" marker-end="url(#flow-arrow)" />
+
+              <!-- Stage 3: 27 Fuzzy Rules -->
+              <rect x="260" y="61" width="110" height="68" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.3" />
+              <text x="315" y="99" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="13" font-weight="700" fill="#111827">27 Fuzzy Rules</text>
+
+              <!-- Split to Parallel Branches -->
+              <line x1="370" y1="95" x2="386" y2="95" stroke="#1f2937" stroke-width="1.3" />
+              <line x1="386" y1="45" x2="386" y2="145" stroke="#1f2937" stroke-width="1.3" />
+              <line x1="386" y1="45" x2="404" y2="45" stroke="#1f2937" stroke-width="1.3" marker-end="url(#flow-arrow)" />
+              <line x1="386" y1="145" x2="404" y2="145" stroke="#1f2937" stroke-width="1.3" marker-end="url(#flow-arrow)" />
+
+              <!-- Branch 1: Mamdani FIS -->
+              <rect x="406" y="17" width="104" height="56" rx="2" fill="#f9fafb" stroke="#1f2937" stroke-width="1.3" />
+              <text x="458" y="49" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="13" font-weight="700" fill="#111827">Mamdani FIS</text>
+
+              <line x1="510" y1="45" x2="530" y2="45" stroke="#1f2937" stroke-width="1.3" marker-end="url(#flow-arrow)" />
+
+              <rect x="532" y="17" width="164" height="56" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.3" />
+              <text x="614" y="40" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12" fill="#111827">Fuzzy output sets and</text>
+              <text x="614" y="57" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12" fill="#111827">centroid defuzzification</text>
+
+              <!-- Branch 2: Sugeno FIS -->
+              <rect x="406" y="117" width="104" height="56" rx="2" fill="#f9fafb" stroke="#1f2937" stroke-width="1.3" />
+              <text x="458" y="149" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="13" font-weight="700" fill="#111827">Sugeno FIS</text>
+
+              <line x1="510" y1="145" x2="530" y2="145" stroke="#1f2937" stroke-width="1.3" marker-end="url(#flow-arrow)" />
+
+              <rect x="532" y="117" width="164" height="56" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.3" />
+              <text x="614" y="140" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12" fill="#111827">Linear equations and</text>
+              <text x="614" y="157" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12" fill="#111827">weighted average</text>
+
+              <!-- Merge to Prediction and Evaluation -->
+              <line x1="696" y1="45" x2="712" y2="45" stroke="#1f2937" stroke-width="1.3" />
+              <line x1="696" y1="145" x2="712" y2="145" stroke="#1f2937" stroke-width="1.3" />
+              <line x1="712" y1="45" x2="712" y2="145" stroke="#1f2937" stroke-width="1.3" />
+              <line x1="712" y1="95" x2="728" y2="95" stroke="#1f2937" stroke-width="1.3" marker-end="url(#flow-arrow)" />
+
+              <!-- Stage 6: Prediction and Evaluation -->
+              <rect x="730" y="61" width="106" height="68" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.3" />
+              <text x="783" y="90" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12.5" font-weight="700" fill="#111827">Prediction and</text>
+              <text x="783" y="108" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12.5" font-weight="700" fill="#111827">Evaluation</text>
+            </svg>
+          </figure>
+
+          <h2 id="sec-1-4" class="subsection-heading">Scope and Limitations</h2>
+          <p>
+            This project predicts power output using three input variables and one output variable. Exhaust vacuum (<span class="math-var">V</span>) is excluded because the project requires exactly three inputs, which may limit prediction accuracy since exhaust vacuum is also related to power output. Furthermore, performance is evaluated solely on the selected dataset rather than in an operational power plant, so the conclusions are limited to these experimental results.
+          </p>
+        </section>
+
+        <!-- ===============================================================
+             2 DATASET DESCRIPTION
+             =============================================================== -->
+        <section id="sec-2" class="report-section">
+          <h1 class="section-heading"><span class="sec-num">2</span> Dataset Description</h1>
+
+          <h2 id="sec-2-1" class="subsection-heading">Dataset Source and License</h2>
+          <p>
+            The Combined Cycle Power Plant dataset was obtained from the UCI Machine Learning Repository (originally introduced by Kaya, Tüfekci, and Gürgen). It contains 9,568 hourly observations collected between 2006 and 2011 under full-load operating conditions and is available under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.
+          </p>
+
+          <h2 id="sec-2-2" class="subsection-heading">Dataset Variables</h2>
+          <p class="keep-next">
+            The original dataset contains four numerical input variables and one numerical target variable. Ambient temperature (<span class="math-var">AT</span>), ambient pressure (<span class="math-var">AP</span>), and relative humidity (<span class="math-var">RH</span>) were selected as inputs, electrical energy output (<span class="math-var">PE</span>) was selected as the target, and exhaust vacuum (<span class="math-var">V</span>) was excluded because the project requires three inputs. All variables in the original dataset, along with their units, ranges, and roles, are summarized next.
+          </p>
+
+          <div id="tab-variables" class="table-block">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th class="ta-center" style="width: 12%;">Variable</th>
+                  <th>Description</th>
+                  <th class="ta-center" style="width: 12%;">Unit</th>
+                  <th class="ta-center" style="width: 22%;">Range</th>
+                  <th class="ta-center" style="width: 18%;">Role</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ta-center"><span class="math-var">AT</span></td>
+                  <td>Ambient Temperature</td>
+                  <td class="ta-center">&deg;C</td>
+                  <td class="ta-center">[1.81, 37.11]</td>
+                  <td class="ta-center">Input</td>
+                </tr>
+                <tr>
+                  <td class="ta-center"><span class="math-var">V</span></td>
+                  <td>Exhaust Vacuum</td>
+                  <td class="ta-center">cm Hg</td>
+                  <td class="ta-center">[25.36, 81.56]</td>
+                  <td class="ta-center">Not used</td>
+                </tr>
+                <tr>
+                  <td class="ta-center"><span class="math-var">AP</span></td>
+                  <td>Ambient Pressure</td>
+                  <td class="ta-center">hPa</td>
+                  <td class="ta-center">[992.89, 1033.30]</td>
+                  <td class="ta-center">Input</td>
+                </tr>
+                <tr>
+                  <td class="ta-center"><span class="math-var">RH</span></td>
+                  <td>Relative Humidity</td>
+                  <td class="ta-center">%</td>
+                  <td class="ta-center">[25.56, 100.16]</td>
+                  <td class="ta-center">Input</td>
+                </tr>
+                <tr>
+                  <td class="ta-center"><span class="math-var">PE</span></td>
+                  <td>Net Hourly Output (Target)</td>
+                  <td class="ta-center">MW</td>
+                  <td class="ta-center">[420.26, 495.76]</td>
+                  <td class="ta-center">Target</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="sec-2-3" class="subsection-heading">Data Preparation and Train–Test Split</h2>
+          <p class="keep-next">
+            After removing 41 duplicate records from the 9,568 original observations, 9,527 samples remained. The cleaned dataset was split into 70% training data (6,668 samples) and 30% test data (2,859 samples) using a fixed random seed of 42. Both fuzzy systems used this identical training–test partition to ensure a fair comparison; descriptive statistics for the 6,668 training samples are summarized next.
+          </p>
+
+          <div id="tab-train-stats" class="table-block">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th class="ta-right">Count</th>
+                  <th class="ta-right">Mean</th>
+                  <th class="ta-right">Std</th>
+                  <th class="ta-right">Min</th>
+                  <th class="ta-right">25%</th>
+                  <th class="ta-right">Median</th>
+                  <th class="ta-right">75%</th>
+                  <th class="ta-right">Max</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="math-var">AT</span> (&deg;C)</td>
+                  <td class="ta-right">6,668</td>
+                  <td class="ta-right">19.69</td>
+                  <td class="ta-right">7.39</td>
+                  <td class="ta-right">1.81</td>
+                  <td class="ta-right">13.67</td>
+                  <td class="ta-right">20.52</td>
+                  <td class="ta-right">25.61</td>
+                  <td class="ta-right">37.11</td>
+                </tr>
+                <tr>
+                  <td><span class="math-var">AP</span> (hPa)</td>
+                  <td class="ta-right">6,668</td>
+                  <td class="ta-right">1013.23</td>
+                  <td class="ta-right">5.93</td>
+                  <td class="ta-right">992.89</td>
+                  <td class="ta-right">1009.12</td>
+                  <td class="ta-right">1012.90</td>
+                  <td class="ta-right">1017.17</td>
+                  <td class="ta-right">1033.30</td>
+                </tr>
+                <tr>
+                  <td><span class="math-var">RH</span> (%)</td>
+                  <td class="ta-right">6,668</td>
+                  <td class="ta-right">73.27</td>
+                  <td class="ta-right">14.67</td>
+                  <td class="ta-right">26.30</td>
+                  <td class="ta-right">63.31</td>
+                  <td class="ta-right">74.90</td>
+                  <td class="ta-right">84.84</td>
+                  <td class="ta-right">100.16</td>
+                </tr>
+                <tr>
+                  <td><span class="math-var">PE</span> (MW)</td>
+                  <td class="ta-right">6,668</td>
+                  <td class="ta-right">454.26</td>
+                  <td class="ta-right">16.96</td>
+                  <td class="ta-right">420.26</td>
+                  <td class="ta-right">439.91</td>
+                  <td class="ta-right">451.38</td>
+                  <td class="ta-right">468.09</td>
+                  <td class="ta-right">495.76</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure id="fig-eda" class="figure-block">
+            <div class="subfigure-row eda-row">
+              <div id="fig-distrib" class="subfigure-item">
+                <img src="assets/figures/feature_distributions.svg" alt="Density distributions histograms" style="max-height: 50mm; width: auto;" />
+              </div>
+              <div id="fig-corr" class="subfigure-item">
+                <img src="assets/figures/correlation_heatmap.svg" alt="Pearson correlation matrix on training set" style="max-height: 49mm; width: auto;" />
+              </div>
+            </div>
+          </figure>
+
+          <p>
+            The training variable distributions (left) and correlation matrix (right) show that ambient temperature (<span class="math-var">AT</span>) has the strongest correlation with <span class="math-var">PE</span> (&minus;0.948), whereas ambient pressure (<span class="math-var">AP</span>, 0.516) and relative humidity (<span class="math-var">RH</span>, 0.387) show positive correlations.
+          </p>
+
+          <h2 id="sec-2-4" class="subsection-heading">Data Quality and Outlier Analysis</h2>
+          <p class="keep-next">
+            All selected variables are numerical (<code>float64</code>) with zero missing entries. Potential outliers in the training data were checked using Tukey's 1.5 &times; Interquartile Range (IQR) rule, identifying 69 outlier values in <span class="math-var">AP</span>, 10 in <span class="math-var">RH</span>, and none in <span class="math-var">AT</span> or <span class="math-var">PE</span>. All outliers were retained because statistically unusual measurements are not necessarily errors. Missing value counts (original dataset) and 1.5 &times; IQR statistics (training data) are summarized next.
+          </p>
+
+          <div id="tab-outliers" class="table-block">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th class="ta-center">Type</th>
+                  <th class="ta-center">Missing</th>
+                  <th class="ta-right">IQR</th>
+                  <th class="ta-right">Lower Fence</th>
+                  <th class="ta-right">Upper Fence</th>
+                  <th class="ta-right">Outliers</th>
+                  <th class="ta-right">Pct</th>
+                  <th class="ta-center">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="math-var">AT</span></td>
+                  <td class="ta-center"><code>float64</code></td>
+                  <td class="ta-center">0</td>
+                  <td class="ta-right">11.94</td>
+                  <td class="ta-right">&minus;4.24</td>
+                  <td class="ta-right">43.52</td>
+                  <td class="ta-right">0</td>
+                  <td class="ta-right">0.00%</td>
+                  <td class="ta-center">Retained</td>
+                </tr>
+                <tr>
+                  <td><span class="math-var">AP</span></td>
+                  <td class="ta-center"><code>float64</code></td>
+                  <td class="ta-center">0</td>
+                  <td class="ta-right">8.05</td>
+                  <td class="ta-right">997.04</td>
+                  <td class="ta-right">1029.25</td>
+                  <td class="ta-right">69</td>
+                  <td class="ta-right">1.03%</td>
+                  <td class="ta-center">Retained</td>
+                </tr>
+                <tr>
+                  <td><span class="math-var">RH</span></td>
+                  <td class="ta-center"><code>float64</code></td>
+                  <td class="ta-center">0</td>
+                  <td class="ta-right">21.53</td>
+                  <td class="ta-right">31.02</td>
+                  <td class="ta-right">117.14</td>
+                  <td class="ta-right">10</td>
+                  <td class="ta-right">0.15%</td>
+                  <td class="ta-center">Retained</td>
+                </tr>
+                <tr>
+                  <td><span class="math-var">PE</span></td>
+                  <td class="ta-center"><code>float64</code></td>
+                  <td class="ta-center">0</td>
+                  <td class="ta-right">28.18</td>
+                  <td class="ta-right">397.64</td>
+                  <td class="ta-right">510.36</td>
+                  <td class="ta-right">0</td>
+                  <td class="ta-right">0.00%</td>
+                  <td class="ta-center">Retained</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             3 INPUT SELECTION AND FUZZIFICATION
+             =============================================================== -->
+        <section id="sec-3" class="report-section">
+          <h1 class="section-heading"><span class="sec-num">3</span> Input Selection and Fuzzification</h1>
+
+          <h2 id="sec-3-1" class="subsection-heading">Input Selection</h2>
+          <p>
+            Ambient temperature (<span class="math-var">AT</span>), ambient pressure (<span class="math-var">AP</span>), and relative humidity (<span class="math-var">RH</span>) were selected as the three input variables, matching the recommended inputs for this topic and supported by the correlation results in Section <a class="ref-link" href="#sec-2">2</a>. Fuzzification maps numerical input values to membership degrees between 0 and 1 across linguistic categories.
+          </p>
+
+          <h2 id="sec-3-2" class="subsection-heading">Universes of Discourse</h2>
+          <p>
+            The universes of discourse were determined from the training data bounds as
+            <span class="math-var">U<sub>AT</sub></span> = [1, 38] &deg;C,
+            <span class="math-var">U<sub>AP</sub></span> = [992, 1034] hPa, and
+            <span class="math-var">U<sub>RH</sub></span> = [26, 100] %.
+            Each input variable shares three linguistic terms: <span class="math-var">L</span> = {Low, Medium, High}.
+          </p>
+
+          <h2 id="sec-3-3" class="subsection-heading">Membership Functions and Parameter Selection</h2>
+          <p>
+            Trapezoidal membership functions were used for Low and High near the lower and upper boundaries, and triangular membership functions were used for Medium around the median. Parameters were set using the training 25th percentile (<span class="math-var">Q</span><sub>1</sub>), median (<span class="math-var">Q</span><sub>2</sub>), and 75th percentile (<span class="math-var">Q</span><sub>3</sub>).
+          </p>
+
+          <div class="eq-group">
+            <div class="eq-row">
+              <div class="eq-body">
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <msub><mi>&#x03BC;</mi><mtext>tri</mtext></msub>
+                  <mo>(</mo><mi>x</mi><mo>;</mo><mspace width="0.15em"/><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>)</mo>
+                  <mo>=</mo>
+                  <mo>max</mo>
+                  <mrow>
+                    <mo>(</mo>
+                    <mn>0</mn><mo>,</mo><mspace width="0.2em"/>
+                    <mo>min</mo>
+                    <mrow>
+                      <mo>(</mo>
+                      <mfrac><mrow><mi>x</mi><mo>&#x2212;</mo><mi>a</mi></mrow><mrow><mi>b</mi><mo>&#x2212;</mo><mi>a</mi></mrow></mfrac>
+                      <mo>,</mo><mspace width="0.2em"/>
+                      <mfrac><mrow><mi>c</mi><mo>&#x2212;</mo><mi>x</mi></mrow><mrow><mi>c</mi><mo>&#x2212;</mo><mi>b</mi></mrow></mfrac>
+                      <mo>)</mo>
+                    </mrow>
+                    <mo>)</mo>
+                  </mrow>
+                </math>
+              </div>
+            </div>
+
+            <div class="eq-row">
+              <div class="eq-body">
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <msub><mi>&#x03BC;</mi><mtext>trap</mtext></msub>
+                  <mo>(</mo><mi>x</mi><mo>;</mo><mspace width="0.15em"/><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>)</mo>
+                  <mo>=</mo>
+                  <mo>max</mo>
+                  <mrow>
+                    <mo>(</mo>
+                    <mn>0</mn><mo>,</mo><mspace width="0.2em"/>
+                    <mo>min</mo>
+                    <mrow>
+                      <mo>(</mo>
+                      <mi>L</mi><mo>(</mo><mi>x</mi><mo>)</mo>
+                      <mo>,</mo><mspace width="0.2em"/><mn>1</mn><mo>,</mo><mspace width="0.2em"/>
+                      <mi>R</mi><mo>(</mo><mi>x</mi><mo>)</mo>
+                      <mo>)</mo>
+                    </mrow>
+                    <mo>)</mo>
+                  </mrow>
+                </math>
+              </div>
+            </div>
+            <div class="eq-row">
+              <div class="eq-body">
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <mi>L</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo>
+                  <mrow>
+                    <mo>{</mo>
+                    <mtable columnalign="left">
+                      <mtr>
+                        <mtd><mn>1</mn><mo>,</mo></mtd>
+                        <mtd><mtext>if</mtext><mspace width="0.28em"/><mi>a</mi><mo>=</mo><mi>b</mi></mtd>
+                      </mtr>
+                      <mtr>
+                        <mtd><mfrac><mrow><mi>x</mi><mo>&#x2212;</mo><mi>a</mi></mrow><mrow><mi>b</mi><mo>&#x2212;</mo><mi>a</mi></mrow></mfrac><mo>,</mo></mtd>
+                        <mtd><mtext>if</mtext><mspace width="0.28em"/><mi>a</mi><mo>&lt;</mo><mi>b</mi></mtd>
+                      </mtr>
+                    </mtable>
+                  </mrow>
+                  <mspace width="1.8em"/>
+                  <mi>R</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo>
+                  <mrow>
+                    <mo>{</mo>
+                    <mtable columnalign="left">
+                      <mtr>
+                        <mtd><mn>1</mn><mo>,</mo></mtd>
+                        <mtd><mtext>if</mtext><mspace width="0.28em"/><mi>c</mi><mo>=</mo><mi>d</mi></mtd>
+                      </mtr>
+                      <mtr>
+                        <mtd><mfrac><mrow><mi>d</mi><mo>&#x2212;</mo><mi>x</mi></mrow><mrow><mi>d</mi><mo>&#x2212;</mo><mi>c</mi></mrow></mfrac><mo>,</mo></mtd>
+                        <mtd><mtext>if</mtext><mspace width="0.28em"/><mi>c</mi><mo>&lt;</mo><mi>d</mi></mtd>
+                      </mtr>
+                    </mtable>
+                  </mrow>
+                </math>
+              </div>
+            </div>
+          </div>
+
+          <p>
+            Here, <span class="math-var">&mu;</span>(<span class="math-var">x</span>) is the membership degree of input <span class="math-var">x</span>, and <span class="math-var">a</span>, <span class="math-var">b</span>, <span class="math-var">c</span>, and <span class="math-var">d</span> define the shape and boundaries. For shoulder trapezoids (<span class="math-var">a</span> = <span class="math-var">b</span> or <span class="math-var">c</span> = <span class="math-var">d</span>), setting <span class="math-var">L</span>(<span class="math-var">x</span>) = 1 or <span class="math-var">R</span>(<span class="math-var">x</span>) = 1 avoids division by zero and gives full membership (1.0) at and beyond the outer bounds.
+          </p>
+
+          <div id="tab-mf-general" class="table-block" style="width: 72%; margin-left: auto; margin-right: auto;">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Linguistic Term</th>
+                  <th class="ta-center">Function Type</th>
+                  <th class="ta-center">Parameters</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Low</td>
+                  <td class="ta-center">Trapezoidal</td>
+                  <td class="ta-center">[<span class="math-var">L</span>, <span class="math-var">L</span>, <span class="math-var">Q</span><sub>1</sub>, <span class="math-var">Q</span><sub>2</sub>]</td>
+                </tr>
+                <tr>
+                  <td>Medium</td>
+                  <td class="ta-center">Triangular</td>
+                  <td class="ta-center">[<span class="math-var">Q</span><sub>1</sub>, <span class="math-var">Q</span><sub>2</sub>, <span class="math-var">Q</span><sub>3</sub>]</td>
+                </tr>
+                <tr>
+                  <td>High</td>
+                  <td class="ta-center">Trapezoidal</td>
+                  <td class="ta-center">[<span class="math-var">Q</span><sub>2</sub>, <span class="math-var">Q</span><sub>3</sub>, <span class="math-var">U</span>, <span class="math-var">U</span>]</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="keep-next">
+            Here, <span class="math-var">L</span> and <span class="math-var">U</span> denote the lower and upper input range limits, and <span class="math-var">Q</span><sub>1</sub>, <span class="math-var">Q</span><sub>2</sub>, and <span class="math-var">Q</span><sub>3</sub> are the training quartiles. In the implementation, the upper boundary of <span class="math-var">RH</span> was capped at 100.0%, while values below 26% or above 100% still evaluate to 1.0 in Low and High, respectively. Both Mamdani and Sugeno systems use these identical input membership functions, whose calculated parameters and membership curves follow next.
+          </p>
+
+          <div id="tab-mf-definitions" class="table-block split-rows">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th style="width: 17%;">Variable</th>
+                  <th class="ta-center" style="width: 19%;">Input Range</th>
+                  <th class="ta-center" style="width: 14%;">Term</th>
+                  <th class="ta-center" style="width: 15%;">Shape</th>
+                  <th class="ta-center" style="width: 35%;">Parameters</th>
+                </tr>
+              </thead>
+              <tbody class="table-row-group">
+                <tr>
+                  <td rowspan="3"><span class="math-var">AT</span> (&deg;C)</td>
+                  <td rowspan="3" class="ta-center">[1.0, 38.0]</td>
+                  <td class="ta-center">Low</td>
+                  <td class="ta-center">Trapezoidal</td>
+                  <td class="ta-center">[1.0, 1.0, 13.67, 20.52]</td>
+                </tr>
+                <tr>
+                  <td class="ta-center">Medium</td>
+                  <td class="ta-center">Triangular</td>
+                  <td class="ta-center">[13.67, 20.52, 25.61]</td>
+                </tr>
+                <tr>
+                  <td class="ta-center">High</td>
+                  <td class="ta-center">Trapezoidal</td>
+                  <td class="ta-center">[20.52, 25.61, 38.0, 38.0]</td>
+                </tr>
+              </tbody>
+              <tbody class="table-row-group">
+                <tr class="row-divider">
+                  <td rowspan="3"><span class="math-var">AP</span> (hPa)</td>
+                  <td rowspan="3" class="ta-center">[992.0, 1034.0]</td>
+                  <td class="ta-center">Low</td>
+                  <td class="ta-center">Trapezoidal</td>
+                  <td class="ta-center">[992.0, 992.0, 1009.12, 1012.90]</td>
+                </tr>
+                <tr>
+                  <td class="ta-center">Medium</td>
+                  <td class="ta-center">Triangular</td>
+                  <td class="ta-center">[1009.12, 1012.90, 1017.17]</td>
+                </tr>
+                <tr>
+                  <td class="ta-center">High</td>
+                  <td class="ta-center">Trapezoidal</td>
+                  <td class="ta-center">[1012.90, 1017.17, 1034.0, 1034.0]</td>
+                </tr>
+              </tbody>
+              <tbody class="table-row-group">
+                <tr class="row-divider">
+                  <td rowspan="3"><span class="math-var">RH</span> (%)</td>
+                  <td rowspan="3" class="ta-center">[26.0, 100.0]</td>
+                  <td class="ta-center">Low</td>
+                  <td class="ta-center">Trapezoidal</td>
+                  <td class="ta-center">[26.0, 26.0, 63.31, 74.90]</td>
+                </tr>
+                <tr>
+                  <td class="ta-center">Medium</td>
+                  <td class="ta-center">Triangular</td>
+                  <td class="ta-center">[63.31, 74.90, 84.84]</td>
+                </tr>
+                <tr>
+                  <td class="ta-center">High</td>
+                  <td class="ta-center">Trapezoidal</td>
+                  <td class="ta-center">[74.90, 84.84, 100.0, 100.0]</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure id="fig-mf-inputs" class="figure-block">
+            <img src="assets/figures/mf_inputs.svg" alt="Membership functions of ambient temperature, ambient pressure, and relative humidity" style="width: 100%; max-height: 46mm; height: auto;" />
+          </figure>
+
+          <h2 id="sec-3-4" class="subsection-heading">Fuzzification Example</h2>
+          <p class="keep-next">
+            For <span class="math-var">AT</span> = 17&deg;C, using the ambient temperature membership parameters defined above, the input belongs partly to Low and partly to Medium:
+          </p>
+          <div class="eq-group">
+            <div class="eq-row">
+              <div class="eq-body">
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <mtable columnalign="left">
+                    <mtr>
+                      <mtd>
+                        <msub><mi>&#x03BC;</mi><mtext>Low</mtext></msub><mo>(</mo><mn>17</mn><mo>)</mo>
+                        <mo>=</mo>
+                        <mfrac><mrow><mn>20.52</mn><mo>&#x2212;</mo><mn>17</mn></mrow><mrow><mn>20.52</mn><mo>&#x2212;</mo><mn>13.67</mn></mrow></mfrac>
+                        <mo>&#x2248;</mo><mn>0.514</mn>
+                        <mo>,</mo><mspace width="1.2em"/>
+                        <msub><mi>&#x03BC;</mi><mtext>Medium</mtext></msub><mo>(</mo><mn>17</mn><mo>)</mo>
+                        <mo>=</mo>
+                        <mfrac><mrow><mn>17</mn><mo>&#x2212;</mo><mn>13.67</mn></mrow><mrow><mn>20.52</mn><mo>&#x2212;</mo><mn>13.67</mn></mrow></mfrac>
+                        <mo>&#x2248;</mo><mn>0.486</mn>
+                        <mo>,</mo><mspace width="1.2em"/>
+                        <msub><mi>&#x03BC;</mi><mtext>High</mtext></msub><mo>(</mo><mn>17</mn><mo>)</mo>
+                        <mo>=</mo><mn>0</mn>
+                      </mtd>
+                    </mtr>
+                  </mtable>
+                </math>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             4 MAMDANI FUZZY INFERENCE SYSTEM
+             =============================================================== -->
+        <section id="sec-4" class="report-section">
+          <h1 class="section-heading"><span class="sec-num">4</span> Mamdani Fuzzy Inference System</h1>
+
+          <h2 id="sec-4-1" class="subsection-heading">Output Membership Functions</h2>
+          <p class="keep-next">
+            The Mamdani system uses the input membership functions from Section <a class="ref-link" href="#sec-3">3</a> and defines the power output (<span class="math-var">PE</span>) universe of discourse as <span class="math-var">U<sub>PE</sub></span> = [420, 496] MW. It uses five linguistic output terms (Very Low, Low, Medium, High, and Very High) determined from the training data, with trapezoidal shoulders at the extremes and triangles in the center; the output parameters and membership curves follow next.
+          </p>
+
+          <div id="tab-output-mfs" class="table-block" style="width: 76%; margin-left: auto; margin-right: auto;">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Output Term</th>
+                  <th class="ta-center">Function Type</th>
+                  <th class="ta-center">Parameters</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Very Low</td>
+                  <td class="ta-center">Trapezoidal</td>
+                  <td class="ta-center">[420, 420, 435.75, 443.93]</td>
+                </tr>
+                <tr>
+                  <td>Low</td>
+                  <td class="ta-center">Triangular</td>
+                  <td class="ta-center">[435.75, 443.93, 451.38]</td>
+                </tr>
+                <tr>
+                  <td>Medium</td>
+                  <td class="ta-center">Triangular</td>
+                  <td class="ta-center">[443.93, 451.38, 462.53]</td>
+                </tr>
+                <tr>
+                  <td>High</td>
+                  <td class="ta-center">Triangular</td>
+                  <td class="ta-center">[451.38, 462.53, 474.71]</td>
+                </tr>
+                <tr>
+                  <td>Very High</td>
+                  <td class="ta-center">Trapezoidal</td>
+                  <td class="ta-center">[462.53, 474.71, 496, 496]</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure id="fig-mf-output" class="figure-block">
+            <img src="assets/figures/mf_output_mamdani.svg" alt="Mamdani output membership functions for power output (PE)" style="max-height: 43mm; width: auto;" />
+          </figure>
+
+          <h2 id="sec-4-2" class="subsection-heading">Mamdani Inference Process</h2>
+          <p class="keep-next">
+            Following the Mamdani fuzzy inference framework, the system evaluates fuzzified inputs across the 27-rule base using four operations:
+          </p>
+
+          <div class="eq-group">
+            <p><strong>1. Rule Evaluation (AND Operator):</strong> Using the minimum operator, the firing strength <span class="math-var">w<sub>i</sub></span> of rule <span class="math-var">i</span> (<span class="math-var">i</span> = 1, &hellip;, 27) is:</p>
+            <div class="eq-row">
+              <div class="eq-body">
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <msub><mi>w</mi><mi>i</mi></msub>
+                  <mo>=</mo>
+                  <mo>min</mo>
+                  <mrow>
+                    <mo>(</mo>
+                    <msub><mi>&#x03BC;</mi><msub><mi>A</mi><mi>i</mi></msub></msub><mo>(</mo><mi>A</mi><mi>T</mi><mo>)</mo>
+                    <mo>,</mo><mspace width="0.2em"/>
+                    <msub><mi>&#x03BC;</mi><msub><mi>B</mi><mi>i</mi></msub></msub><mo>(</mo><mi>A</mi><mi>P</mi><mo>)</mo>
+                    <mo>,</mo><mspace width="0.2em"/>
+                    <msub><mi>&#x03BC;</mi><msub><mi>C</mi><mi>i</mi></msub></msub><mo>(</mo><mi>R</mi><mi>H</mi><mo>)</mo>
+                    <mo>)</mo>
+                  </mrow>
+                </math>
+              </div>
+            </div>
+          </div>
+
+          <div class="eq-group">
+            <p><strong>2. Implication:</strong> Each rule output fuzzy set is clipped at <span class="math-var">w<sub>i</sub></span> using the minimum operator:</p>
+            <div class="eq-row">
+              <div class="eq-body">
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <msubsup><mi>&#x03BC;</mi><mi>i</mi><mo>&#x2032;</mo></msubsup><mo>(</mo><mi>y</mi><mo>)</mo>
+                  <mo>=</mo>
+                  <mo>min</mo>
+                  <mrow>
+                    <mo>(</mo>
+                    <msub><mi>w</mi><mi>i</mi></msub>
+                    <mo>,</mo><mspace width="0.2em"/>
+                    <msub><mi>&#x03BC;</mi><msub><mi>D</mi><mi>i</mi></msub></msub><mo>(</mo><mi>y</mi><mo>)</mo>
+                    <mo>)</mo>
+                  </mrow>
+                </math>
+              </div>
+            </div>
+          </div>
+
+          <div class="eq-group">
+            <p><strong>3. Aggregation:</strong> All 27 clipped output membership functions are combined using the maximum operator:</p>
+            <div class="eq-row">
+              <div class="eq-body">
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <msub><mi>&#x03BC;</mi><mtext>agg</mtext></msub><mo>(</mo><mi>y</mi><mo>)</mo>
+                  <mo>=</mo>
+                  <munder><mo>max</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mo>&#x2026;</mo><mo>,</mo><mn>27</mn></mrow></munder>
+                  <msubsup><mi>&#x03BC;</mi><mi>i</mi><mo>&#x2032;</mo></msubsup><mo>(</mo><mi>y</mi><mo>)</mo>
+                </math>
+              </div>
+            </div>
+          </div>
+
+          <div class="eq-group">
+            <p><strong>4. Centroid Defuzzification:</strong> The aggregated output is converted into a crisp prediction over 500 discrete points:</p>
+            <div class="eq-row">
+              <div class="eq-body">
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <mover><mi>y</mi><mo>^</mo></mover>
+                  <mo>=</mo>
+                  <mfrac>
+                    <mrow><mo>&#x222B;</mo><mi>y</mi><mo>&#x22C5;</mo><msub><mi>&#x03BC;</mi><mtext>agg</mtext></msub><mo>(</mo><mi>y</mi><mo>)</mo><mspace width="0.15em"/><mi>d</mi><mi>y</mi></mrow>
+                    <mrow><mo>&#x222B;</mo><msub><mi>&#x03BC;</mi><mtext>agg</mtext></msub><mo>(</mo><mi>y</mi><mo>)</mo><mspace width="0.15em"/><mi>d</mi><mi>y</mi></mrow>
+                  </mfrac>
+                  <mo>&#x2248;</mo>
+                  <mfrac>
+                    <mrow><msubsup><mo>&#x2211;</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>500</mn></msubsup><msub><mi>y</mi><mi>j</mi></msub><mo>&#x22C5;</mo><msub><mi>&#x03BC;</mi><mtext>agg</mtext></msub><mo>(</mo><msub><mi>y</mi><mi>j</mi></msub><mo>)</mo></mrow>
+                    <mrow><msubsup><mo>&#x2211;</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>500</mn></msubsup><msub><mi>&#x03BC;</mi><mtext>agg</mtext></msub><mo>(</mo><msub><mi>y</mi><mi>j</mi></msub><mo>)</mo></mrow>
+                  </mfrac>
+                </math>
+              </div>
+            </div>
+          </div>
+          <p>
+            In the implementation, when the aggregated membership sum is effectively zero (at or below 10<sup>&minus;9</sup>), the Mamdani system returns the midpoint of the output universe (458.0 MW).
+          </p>
+
+          <figure id="fig-mamdani-process" class="figure-block">
+            <svg viewBox="0 0 830 82" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig5-svg-title" style="width: 100%; max-width: 162mm; height: auto; display: block; margin: 0 auto;">
+              <title id="fig5-svg-title">Mamdani fuzzy inference process</title>
+              <defs>
+                <marker id="mam-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                  <polygon points="0 0, 8 3, 0 6" fill="#1f2937" />
+                </marker>
+              </defs>
+
+              <rect x="8" y="14" width="88" height="54" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.2" />
+              <text x="52" y="38" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12.5" font-weight="700" fill="#111827">Crisp</text>
+              <text x="52" y="54" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12.5" font-weight="700" fill="#111827">Inputs</text>
+
+              <line x1="96" y1="41" x2="112" y2="41" stroke="#1f2937" stroke-width="1.2" marker-end="url(#mam-arrow)" />
+
+              <rect x="114" y="14" width="96" height="54" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.2" />
+              <text x="162" y="45" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12.5" font-weight="700" fill="#111827">Fuzzification</text>
+
+              <line x1="210" y1="41" x2="226" y2="41" stroke="#1f2937" stroke-width="1.2" marker-end="url(#mam-arrow)" />
+
+              <rect x="228" y="14" width="114" height="54" rx="2" fill="#f9fafb" stroke="#1f2937" stroke-width="1.2" />
+              <text x="285" y="38" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12" font-weight="700" fill="#111827">Rule Evaluation</text>
+              <text x="285" y="54" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="11.5" fill="#374151">(MIN)</text>
+
+              <line x1="342" y1="41" x2="358" y2="41" stroke="#1f2937" stroke-width="1.2" marker-end="url(#mam-arrow)" />
+
+              <rect x="360" y="14" width="96" height="54" rx="2" fill="#f9fafb" stroke="#1f2937" stroke-width="1.2" />
+              <text x="408" y="38" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12" font-weight="700" fill="#111827">Implication</text>
+              <text x="408" y="54" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="11.5" fill="#374151">(MIN)</text>
+
+              <line x1="456" y1="41" x2="472" y2="41" stroke="#1f2937" stroke-width="1.2" marker-end="url(#mam-arrow)" />
+
+              <rect x="474" y="14" width="96" height="54" rx="2" fill="#f9fafb" stroke="#1f2937" stroke-width="1.2" />
+              <text x="522" y="38" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12" font-weight="700" fill="#111827">Aggregation</text>
+              <text x="522" y="54" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="11.5" fill="#374151">(MAX)</text>
+
+              <line x1="570" y1="41" x2="586" y2="41" stroke="#1f2937" stroke-width="1.2" marker-end="url(#mam-arrow)" />
+
+              <rect x="588" y="14" width="110" height="54" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.2" />
+              <text x="643" y="38" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12" font-weight="700" fill="#111827">Centroid</text>
+              <text x="643" y="54" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12" font-weight="700" fill="#111827">Defuzzification</text>
+
+              <line x1="698" y1="41" x2="714" y2="41" stroke="#1f2937" stroke-width="1.2" marker-end="url(#mam-arrow)" />
+
+              <rect x="716" y="14" width="106" height="54" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.2" />
+              <text x="769" y="38" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12" font-weight="700" fill="#111827">Predicted</text>
+              <text x="769" y="54" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12" font-weight="700" fill="#111827">Power Output</text>
+            </svg>
+          </figure>
+
+          <h2 id="sec-4-3" class="subsection-heading">Fuzzy Rule Base</h2>
+          <p class="keep-next">
+            Because each of the three inputs has three linguistic terms, the complete rule base contains 3 &times; 3 &times; 3 = 27 rules of the form IF <span class="math-var">AT</span> is <span class="math-var">A</span> AND <span class="math-var">AP</span> is <span class="math-var">B</span> AND <span class="math-var">RH</span> is <span class="math-var">C</span> THEN <span class="math-var">PE</span> is <span class="math-var">D</span>. Output terms were determined from the training data using the following procedure:
+          </p>
+          <ol class="report-list">
+            <li>Calculate the firing strength of each rule for the training samples.</li>
+            <li>Identify samples for which the rule has the highest firing strength (with non-zero firing strength).</li>
+            <li>Calculate the weighted average of their actual power output values using firing strengths as weights.</li>
+            <li>Assign the closest output fuzzy set using each output membership function's centroid center.</li>
+            <li>If no sample has the rule as its strongest rule, compute the weighted average over all activating samples; if no sample activates the rule at all, fall back to the overall training target mean.</li>
+          </ol>
+
+          <p class="keep-next">
+            Three example rules illustrate the Mamdani rule structure, while the complete 27-rule base is provided in Appendix <a class="ref-link" href="#app-a">A</a>.
+          </p>
+
+          <div id="tab-example-rules" class="table-block" style="width: 72%; margin-left: auto; margin-right: auto;">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th class="ta-center">Rule</th>
+                  <th class="ta-center"><span class="math-var">AT</span></th>
+                  <th class="ta-center"><span class="math-var">AP</span></th>
+                  <th class="ta-center"><span class="math-var">RH</span></th>
+                  <th class="ta-center"><span class="math-var">PE</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ta-center">8</td>
+                  <td class="ta-center">Low</td>
+                  <td class="ta-center">High</td>
+                  <td class="ta-center">Medium</td>
+                  <td class="ta-center">Very High</td>
+                </tr>
+                <tr>
+                  <td class="ta-center">14</td>
+                  <td class="ta-center">Medium</td>
+                  <td class="ta-center">Medium</td>
+                  <td class="ta-center">Medium</td>
+                  <td class="ta-center">Medium</td>
+                </tr>
+                <tr>
+                  <td class="ta-center">19</td>
+                  <td class="ta-center">High</td>
+                  <td class="ta-center">Low</td>
+                  <td class="ta-center">Low</td>
+                  <td class="ta-center">Very Low</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="sec-4-4" class="subsection-heading">Input–Output Surfaces</h2>
+          <p class="keep-next">
+            The Mamdani input–output surfaces below vary two inputs while keeping the third fixed at its training mean: the left plot varies <span class="math-var">AT</span> and <span class="math-var">AP</span> with <span class="math-var">RH</span> = 73.3%, and the right plot varies <span class="math-var">AT</span> and <span class="math-var">RH</span> with <span class="math-var">AP</span> = 1013.2 hPa. Predicted output generally decreases as temperature rises, with flat plateaus produced by linguistic output sets and centroid defuzzification.
+          </p>
+
+          <figure id="fig-mamdani-surfaces" class="figure-block">
+            <div class="subfigure-row">
+              <div class="subfigure-item">
+                <img src="assets/figures/surface_mamdani_at_ap.svg" alt="Mamdani surface AT and AP vs PE with RH fixed at 73.3%" style="max-height: 54mm; width: auto;" />
+              </div>
+              <div class="subfigure-item">
+                <img src="assets/figures/surface_mamdani_at_rh.svg" alt="Mamdani surface AT and RH vs PE with AP fixed at 1013.2 hPa" style="max-height: 54mm; width: auto;" />
+              </div>
+            </div>
+          </figure>
+        </section>
+
+        <!-- ===============================================================
+             5 SUGENO FUZZY INFERENCE SYSTEM
+             =============================================================== -->
+        <section id="sec-5" class="report-section">
+          <h1 class="section-heading"><span class="sec-num">5</span> Sugeno Fuzzy Inference System</h1>
+
+          <h2 id="sec-5-1" class="subsection-heading">Rule Structure and Consequent Functions</h2>
+          <p class="keep-next">
+            The first-order Takagi–Sugeno system uses the same input membership functions and 27 antecedent conditions as the Mamdani system, but computes each rule output <span class="math-var">z<sub>i</sub></span> using a linear equation:
+          </p>
+          <div class="eq-group keep-next">
+            <p style="margin-bottom: 1pt;">
+              IF <span class="math-var">AT</span> is <span class="math-var">A<sub>i</sub></span> AND <span class="math-var">AP</span> is <span class="math-var">B<sub>i</sub></span> AND <span class="math-var">RH</span> is <span class="math-var">C<sub>i</sub></span> THEN:
+            </p>
+            <div class="eq-row">
+              <div class="eq-body">
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <msub><mi>z</mi><mi>i</mi></msub>
+                  <mo>=</mo>
+                  <msub><mi>p</mi><mi>i</mi></msub><mo>&#x00D7;</mo><mi>A</mi><mi>T</mi>
+                  <mo>+</mo>
+                  <msub><mi>q</mi><mi>i</mi></msub><mo>&#x00D7;</mo><mi>A</mi><mi>P</mi>
+                  <mo>+</mo>
+                  <msub><mi>r</mi><mi>i</mi></msub><mo>&#x00D7;</mo><mi>R</mi><mi>H</mi>
+                  <mo>+</mo>
+                  <msub><mi>s</mi><mi>i</mi></msub>
+                </math>
+              </div>
+            </div>
+          </div>
+          <p>
+            Here, <span class="math-var">p<sub>i</sub></span>, <span class="math-var">q<sub>i</sub></span>, and <span class="math-var">r<sub>i</sub></span> are the input variable coefficients and <span class="math-var">s<sub>i</sub></span> is the constant term. With four consequent parameters per rule, the complete system contains 27 &times; 4 = 108 consequent parameters.
+          </p>
+
+          <h2 id="sec-5-2" class="subsection-heading">Parameter Determination</h2>
+          <p class="keep-next">
+            Consequent parameters were fitted strictly on the training data using Ridge regression. Before fitting, inputs were standardized using training mean <span class="math-var">&mu;</span> and standard deviation <span class="math-var">&sigma;</span>, and the target variable was mean-centered (<span class="math-var">y<sub>c</sub></span> = <span class="math-var">y</span><sub>train</sub> &minus; <span class="math-var">&#x0233;</span><sub>train</sub>):
+          </p>
+          <div class="eq-row">
+            <div class="eq-body">
+              <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                <msup><mi>x</mi><mo>&#x2032;</mo></msup>
+                <mo>=</mo>
+                <mfrac><mrow><mi>x</mi><mo>&#x2212;</mo><mi>&#x03BC;</mi></mrow><mi>&#x03C3;</mi></mfrac>
+              </math>
+            </div>
+          </div>
+          <ol class="report-list">
+            <li>Standardize the input variables and calculate and normalize firing strengths of all 27 rules for each training sample.</li>
+            <li>Construct the 6,668 &times; 108 rule-weighted design matrix, where each rule contributes four columns: its normalized firing strength multiplied by each standardized input, followed by its normalized firing strength for the constant term.</li>
+            <li>Fit the consequent parameters using Ridge regression, then convert the fitted coefficients back to original input units.</li>
+          </ol>
+          <p class="keep-next">
+            Regularization was tuned via Scikit-Learn's <code>RidgeCV</code> (without an external intercept term, since each rule includes a constant column) across 13 candidate values from 10<sup>&minus;3</sup> to 10<sup>3</sup>, selecting <span class="math-var">&alpha;</span> = 0.1:
+          </p>
+          <div class="eq-row">
+            <div class="eq-body">
+              <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                <msup><mi mathvariant="bold">&#x03B8;</mi><mo>*</mo></msup>
+                <mo>=</mo>
+                <msup>
+                  <mrow>
+                    <mo>(</mo>
+                    <msup><mi mathvariant="bold">&#x03A6;</mi><mo>&#x22A4;</mo></msup>
+                    <mi mathvariant="bold">&#x03A6;</mi>
+                    <mo>+</mo>
+                    <mi>&#x03B1;</mi><mi mathvariant="bold">I</mi>
+                    <mo>)</mo>
+                  </mrow>
+                  <mrow><mo>&#x2212;</mo><mn>1</mn></mrow>
+                </msup>
+                <msup><mi mathvariant="bold">&#x03A6;</mi><mo>&#x22A4;</mo></msup>
+                <msub><mi mathvariant="bold">y</mi><mi>c</mi></msub>
+              </math>
+            </div>
+          </div>
+          <p>
+            where <span class="math-sym-bold">&Phi;</span> is the rule-weighted training matrix, <span class="math-var math-sym-bold">&theta;</span>* is the estimated parameter vector, <span class="math-var"><b>y</b><sub>c</sub></span> is the mean-centered training target vector, <span class="math-var">&alpha;</span> is the regularization parameter, and <span class="math-sym-bold">I</span> is the identity matrix. The test set remained unused during parameter determination. For example, Rule 1 (IF <span class="math-var">AT</span> is Low AND <span class="math-var">AP</span> is Low AND <span class="math-var">RH</span> is Low) yields <span class="math-var">z</span><sub>1</sub> = &minus;2.0174 &times; <span class="math-var">AT</span> &minus; 0.6215 &times; <span class="math-var">AP</span> &minus; 0.0429 &times; <span class="math-var">RH</span> + 1123.89. The complete 27-rule parameter table is provided in Appendix <a class="ref-link" href="#app-a">A</a>.
+          </p>
+
+          <h2 id="sec-5-3" class="subsection-heading">Sugeno Inference Process</h2>
+          <p class="keep-next">
+            Sugeno inference computes the final prediction from firing strengths and numerical rule outputs in four steps:
+          </p>
+
+          <div class="eq-group">
+            <p><strong>Step 1 (Rule Evaluation) &amp; Step 2 (Normalization):</strong> Firing strengths are evaluated via minimum AND and normalized over all 27 rules:</p>
+            <div class="eq-row">
+              <div class="eq-body">
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <msub><mi>w</mi><mi>i</mi></msub>
+                  <mo>=</mo>
+                  <mo>min</mo>
+                  <mrow>
+                    <mo>(</mo>
+                    <msub><mi>&#x03BC;</mi><msub><mi>A</mi><mi>i</mi></msub></msub><mo>(</mo><mi>A</mi><mi>T</mi><mo>)</mo>
+                    <mo>,</mo><mspace width="0.2em"/>
+                    <msub><mi>&#x03BC;</mi><msub><mi>B</mi><mi>i</mi></msub></msub><mo>(</mo><mi>A</mi><mi>P</mi><mo>)</mo>
+                    <mo>,</mo><mspace width="0.2em"/>
+                    <msub><mi>&#x03BC;</mi><msub><mi>C</mi><mi>i</mi></msub></msub><mo>(</mo><mi>R</mi><mi>H</mi><mo>)</mo>
+                    <mo>)</mo>
+                  </mrow>
+                </math>
+              </div>
+            </div>
+            <div class="eq-row">
+              <div class="eq-body">
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <msub><mover><mi>w</mi><mo>&#x00AF;</mo></mover><mi>i</mi></msub>
+                  <mo>=</mo>
+                  <mfrac>
+                    <msub><mi>w</mi><mi>i</mi></msub>
+                    <mrow><msubsup><mo>&#x2211;</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>27</mn></msubsup><msub><mi>w</mi><mi>j</mi></msub></mrow>
+                  </mfrac>
+                </math>
+              </div>
+            </div>
+          </div>
+
+          <div class="eq-group">
+            <p><strong>Step 3 (Rule Output Calculation) &amp; Step 4 (Weighted Average):</strong> Each rule output <span class="math-var">z<sub>i</sub></span> is computed and combined into the final prediction:</p>
+            <div class="eq-row">
+              <div class="eq-body">
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <msub><mi>z</mi><mi>i</mi></msub>
+                  <mo>=</mo>
+                  <msub><mi>p</mi><mi>i</mi></msub><mo>&#x00D7;</mo><mi>A</mi><mi>T</mi>
+                  <mo>+</mo>
+                  <msub><mi>q</mi><mi>i</mi></msub><mo>&#x00D7;</mo><mi>A</mi><mi>P</mi>
+                  <mo>+</mo>
+                  <msub><mi>r</mi><mi>i</mi></msub><mo>&#x00D7;</mo><mi>R</mi><mi>H</mi>
+                  <mo>+</mo>
+                  <msub><mi>s</mi><mi>i</mi></msub>
+                </math>
+              </div>
+            </div>
+            <div class="eq-row">
+              <div class="eq-body">
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <mover><mi>y</mi><mo>^</mo></mover>
+                  <mo>=</mo>
+                  <mfrac>
+                    <mrow><msubsup><mo>&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>27</mn></msubsup><msub><mi>w</mi><mi>i</mi></msub><mo>&#x00D7;</mo><msub><mi>z</mi><mi>i</mi></msub></mrow>
+                    <mrow><msubsup><mo>&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>27</mn></msubsup><msub><mi>w</mi><mi>i</mi></msub></mrow>
+                  </mfrac>
+                  <mo>=</mo>
+                  <munderover><mo>&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>27</mn></munderover>
+                  <msub><mover><mi>w</mi><mo>&#x00AF;</mo></mover><mi>i</mi></msub><mo>&#x00D7;</mo><msub><mi>z</mi><mi>i</mi></msub>
+                </math>
+              </div>
+            </div>
+          </div>
+          <p>
+            Rules with higher firing strengths carry greater weight; if the total firing strength is zero (at or below 10<sup>&minus;9</sup>), the system falls back to the target range midpoint (458.0 MW).
+          </p>
+
+          <figure id="fig-sugeno-process" class="figure-block">
+            <svg viewBox="0 0 830 148" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig7-svg-title" style="width: 100%; max-width: 162mm; height: auto; display: block; margin: 0 auto;">
+              <title id="fig7-svg-title">Sugeno fuzzy inference process</title>
+              <defs>
+                <marker id="sug-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                  <polygon points="0 0, 8 3, 0 6" fill="#1f2937" />
+                </marker>
+              </defs>
+
+              <!-- Crisp Inputs -->
+              <rect x="8" y="47" width="88" height="54" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.2" />
+              <text x="52" y="71" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12.5" font-weight="700" fill="#111827">Crisp</text>
+              <text x="52" y="87" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12.5" font-weight="700" fill="#111827">Inputs</text>
+
+              <!-- Split to Top (Fuzzification) and Bottom (Linear Consequent Functions) -->
+              <line x1="96" y1="74" x2="112" y2="74" stroke="#1f2937" stroke-width="1.2" />
+              <line x1="112" y1="40" x2="112" y2="108" stroke="#1f2937" stroke-width="1.2" />
+              <line x1="112" y1="40" x2="128" y2="40" stroke="#1f2937" stroke-width="1.2" marker-end="url(#sug-arrow)" />
+              <line x1="112" y1="108" x2="156" y2="108" stroke="#1f2937" stroke-width="1.2" marker-end="url(#sug-arrow)" />
+
+              <!-- Top Branch: Fuzzification -> Rule Evaluation (MIN) -> Rule Weights -->
+              <rect x="130" y="13" width="96" height="54" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.2" />
+              <text x="178" y="44" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12.5" font-weight="700" fill="#111827">Fuzzification</text>
+
+              <line x1="226" y1="40" x2="246" y2="40" stroke="#1f2937" stroke-width="1.2" marker-end="url(#sug-arrow)" />
+
+              <rect x="248" y="13" width="118" height="54" rx="2" fill="#f9fafb" stroke="#1f2937" stroke-width="1.2" />
+              <text x="307" y="37" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12" font-weight="700" fill="#111827">Rule Evaluation</text>
+              <text x="307" y="53" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="11.5" fill="#374151">(MIN)</text>
+
+              <line x1="366" y1="40" x2="394" y2="40" stroke="#1f2937" stroke-width="1.2" marker-end="url(#sug-arrow)" />
+
+              <rect x="396" y="13" width="118" height="54" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.2" />
+              <text x="455" y="44" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12.5" font-weight="700" fill="#111827">Rule Weights</text>
+
+              <!-- Bottom Branch: Linear Consequent Functions -> Rule Outputs -->
+              <rect x="158" y="81" width="208" height="54" rx="2" fill="#f9fafb" stroke="#1f2937" stroke-width="1.2" />
+              <text x="262" y="105" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12" font-weight="700" fill="#111827">Linear Consequent Functions</text>
+              <text x="262" y="121" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="11" fill="#374151">z&#x1D62; = p&#x1D62;&#x00B7;AT + q&#x1D62;&#x00B7;AP + r&#x1D62;&#x00B7;RH + s&#x1D62;</text>
+
+              <line x1="366" y1="108" x2="394" y2="108" stroke="#1f2937" stroke-width="1.2" marker-end="url(#sug-arrow)" />
+
+              <rect x="396" y="81" width="118" height="54" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.2" />
+              <text x="455" y="112" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12.5" font-weight="700" fill="#111827">Rule Outputs</text>
+
+              <!-- Merge to Weighted Average -> Predicted Power Output -->
+              <line x1="514" y1="40" x2="534" y2="40" stroke="#1f2937" stroke-width="1.2" />
+              <line x1="514" y1="108" x2="534" y2="108" stroke="#1f2937" stroke-width="1.2" />
+              <line x1="534" y1="40" x2="534" y2="108" stroke="#1f2937" stroke-width="1.2" />
+              <line x1="534" y1="74" x2="554" y2="74" stroke="#1f2937" stroke-width="1.2" marker-end="url(#sug-arrow)" />
+
+              <rect x="556" y="47" width="124" height="54" rx="2" fill="#f9fafb" stroke="#1f2937" stroke-width="1.2" />
+              <text x="618" y="71" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12" font-weight="700" fill="#111827">Weighted</text>
+              <text x="618" y="87" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12" font-weight="700" fill="#111827">Average</text>
+
+              <line x1="680" y1="74" x2="704" y2="74" stroke="#1f2937" stroke-width="1.2" marker-end="url(#sug-arrow)" />
+
+              <rect x="706" y="47" width="116" height="54" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.2" />
+              <text x="764" y="71" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12" font-weight="700" fill="#111827">Predicted</text>
+              <text x="764" y="87" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="12" font-weight="700" fill="#111827">Power Output</text>
+            </svg>
+          </figure>
+
+          <h2 id="sec-5-4" class="subsection-heading">Input–Output Surfaces</h2>
+          <p class="keep-next">
+            The Sugeno input–output surfaces below fix the remaining input at its training mean (<span class="math-var">RH</span> = 73.3% on the left; <span class="math-var">AP</span> = 1013.2 hPa on the right). Predicted output decreases as temperature rises, showing much smoother transitions across output levels than Mamdani.
+          </p>
+
+          <figure id="fig-sugeno-surfaces" class="figure-block">
+            <div class="subfigure-row">
+              <div class="subfigure-item">
+                <img src="assets/figures/surface_sugeno_at_ap.svg" alt="Sugeno surface AT and AP vs PE with RH fixed at 73.3%" style="max-height: 54mm; width: auto;" />
+              </div>
+              <div class="subfigure-item">
+                <img src="assets/figures/surface_sugeno_at_rh.svg" alt="Sugeno surface AT and RH vs PE with AP fixed at 1013.2 hPa" style="max-height: 54mm; width: auto;" />
+              </div>
+            </div>
+          </figure>
+        </section>
+
+        <!-- ===============================================================
+             6 EXPERIMENTAL DESIGN
+             =============================================================== -->
+        <section id="sec-6" class="report-section">
+          <h1 class="section-heading"><span class="sec-num">6</span> Experimental Design</h1>
+
+          <h2 id="sec-6-1" class="subsection-heading">Software and Hardware Environment</h2>
+          <p class="keep-next">
+            The experiments were performed using Python 3.12.10 on Windows 11 with a 3.20 GHz CPU and 16 GB of RAM, using a fixed random seed (<code>random_state = 42</code>) so that the training–test split can be reproduced. The software libraries used in the project are summarized next.
+          </p>
+
+          <div id="tab-software-env" class="table-block">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th style="width: 26%;">Library</th>
+                  <th style="width: 16%;">Version</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>NumPy</code></td>
+                  <td>2.5.3</td>
+                  <td>Numerical calculations</td>
+                </tr>
+                <tr>
+                  <td><code>Pandas</code></td>
+                  <td>3.0.6</td>
+                  <td>Data processing and analysis</td>
+                </tr>
+                <tr>
+                  <td><code>Scikit-Learn</code></td>
+                  <td>1.9.1</td>
+                  <td>Data splitting, regression and evaluation</td>
+                </tr>
+                <tr>
+                  <td><code>Matplotlib</code></td>
+                  <td>3.11.2</td>
+                  <td>Graph generation</td>
+                </tr>
+                <tr>
+                  <td><code>ucimlrepo</code></td>
+                  <td>0.0.7</td>
+                  <td>Dataset retrieval</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="sec-6-2" class="subsection-heading">Evaluation Metrics</h2>
+          <p class="keep-next">
+            Both fuzzy inference systems were evaluated using the same 2,859 test samples across four performance metrics:
+          </p>
+
+          <div class="eq-group">
+            <p><strong>Mean Absolute Error (MAE):</strong> Measures the average absolute error magnitude (lower values indicate smaller prediction errors):</p>
+            <div class="eq-row">
+              <div class="eq-body">
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <mtext>MAE</mtext>
+                  <mo>=</mo>
+                  <mfrac><mn>1</mn><mi>N</mi></mfrac>
+                  <munderover><mo>&#x2211;</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
+                  <mrow><mo stretchy="false">|</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x2212;</mo><msub><mover><mi>y</mi><mo>^</mo></mover><mi>k</mi></msub><mo stretchy="false">|</mo></mrow>
+                </math>
+              </div>
+            </div>
+          </div>
+
+          <div class="eq-group">
+            <p><strong>Root Mean Squared Error (RMSE):</strong> Measures prediction error while giving greater weight to larger errors (lower is better):</p>
+            <div class="eq-row">
+              <div class="eq-body">
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <mtext>RMSE</mtext>
+                  <mo>=</mo>
+                  <msqrt>
+                    <mfrac><mn>1</mn><mi>N</mi></mfrac>
+                    <munderover><mo>&#x2211;</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
+                    <msup><mrow><mo>(</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x2212;</mo><msub><mover><mi>y</mi><mo>^</mo></mover><mi>k</mi></msub><mo>)</mo></mrow><mn>2</mn></msup>
+                  </msqrt>
+                </math>
+              </div>
+            </div>
+          </div>
+
+          <div class="eq-group">
+            <p><strong>Coefficient of Determination (<span class="math-var">R</span><sup>2</sup>):</strong> Measures how well the model explains variance in actual outputs (values closer to 1 indicate a better fit):</p>
+            <div class="eq-row">
+              <div class="eq-body">
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <msup><mi>R</mi><mn>2</mn></msup>
+                  <mo>=</mo>
+                  <mn>1</mn>
+                  <mo>&#x2212;</mo>
+                  <mfrac>
+                    <mrow><msubsup><mo>&#x2211;</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></msubsup><msup><mrow><mo>(</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x2212;</mo><msub><mover><mi>y</mi><mo>^</mo></mover><mi>k</mi></msub><mo>)</mo></mrow><mn>2</mn></msup></mrow>
+                    <mrow><msubsup><mo>&#x2211;</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></msubsup><msup><mrow><mo>(</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x2212;</mo><mover><mi>y</mi><mo>&#x00AF;</mo></mover><mo>)</mo></mrow><mn>2</mn></msup></mrow>
+                  </mfrac>
+                </math>
+              </div>
+            </div>
+          </div>
+
+          <div class="eq-group">
+            <p><strong>Average Execution Time:</strong> Measures average prediction time per test sample using Python's <code>time.perf_counter()</code> during model prediction only across 20 benchmark runs after an initial warm-up pass:</p>
+            <div class="eq-row">
+              <div class="eq-body">
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <msub><mi>T</mi><mtext>avg</mtext></msub>
+                  <mo>=</mo>
+                  <mfrac><mn>1</mn><mrow><mi>R</mi><mo>&#x00D7;</mo><mi>N</mi></mrow></mfrac>
+                  <munderover><mo>&#x2211;</mo><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><mi>R</mi></munderover>
+                  <msub><mi>t</mi><mi>r</mi></msub>
+                  <mo>&#x00D7;</mo>
+                  <mn>1000</mn>
+                  <mspace width="0.5em"/>
+                  <mtext>(ms/sample)</mtext>
+                </math>
+              </div>
+            </div>
+          </div>
+          <p>
+            In these metrics, <span class="math-var">N</span> is the number of test samples (2,859), <span class="math-var">y<sub>k</sub></span> and <span class="math-var">&#x0177;<sub>k</sub></span> are the actual and predicted values, <span class="math-var">&#x0233;</span> is the actual sample mean, <span class="math-var">R</span> = 20 is the number of benchmark runs, and <span class="math-var">t<sub>r</sub></span> is the prediction time of run <span class="math-var">r</span> in seconds.
+          </p>
+
+          <h2 id="sec-6-3" class="subsection-heading">Test Procedure</h2>
+          <p>
+            After constructing both fuzzy inference systems on the training data, both models generated predictions for the same 2,859 test samples. Predictions were compared with actual targets to compute MAE, RMSE, and <span class="math-var">R</span><sup>2</sup>, while execution times were measured to compare speed. The results, actual-versus-predicted plots, residual distributions, and ten representative samples are presented in Section <a class="ref-link" href="#sec-7">7</a>.
+          </p>
+        </section>
+
+        <!-- ===============================================================
+             7 EXPERIMENTAL RESULTS
+             =============================================================== -->
+        <section id="sec-7" class="report-section">
+          <h1 class="section-heading"><span class="sec-num">7</span> Experimental Results</h1>
+
+          <h2 id="sec-7-1" class="subsection-heading">Performance Comparison</h2>
+          <p class="keep-next">
+            Both fuzzy inference systems were evaluated on the 2,859 test samples across all four metrics:
+          </p>
+
+          <div id="tab-results-summary" class="table-block" style="width: 76%; margin-left: auto; margin-right: auto;">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Evaluation Metric</th>
+                  <th class="ta-center">Mamdani</th>
+                  <th class="ta-center">Sugeno</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>MAE</td>
+                  <td class="ta-center">6.7102 MW</td>
+                  <td class="ta-center"><strong>3.5090 MW</strong></td>
+                </tr>
+                <tr>
+                  <td>RMSE</td>
+                  <td class="ta-center">8.5510 MW</td>
+                  <td class="ta-center"><strong>4.5740 MW</strong></td>
+                </tr>
+                <tr>
+                  <td><span class="math-var">R</span><sup>2</sup></td>
+                  <td class="ta-center">0.7537</td>
+                  <td class="ta-center"><strong>0.9295</strong></td>
+                </tr>
+                <tr>
+                  <td>Average Execution Time</td>
+                  <td class="ta-center">0.0121 ms/sample</td>
+                  <td class="ta-center"><strong>0.0007 ms/sample</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            The Sugeno system achieved lower MAE and RMSE values and a higher <span class="math-var">R</span><sup>2</sup> value than the Mamdani system, reducing RMSE by approximately 46.5%. Sugeno also achieved a shorter average execution time, noting that measured execution times depend on the hardware and software environment used. Overall, Sugeno demonstrated higher prediction accuracy and faster inference in this experiment.
+          </p>
+
+          <h2 id="sec-7-2" class="subsection-heading">Actual vs. Predicted Output</h2>
+          <p class="keep-next">
+            The actual-versus-predicted plots compare the outputs of both systems against the ideal diagonal line. Sugeno predictions cluster closely around this diagonal, whereas Mamdani predictions show wider scatter and horizontal grouping, indicating higher accuracy for Sugeno on the test set.
+          </p>
+          <figure id="fig-actual-vs-pred" class="figure-block">
+            <img src="assets/figures/actual_vs_predicted.svg" alt="Actual and predicted power output values for Mamdani and Sugeno" style="max-height: 55mm; width: auto;" />
+          </figure>
+
+          <div class="keep-group">
+            <h2 id="sec-7-3" class="subsection-heading">Residual Analysis</h2>
+            <div class="eq-group">
+              <p>
+                A residual is the difference between actual and predicted values (<span class="math-var">e<sub>k</sub></span> &gt; 0 denotes underestimation; <span class="math-var">e<sub>k</sub></span> &lt; 0 denotes overestimation):
+              </p>
+              <div class="eq-row">
+                <div class="eq-body">
+                  <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                    <msub><mi>e</mi><mi>k</mi></msub>
+                    <mo>=</mo>
+                    <msub><mi>y</mi><mi>k</mi></msub>
+                    <mo>&#x2212;</mo>
+                    <msub><mover><mi>y</mi><mo>^</mo></mover><mi>k</mi></msub>
+                  </math>
+                </div>
+              </div>
+            </div>
+            <p class="keep-next">
+              The residual analysis shows that Sugeno residuals are tightly centered near zero (mean &minus;0.05 MW, standard deviation 4.57 MW), whereas Mamdani residuals exhibit a wider spread (mean &minus;0.96 MW, standard deviation 8.50 MW).
+            </p>
+            <figure id="fig-residuals" class="figure-block">
+              <img src="assets/figures/residual_plots.svg" alt="Residual plots and error distributions for Mamdani and Sugeno" style="width: 122mm; max-width: 100%; height: auto;" />
+            </figure>
+          </div>
+
+          <h2 id="sec-7-4" class="subsection-heading">Sample Predictions</h2>
+          <p class="keep-next">
+            Ten test samples were selected from the 5th to the 95th percentile of actual <span class="math-var">PE</span> to compare predictions across operating levels, with all output and error values reported in MW.
+          </p>
+
+          <div id="tab-samples-10" class="table-block">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th class="ta-center">Sample</th>
+                  <th class="ta-right"><span class="math-var">AT</span> (&deg;C)</th>
+                  <th class="ta-right"><span class="math-var">AP</span> (hPa)</th>
+                  <th class="ta-right"><span class="math-var">RH</span> (%)</th>
+                  <th class="ta-right">Actual</th>
+                  <th class="ta-right">Mamdani Pred.</th>
+                  <th class="ta-right">Mamdani Error</th>
+                  <th class="ta-right">Sugeno Pred.</th>
+                  <th class="ta-right">Sugeno Error</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ta-center">1</td>
+                  <td class="ta-right">27.54</td>
+                  <td class="ta-right">1007.44</td>
+                  <td class="ta-right">75.91</td>
+                  <td class="ta-right">430.72</td>
+                  <td class="ta-right">430.20</td>
+                  <td class="ta-right"><strong>+0.52</strong></td>
+                  <td class="ta-right">435.33</td>
+                  <td class="ta-right">&minus;4.61</td>
+                </tr>
+                <tr>
+                  <td class="ta-center">2</td>
+                  <td class="ta-right">30.39</td>
+                  <td class="ta-right">1007.55</td>
+                  <td class="ta-right">72.76</td>
+                  <td class="ta-right">435.48</td>
+                  <td class="ta-right">430.35</td>
+                  <td class="ta-right">+5.13</td>
+                  <td class="ta-right">432.40</td>
+                  <td class="ta-right"><strong>+3.08</strong></td>
+                </tr>
+                <tr>
+                  <td class="ta-center">3</td>
+                  <td class="ta-right">27.14</td>
+                  <td class="ta-right">1011.47</td>
+                  <td class="ta-right">63.14</td>
+                  <td class="ta-right">439.33</td>
+                  <td class="ta-right">436.22</td>
+                  <td class="ta-right">+3.11</td>
+                  <td class="ta-right">440.33</td>
+                  <td class="ta-right"><strong>&minus;1.00</strong></td>
+                </tr>
+                <tr>
+                  <td class="ta-center">4</td>
+                  <td class="ta-right">23.75</td>
+                  <td class="ta-right">1007.73</td>
+                  <td class="ta-right">88.82</td>
+                  <td class="ta-right">443.54</td>
+                  <td class="ta-right">433.31</td>
+                  <td class="ta-right">+10.23</td>
+                  <td class="ta-right">438.01</td>
+                  <td class="ta-right"><strong>+5.53</strong></td>
+                </tr>
+                <tr>
+                  <td class="ta-center">5</td>
+                  <td class="ta-right">20.25</td>
+                  <td class="ta-right">1013.25</td>
+                  <td class="ta-right">68.92</td>
+                  <td class="ta-right">448.93</td>
+                  <td class="ta-right">456.96</td>
+                  <td class="ta-right">&minus;8.03</td>
+                  <td class="ta-right">454.02</td>
+                  <td class="ta-right"><strong>&minus;5.09</strong></td>
+                </tr>
+                <tr>
+                  <td class="ta-center">6</td>
+                  <td class="ta-right">18.23</td>
+                  <td class="ta-right">1016.74</td>
+                  <td class="ta-right">78.85</td>
+                  <td class="ta-right">455.53</td>
+                  <td class="ta-right">468.51</td>
+                  <td class="ta-right">&minus;12.98</td>
+                  <td class="ta-right">456.10</td>
+                  <td class="ta-right"><strong>&minus;0.57</strong></td>
+                </tr>
+                <tr>
+                  <td class="ta-center">7</td>
+                  <td class="ta-right">14.81</td>
+                  <td class="ta-right">1017.83</td>
+                  <td class="ta-right">75.09</td>
+                  <td class="ta-right">463.06</td>
+                  <td class="ta-right">478.63</td>
+                  <td class="ta-right">&minus;15.57</td>
+                  <td class="ta-right">464.35</td>
+                  <td class="ta-right"><strong>&minus;1.29</strong></td>
+                </tr>
+                <tr>
+                  <td class="ta-center">8</td>
+                  <td class="ta-right">12.19</td>
+                  <td class="ta-right">1018.96</td>
+                  <td class="ta-right">80.91</td>
+                  <td class="ta-right">468.91</td>
+                  <td class="ta-right">481.07</td>
+                  <td class="ta-right">&minus;12.16</td>
+                  <td class="ta-right">472.36</td>
+                  <td class="ta-right"><strong>&minus;3.45</strong></td>
+                </tr>
+                <tr>
+                  <td class="ta-center">9</td>
+                  <td class="ta-right">12.60</td>
+                  <td class="ta-right">1011.89</td>
+                  <td class="ta-right">80.88</td>
+                  <td class="ta-right">475.42</td>
+                  <td class="ta-right">476.68</td>
+                  <td class="ta-right"><strong>&minus;1.26</strong></td>
+                  <td class="ta-right">470.84</td>
+                  <td class="ta-right">+4.58</td>
+                </tr>
+                <tr>
+                  <td class="ta-center">10</td>
+                  <td class="ta-right">7.52</td>
+                  <td class="ta-right">1015.20</td>
+                  <td class="ta-right">78.41</td>
+                  <td class="ta-right">483.28</td>
+                  <td class="ta-right">475.71</td>
+                  <td class="ta-right">+7.57</td>
+                  <td class="ta-right">483.49</td>
+                  <td class="ta-right"><strong>&minus;0.21</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Sugeno produced a lower absolute prediction error in eight of the ten selected samples. For example, in Sample 7, the actual power output was 463.06 MW. Mamdani predicted 478.63 MW, while Sugeno predicted 464.35 MW. The Sugeno prediction was closer to the actual value.
+          </p>
+        </section>
+
+        <!-- ===============================================================
+             8 DISCUSSION
+             =============================================================== -->
+        <section id="sec-8" class="report-section">
+          <h1 class="section-heading"><span class="sec-num">8</span> Discussion</h1>
+
+          <h2 id="sec-8-1" class="subsection-heading">Accuracy and Interpretability</h2>
+          <p>
+            Sugeno achieved higher accuracy than Mamdani because linear rule equations capture continuous input–output variations, whereas Mamdani uses five linguistic output sets that trade numerical detail for directly readable rules.
+          </p>
+
+          <h2 id="sec-8-2" class="subsection-heading">Surface Smoothness</h2>
+          <p>
+            Mamdani surfaces exhibit flat plateaus from linguistic output sets and centroid defuzzification, while Sugeno transitions smoothly by taking a weighted average of linear rule outputs.
+          </p>
+
+          <h2 id="sec-8-3" class="subsection-heading">Membership Function Effects</h2>
+          <p>
+            Identical trapezoidal shoulders and central triangles cause overlapping rules to fire together and shape rule weights (as well as Mamdani centroid defuzzification); other membership shapes were not tested here.
+          </p>
+
+          <h2 id="sec-8-4" class="subsection-heading">Rule Base Effects</h2>
+          <p>
+            The 27 rules cover all input term combinations across the input ranges; in Mamdani, all five output sets are used (e.g., Rule 8 maps Low <span class="math-var">AT</span> to <em>Very High</em> and Rule 19 maps High <span class="math-var">AT</span> to <em>Very Low</em>), matching the inverse temperature trend.
+          </p>
+
+          <h2 id="sec-8-5" class="subsection-heading">Computational Cost</h2>
+          <p>
+            Sugeno ran faster because weighted averaging of numerical rule equations avoids Mamdani's 500-point grid aggregation and centroid calculation, noting that timings depend on hardware and implementation.
+          </p>
+
+          <h2 id="sec-8-6" class="subsection-heading">Advantages and Limitations</h2>
+
+          <div id="tab-comparison-dimensions" class="table-block">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Aspect</th>
+                  <th style="width: 38%;">Mamdani FIS</th>
+                  <th style="width: 38%;">Sugeno FIS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Accuracy</td>
+                  <td>Higher prediction errors</td>
+                  <td>Lower prediction errors</td>
+                </tr>
+                <tr>
+                  <td>Interpretability</td>
+                  <td>Easy-to-understand linguistic rules</td>
+                  <td>More complex numerical rules</td>
+                </tr>
+                <tr>
+                  <td>Execution Time</td>
+                  <td>Slower in this experiment</td>
+                  <td>Faster in this experiment</td>
+                </tr>
+                <tr>
+                  <td>Output Surfaces</td>
+                  <td>More flat regions</td>
+                  <td>Smoother transitions</td>
+                </tr>
+                <tr>
+                  <td>Output Calculation</td>
+                  <td>Centroid defuzzification</td>
+                  <td>Weighted average</td>
+                </tr>
+                <tr>
+                  <td>Model Design</td>
+                  <td>Requires output membership functions</td>
+                  <td>Requires fitting consequent parameters</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Limitations include using only three inputs (excluding exhaust vacuum), testing on a single dataset and fixed split without comparing alternative fuzzy partitions, and evaluating offline without real plant testing.
+          </p>
+        </section>
+
+        <!-- ===============================================================
+             9 TEAM MEMBER CONTRIBUTIONS
+             =============================================================== -->
+        <section id="sec-9" class="report-section">
+          <h1 class="section-heading"><span class="sec-num">9</span> Team Member Contributions</h1>
+
+          <div id="tab-contributions" class="table-block">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th style="width: 19%;">Team Member</th>
+                  <th>Responsibilities</th>
+                  <th class="ta-center" style="width: 19%;">Contribution (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Student 1</strong></td>
+                  <td>Dataset analysis, preprocessing and data preparation.</td>
+                  <td class="ta-center">33.3%</td>
+                </tr>
+                <tr>
+                  <td><strong>Student 2</strong></td>
+                  <td>Membership function design, fuzzy rule base and system implementation.</td>
+                  <td class="ta-center">33.3%</td>
+                </tr>
+                <tr>
+                  <td><strong>Student 3</strong></td>
+                  <td>Performance evaluation, result analysis and graph generation.</td>
+                  <td class="ta-center">33.4%</td>
+                </tr>
+                <tr class="row-divider">
+                  <td><strong>Total</strong></td>
+                  <td></td>
+                  <td class="ta-center"><strong>100.0%</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            All team members contributed to the implementation, report preparation, and presentation.
+          </p>
+        </section>
+
+        <!-- ===============================================================
+             10 CONCLUSION
+             =============================================================== -->
+        <section id="sec-10" class="report-section">
+          <h1 class="section-heading"><span class="sec-num">10</span> Conclusion</h1>
+          <p>
+            In this project, Mamdani and Sugeno fuzzy inference systems were developed to predict the electrical power output of a combined cycle power plant. Both systems used the same input variables, membership functions, and training and test datasets.
+          </p>
+          <p>
+            The experimental results showed that Sugeno achieved better prediction accuracy, with an RMSE of 4.5740 MW compared to 8.5510 MW for Mamdani. Sugeno also achieved a higher <span class="math-var">R</span><sup>2</sup> value and a shorter average execution time.
+          </p>
+          <p>
+            However, Mamdani provided linguistic rules that were easier to understand and interpret. This is an advantage when understanding the reasoning behind predictions is important.
+          </p>
+          <p>
+            Based on the experimental results, Sugeno was found to be more suitable for the selected power output prediction problem because of its higher accuracy and faster execution time. Mamdani remains a useful alternative when interpretability is a priority.
+          </p>
+        </section>
+
+      </div>
+
+      <hr class="screen-page-sep" />
+
+      <!-- =================================================================
+           REFERENCES (Excluded from 8–12 page main body count)
+           ================================================================= -->
+      <section id="references" class="back-matter" aria-labelledby="references-heading">
+        <h1 id="references-heading" class="plain-heading">References</h1>
+        <ol class="ref-list">
+          <li id="ref-1">
+            <span class="ref-key">[1]</span>
+            <span>H. Kaya, P. Tüfekci, and F. S. Gürgen, “Local and global learning methods for predicting power of a combined gas &amp; steam turbine,” in <em>Proc. Int. Conf. on Emerging Trends in Computer and Electronics Engineering (ICETCEE)</em>, Dubai, pp. 13–18, 2012.</span>
+          </li>
+          <li id="ref-2">
+            <span class="ref-key">[2]</span>
+            <span>P. Tüfekci and H. Kaya, “Combined Cycle Power Plant,” <em>UCI Machine Learning Repository</em>, 2014. [Online]. Available: <a class="url-link" href="https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant" target="_blank" rel="noopener noreferrer">https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant</a></span>
+          </li>
+          <li id="ref-3">
+            <span class="ref-key">[3]</span>
+            <span>J. W. Tukey, <em>Exploratory Data Analysis</em>. Reading, MA: Addison-Wesley, 1977.</span>
+          </li>
+          <li id="ref-4">
+            <span class="ref-key">[4]</span>
+            <span>L. A. Zadeh, “Fuzzy sets,” <em>Information and Control</em>, vol. 8, no. 3, pp. 338–353, 1965.</span>
+          </li>
+          <li id="ref-5">
+            <span class="ref-key">[5]</span>
+            <span>E. H. Mamdani and S. Assilian, “An experiment in linguistic synthesis with a fuzzy logic controller,” <em>International Journal of Man-Machine Studies</em>, vol. 7, no. 1, pp. 1–13, 1975.</span>
+          </li>
+          <li id="ref-6">
+            <span class="ref-key">[6]</span>
+            <span>T. Takagi and M. Sugeno, “Fuzzy identification of systems and its applications to modeling and control,” <em>IEEE Transactions on Systems, Man, and Cybernetics</em>, vol. SMC-15, no. 1, pp. 116–132, 1985.</span>
+          </li>
+          <li id="ref-7">
+            <span class="ref-key">[7]</span>
+            <span>F. Pedregosa <em>et al.</em>, “Scikit-learn: Machine learning in Python,” <em>Journal of Machine Learning Research</em>, vol. 12, pp. 2825–2830, 2011.</span>
+          </li>
+          <li id="ref-8">
+            <span class="ref-key">[8]</span>
+            <span>C. R. Harris <em>et al.</em>, “Array programming with NumPy,” <em>Nature</em>, vol. 585, pp. 357–362, 2020.</span>
+          </li>
+          <li id="ref-9">
+            <span class="ref-key">[9]</span>
+            <span>W. McKinney, “Data structures for statistical computing in Python,” in <em>Proc. 9th Python in Science Conf.</em>, pp. 56–61, 2010.</span>
+          </li>
+          <li id="ref-10">
+            <span class="ref-key">[10]</span>
+            <span>J. D. Hunter, “Matplotlib: A 2D graphics environment,” <em>Computing in Science &amp; Engineering</em>, vol. 9, no. 3, pp. 90–95, 2007.</span>
+          </li>
+          <li id="ref-11">
+            <span class="ref-key">[11]</span>
+            <span>P. Truong, “ucimlrepo (Version 0.0.7),” UC Irvine Machine Learning Repository, PyPI / GitHub, 2024. [Online]. Available: <a class="url-link" href="https://github.com/uci-ml-repo/ucimlrepo" target="_blank" rel="noopener noreferrer">https://github.com/uci-ml-repo/ucimlrepo</a></span>
+          </li>
+        </ol>
+      </section>
+
+      <hr class="screen-page-sep" />
+
+      <!-- =================================================================
+           APPENDICES (Excluded from 8–12 page main body count)
+           ================================================================= -->
+      <section id="appendices" class="back-matter" aria-labelledby="appendices-heading">
+        <h1 id="appendices-heading" class="plain-heading">Appendices</h1>
+
+        <div id="app-a">
+          <h2 class="subsection-heading">Appendix A – Complete Fuzzy Rule Base</h2>
+          <p>
+            The complete rule base contains 27 rules with identical antecedents for both systems. Mamdani uses linguistic output terms, while Sugeno uses linear consequent functions with four parameters per rule:
+          </p>
+          <div class="eq-row">
+            <div class="eq-body">
+              <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                <msub><mi>z</mi><mi>i</mi></msub>
+                <mo>=</mo>
+                <msub><mi>p</mi><mi>i</mi></msub><mo>&#x00D7;</mo><mi>A</mi><mi>T</mi>
+                <mo>+</mo>
+                <msub><mi>q</mi><mi>i</mi></msub><mo>&#x00D7;</mo><mi>A</mi><mi>P</mi>
+                <mo>+</mo>
+                <msub><mi>r</mi><mi>i</mi></msub><mo>&#x00D7;</mo><mi>R</mi><mi>H</mi>
+                <mo>+</mo>
+                <msub><mi>s</mi><mi>i</mi></msub>
+              </math>
+            </div>
+          </div>
+          <p class="keep-next">
+            In the complete Mamdani and Sugeno fuzzy rule base, <code>#</code> denotes the rule number, <span class="math-var">AT</span>, <span class="math-var">AP</span>, and <span class="math-var">RH</span> list the linguistic antecedents (<code>Med</code>: Medium), <code>Mam</code> denotes the Mamdani output term (<code>VLow</code>: Very Low, <code>Med</code>: Medium, <code>VHigh</code>: Very High), and <span class="math-var">p<sub>i</sub></span>, <span class="math-var">q<sub>i</sub></span>, <span class="math-var">r<sub>i</sub></span> (to four decimal places), and <span class="math-var">s<sub>i</sub></span> (to two decimal places) list the Sugeno consequent coefficients.
+          </p>
+
+          <div id="tab-full-rules" class="table-block split-rows">
+            <table class="report-table tiny-rules">
+              <thead>
+                <tr>
+                  <th class="ta-right">#</th>
+                  <th><span class="math-var">AT</span></th>
+                  <th><span class="math-var">AP</span></th>
+                  <th><span class="math-var">RH</span></th>
+                  <th class="ta-center">Mam</th>
+                  <th class="ta-right"><span class="math-var">p<sub>i</sub></span></th>
+                  <th class="ta-right"><span class="math-var">q<sub>i</sub></span></th>
+                  <th class="ta-right"><span class="math-var">r<sub>i</sub></span></th>
+                  <th class="ta-right"><span class="math-var">s<sub>i</sub></span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="ta-right">1</td><td>Low</td><td>Low</td><td>Low</td><td class="ta-center">High</td><td class="ta-right">&minus;2.0174</td><td class="ta-right">&minus;0.6215</td><td class="ta-right">&minus;0.0429</td><td class="ta-right">1123.89</td></tr>
+                <tr><td class="ta-right">2</td><td>Low</td><td>Low</td><td>Med</td><td class="ta-center">High</td><td class="ta-right">&minus;2.0088</td><td class="ta-right">&minus;0.6643</td><td class="ta-right">&minus;0.1559</td><td class="ta-right">1178.97</td></tr>
+                <tr><td class="ta-right">3</td><td>Low</td><td>Low</td><td>High</td><td class="ta-center">High</td><td class="ta-right">&minus;2.2397</td><td class="ta-right">&minus;0.0679</td><td class="ta-right">&minus;0.1573</td><td class="ta-right">580.16</td></tr>
+                <tr><td class="ta-right">4</td><td>Low</td><td>Med</td><td>Low</td><td class="ta-center">VHigh</td><td class="ta-right">&minus;2.6218</td><td class="ta-right">&minus;2.5871</td><td class="ta-right">+0.2109</td><td class="ta-right">3115.31</td></tr>
+                <tr><td class="ta-right">5</td><td>Low</td><td>Med</td><td>Med</td><td class="ta-center">High</td><td class="ta-right">&minus;2.0571</td><td class="ta-right">+0.8012</td><td class="ta-right">&minus;0.2592</td><td class="ta-right">&minus;295.10</td></tr>
+                <tr><td class="ta-right">6</td><td>Low</td><td>Med</td><td>High</td><td class="ta-center">VHigh</td><td class="ta-right">&minus;2.1453</td><td class="ta-right">&minus;0.2874</td><td class="ta-right">&minus;0.1721</td><td class="ta-right">805.06</td></tr>
+                <tr><td class="ta-right">7</td><td>Low</td><td>High</td><td>Low</td><td class="ta-center">High</td><td class="ta-right">&minus;2.7765</td><td class="ta-right">&minus;0.0158</td><td class="ta-right">&minus;0.1131</td><td class="ta-right">528.65</td></tr>
+                <tr><td class="ta-right">8</td><td>Low</td><td>High</td><td>Med</td><td class="ta-center">VHigh</td><td class="ta-right">&minus;2.3511</td><td class="ta-right">&minus;0.1339</td><td class="ta-right">&minus;0.2121</td><td class="ta-right">652.80</td></tr>
+                <tr><td class="ta-right">9</td><td>Low</td><td>High</td><td>High</td><td class="ta-center">VHigh</td><td class="ta-right">&minus;2.3820</td><td class="ta-right">&minus;0.1522</td><td class="ta-right">&minus;0.3420</td><td class="ta-right">685.36</td></tr>
+                <tr><td class="ta-right">10</td><td>Med</td><td>Low</td><td>Low</td><td class="ta-center">Med</td><td class="ta-right">&minus;1.9251</td><td class="ta-right">+0.2109</td><td class="ta-right">&minus;0.3644</td><td class="ta-right">303.37</td></tr>
+                <tr><td class="ta-right">11</td><td>Med</td><td>Low</td><td>Med</td><td class="ta-center">Med</td><td class="ta-right">&minus;1.7511</td><td class="ta-right">+0.1578</td><td class="ta-right">&minus;0.4665</td><td class="ta-right">362.02</td></tr>
+                <tr><td class="ta-right">12</td><td>Med</td><td>Low</td><td>High</td><td class="ta-center">Low</td><td class="ta-right">&minus;2.4559</td><td class="ta-right">+0.2813</td><td class="ta-right">&minus;0.2736</td><td class="ta-right">239.08</td></tr>
+                <tr><td class="ta-right">13</td><td>Med</td><td>Med</td><td>Low</td><td class="ta-center">Med</td><td class="ta-right">&minus;3.0379</td><td class="ta-right">+1.2428</td><td class="ta-right">&minus;0.2592</td><td class="ta-right">&minus;726.45</td></tr>
+                <tr><td class="ta-right">14</td><td>Med</td><td>Med</td><td>Med</td><td class="ta-center">Med</td><td class="ta-right">&minus;2.2534</td><td class="ta-right">+1.1219</td><td class="ta-right">+0.0146</td><td class="ta-right">&minus;637.17</td></tr>
+                <tr><td class="ta-right">15</td><td>Med</td><td>Med</td><td>High</td><td class="ta-center">Med</td><td class="ta-right">&minus;1.8220</td><td class="ta-right">+1.6709</td><td class="ta-right">&minus;0.0767</td><td class="ta-right">&minus;1199.72</td></tr>
+                <tr><td class="ta-right">16</td><td>Med</td><td>High</td><td>Low</td><td class="ta-center">Med</td><td class="ta-right">&minus;2.7719</td><td class="ta-right">+0.1842</td><td class="ta-right">&minus;0.3598</td><td class="ta-right">347.18</td></tr>
+                <tr><td class="ta-right">17</td><td>Med</td><td>High</td><td>Med</td><td class="ta-center">Med</td><td class="ta-right">&minus;0.9881</td><td class="ta-right">+0.0150</td><td class="ta-right">&minus;0.0752</td><td class="ta-right">462.60</td></tr>
+                <tr><td class="ta-right">18</td><td>Med</td><td>High</td><td>High</td><td class="ta-center">Med</td><td class="ta-right">&minus;1.1344</td><td class="ta-right">+1.1335</td><td class="ta-right">&minus;0.1550</td><td class="ta-right">&minus;669.62</td></tr>
+                <tr><td class="ta-right">19</td><td>High</td><td>Low</td><td>Low</td><td class="ta-center">VLow</td><td class="ta-right">&minus;1.1967</td><td class="ta-right">+0.2646</td><td class="ta-right">&minus;0.0957</td><td class="ta-right">209.29</td></tr>
+                <tr><td class="ta-right">20</td><td>High</td><td>Low</td><td>Med</td><td class="ta-center">VLow</td><td class="ta-right">&minus;1.1258</td><td class="ta-right">+0.2531</td><td class="ta-right">+0.0372</td><td class="ta-right">208.90</td></tr>
+                <tr><td class="ta-right">21</td><td>High</td><td>Low</td><td>High</td><td class="ta-center">VLow</td><td class="ta-right">&minus;1.1462</td><td class="ta-right">+0.4367</td><td class="ta-right">+0.0157</td><td class="ta-right">22.61</td></tr>
+                <tr><td class="ta-right">22</td><td>High</td><td>Med</td><td>Low</td><td class="ta-center">Low</td><td class="ta-right">&minus;1.5630</td><td class="ta-right">&minus;0.6081</td><td class="ta-right">&minus;0.0397</td><td class="ta-right">1101.56</td></tr>
+                <tr><td class="ta-right">23</td><td>High</td><td>Med</td><td>Med</td><td class="ta-center">Low</td><td class="ta-right">&minus;2.2344</td><td class="ta-right">+1.9465</td><td class="ta-right">&minus;0.3202</td><td class="ta-right">&minus;1450.86</td></tr>
+                <tr><td class="ta-right">24</td><td>High</td><td>Med</td><td>High</td><td class="ta-center">Low</td><td class="ta-right">&minus;1.8262</td><td class="ta-right">&minus;0.6576</td><td class="ta-right">&minus;0.4648</td><td class="ta-right">1189.76</td></tr>
+                <tr><td class="ta-right">25</td><td>High</td><td>High</td><td>Low</td><td class="ta-center">Low</td><td class="ta-right">&minus;1.9360</td><td class="ta-right">&minus;0.7889</td><td class="ta-right">+0.0300</td><td class="ta-right">1294.51</td></tr>
+                <tr><td class="ta-right">26</td><td>High</td><td>High</td><td>Med</td><td class="ta-center">Low</td><td class="ta-right">&minus;2.3578</td><td class="ta-right">&minus;0.6916</td><td class="ta-right">&minus;0.9063</td><td class="ta-right">1267.66</td></tr>
+                <tr><td class="ta-right">27</td><td>High</td><td>High</td><td>High</td><td class="ta-center">VLow</td><td class="ta-right">&minus;2.1629</td><td class="ta-right">&minus;2.3281</td><td class="ta-right">+0.0291</td><td class="ta-right">2852.43</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="app-b" class="page-break-before">
+          <h2 class="subsection-heading">Appendix B – Source Code</h2>
+          <p class="keep-next">
+            The following Python code shows the main implementation of the membership functions, rule evaluation, Mamdani system, and Sugeno system.
+          </p>
+
+          <div class="code-frame">
+            <table id="code-table" class="code-table" aria-label="Core Python source code from app.py">
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       CLIENT SCRIPT: CODE LISTING RENDER, TOOLBAR CONTROLS & LIVE RELOAD
+       ===================================================================== -->
+  <script>
+    (function () {
+      // 1. Render Appendix B Python listing verbatim from report_appendix_code.tex
+      const codeLines = [
+        'def eval_mf(x, mf_type, params):',
+        '    """Evaluate triangular (a,b,c) or trapezoidal (a,b,c,d) membership function."""',
+        '    x = np.asarray(x, dtype=float)',
+        '    a, b, c, d = (params[0], params[1], params[1], params[2]) if mf_type == \'tri\' else params',
+        '    left = np.ones_like(x) if b == a else np.where(x <= b, (x - a) / (b - a), 1.0)',
+        '    right = np.ones_like(x) if d == c else np.where(x >= c, (d - x) / (d - c), 1.0)',
+        '    return np.clip(np.minimum(left, right), 0.0, 1.0)',
+        '',
+        '',
+        'def compute_antecedents(X, mf_config):',
+        '    """Evaluate 27-rule antecedent firing strengths using min T-norm."""',
+        '    W = np.empty((len(X), len(RULE_GRID)))',
+        '    for i, (at, ap, rh) in enumerate(RULE_GRID):',
+        '        W[:, i] = np.minimum(',
+        '            eval_mf(X[:, 0], *mf_config[\'AT\'][\'terms\'][at]),',
+        '            np.minimum(eval_mf(X[:, 1], *mf_config[\'AP\'][\'terms\'][ap]),',
+        '                       eval_mf(X[:, 2], *mf_config[\'RH\'][\'terms\'][rh]))',
+        '        )',
+        '    return W',
+        '',
+        '',
+        'class MamdaniFIS:',
+        '    """27-rule Mamdani FIS: Min T-Norm, Min Implication, Max Aggregation, Centroid Defuzzification."""',
+        '    def __init__(self, mf_config):',
+        '        self.mf_config = mf_config',
+        '        self.output_terms = list(mf_config[TARGET_COL][\'terms\'].keys())',
+        '        self.y_grid = np.linspace(*mf_config[TARGET_COL][\'universe\'], 500)',
+        '        self.out_mf_grid = np.array([eval_mf(self.y_grid, *mf_config[TARGET_COL][\'terms\'][t]) for t in self.output_terms])',
+        '        self.rule_consequents = []',
+        '',
+        '    def fit(self, X_train, y_train):',
+        '        W = compute_antecedents(X_train, self.mf_config)',
+        '        dominant = np.argmax(W, axis=1)',
+        '        centers = {t: float(np.sum(self.y_grid * mf) / np.sum(mf)) for t, mf in zip(self.output_terms, self.out_mf_grid)}',
+        '        self.rule_consequents = []',
+        '        for r_idx in range(len(RULE_GRID)):',
+        '            mask = (dominant == r_idx) & (W[:, r_idx] > 0)',
+        '            w_pe = (np.average(y_train[mask], weights=W[mask, r_idx]) if np.any(mask)',
+        '                    else np.average(y_train, weights=W[:, r_idx]) if np.sum(W[:, r_idx]) > 0',
+        '                    else np.mean(y_train))',
+        '            self.rule_consequents.append(min(centers, key=lambda t: abs(centers[t] - w_pe)))',
+        '        return self',
+        '',
+        '    def predict(self, X):',
+        '        W = compute_antecedents(X, self.mf_config)',
+        '        t2idx = {t: i for i, t in enumerate(self.output_terms)}',
+        '        alpha = np.zeros((len(X), len(self.output_terms)))',
+        '        for r_idx, out_t in enumerate(self.rule_consequents):',
+        '            d_idx = t2idx[out_t]',
+        '            alpha[:, d_idx] = np.maximum(alpha[:, d_idx], W[:, r_idx])',
+        '        agg = np.max(np.minimum(alpha[:, :, None], self.out_mf_grid[None, :, :]), axis=1)',
+        '        den = np.sum(agg, axis=1)',
+        '        return np.where(den > 1e-9, np.sum(agg * self.y_grid, axis=1) / den, np.mean(self.mf_config[TARGET_COL][\'universe\']))',
+        '',
+        '',
+        'class SugenoFIS:',
+        '    """First-order TSK FIS: Min T-Norm, RidgeCV Linear Consequents, Weighted Average."""',
+        '    def __init__(self, mf_config):',
+        '        self.mf_config = mf_config',
+        '        self.consequent_params = np.zeros((len(RULE_GRID), 4))',
+        '        self.alpha_ = None',
+        '',
+        '    def _weights(self, X):',
+        '        W = compute_antecedents(X, self.mf_config)',
+        '        sum_w = np.sum(W, axis=1, keepdims=True)',
+        '        return np.divide(W, sum_w, out=np.zeros_like(W), where=sum_w > 1e-9), (sum_w[:, 0] > 1e-9)',
+        '',
+        '    def fit(self, X_train, y_train):',
+        '        mu, std = X_train.mean(axis=0), X_train.std(axis=0)',
+        '        sigma = np.where(std > 1e-9, std, 1.0)',
+        '        y_mean = float(y_train.mean())',
+        '        W_norm, _ = self._weights(X_train)',
+        '        X_aug = np.column_stack([(X_train - mu) / sigma, np.ones(len(X_train))])',
+        '        Phi = np.hstack([W_norm[:, r:r + 1] * X_aug for r in range(len(RULE_GRID))])',
+        '        model = RidgeCV(alphas=np.logspace(-3, 3, 13), fit_intercept=False).fit(Phi, y_train - y_mean)',
+        '        self.alpha_ = float(model.alpha_)',
+        '        p_scaled = model.coef_.reshape((len(RULE_GRID), 4))',
+        '        coefs = p_scaled[:, :3] / sigma',
+        '        self.consequent_params = np.column_stack([coefs, y_mean + p_scaled[:, 3] - coefs @ mu])',
+        '        return self',
+        '',
+        '    def predict(self, X):',
+        '        W_norm, fired = self._weights(X)',
+        '        rule_out = X @ self.consequent_params[:, :3].T + self.consequent_params[:, 3]',
+        '        return np.where(fired, np.sum(W_norm * rule_out, axis=1), np.mean(self.mf_config[TARGET_COL][\'universe\']))'
+      ];
+
+      function escapeHtml(s) {
+        return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      const pyKeywords = new Set(['def', 'class', 'return', 'for', 'in', 'if', 'else', 'lambda', 'and', 'or', 'not', 'None', 'True', 'False']);
+      function highlightPy(line) {
+        const tokens = [];
+        let i = 0;
+        while (i < line.length) {
+          if (line.slice(i, i + 3) === '"""') {
+            const end = line.indexOf('"""', i + 3);
+            const slice = end === -1 ? line.slice(i) : line.slice(i, end + 3);
+            tokens.push('<span class="cm">' + escapeHtml(slice) + '</span>');
+            i += slice.length;
+          } else if (line[i] === '#') {
+            tokens.push('<span class="cm">' + escapeHtml(line.slice(i)) + '</span>');
+            break;
+          } else if (line[i] === "'") {
+            let j = i + 1;
+            while (j < line.length && line[j] !== "'") j++;
+            const slice = line.slice(i, j + 1);
+            tokens.push(escapeHtml(slice));
+            i = j + 1;
+          } else if (/[A-Za-z_]/.test(line[i])) {
+            let j = i + 1;
+            while (j < line.length && /[A-Za-z0-9_]/.test(line[j])) j++;
+            const word = line.slice(i, j);
+            if (pyKeywords.has(word)) {
+              tokens.push('<span class="kw">' + escapeHtml(word) + '</span>');
+            } else {
+              tokens.push(escapeHtml(word));
+            }
+            i = j;
+          } else {
+            tokens.push(escapeHtml(line[i]));
+            i++;
+          }
+        }
+        return tokens.join('') || '&nbsp;';
+      }
+
+      const codeTable = document.getElementById('code-table');
+      // Group logical functions/methods into separate <tbody> blocks so page breaks happen cleanly between functions
+      const fnGroups = [
+        [0, 8],    // eval_mf + trailing blanks
+        [9, 20],   // compute_antecedents + trailing blanks
+        [21, 29],  // MamdaniFIS.__init__
+        [30, 42],  // MamdaniFIS.fit
+        [43, 54],  // MamdaniFIS.predict
+        [55, 61],  // SugenoFIS.__init__
+        [62, 66],  // SugenoFIS._weights
+        [67, 80],  // SugenoFIS.fit
+        [81, 84],  // SugenoFIS.predict
+      ];
+      codeTable.innerHTML = fnGroups
+        .map(([start, end]) => {
+          const rows = codeLines
+            .slice(start, end + 1)
+            .map((ln, offset) => `<tr><td class="ln">${start + offset + 1}</td><td class="cl">${highlightPy(ln)}</td></tr>`)
+            .join('');
+          return `<tbody class="code-fn-block">${rows}</tbody>`;
+        })
+        .join('');
+
+      // 2. Toolbar controls
+      const jumpSelect = document.getElementById('section-jump');
+      jumpSelect.addEventListener('change', function () {
+        if (!this.value) return;
+        const target = document.querySelector(this.value);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        this.value = '';
+      });
+
+      const navRail = document.getElementById('nav-rail');
+      document.getElementById('toggle-nav-btn').addEventListener('click', function () {
+        navRail.classList.toggle('collapsed');
+      });
+
+      document.getElementById('print-btn').addEventListener('click', function () {
+        window.print();
+      });
+
+      // 3. Preserve scroll position across live reloads + SSE auto-refresh
+      const savedScroll = sessionStorage.getItem('report-scroll-y');
+      if (savedScroll !== null) {
+        window.scrollTo(0, Number(savedScroll));
+        sessionStorage.removeItem('report-scroll-y');
+      }
+
+      const livePill = document.getElementById('live-pill');
+      const liveStatus = document.getElementById('live-status');
+      if (typeof EventSource !== 'undefined') {
+        const es = new EventSource('/events');
+        es.onopen = function () {
+          livePill.classList.remove('disconnected');
+          liveStatus.textContent = 'Live Sync Active';
+        };
+        es.onmessage = function (ev) {
+          try {
+            const msg = JSON.parse(ev.data);
+            if (msg.type === 'reload') {
+              sessionStorage.setItem('report-scroll-y', String(window.scrollY));
+              window.location.reload();
+            }
+          } catch {}
+        };
+        es.onerror = function () {
+          livePill.classList.add('disconnected');
+          liveStatus.textContent = 'Reconnecting…';
+        };
+      }
+    })();
+  </script>
+</body>
+</html>
